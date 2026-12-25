@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>AETHER VALE — Open World Survival: 5 Landmarks · 10 Quests · 8 Recipes · 6 Horses · 5 Crystals</title>
+<title>AETHER VALE — Every crystal forces a choice: bank it, ride its storm, or plant it and grow the vale · 5 Landmarks · 16 Race Routes · 48 Medals · 15 Feats · 5 Seasons · 3 Crystal Fates</title>
 <style>
   *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{width:100%;height:100%;overflow:hidden;background:#0b1220;font-family:"Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:#f3ead8}
@@ -12,7 +12,7 @@
   /* ---------- HUD ---------- */
   #hud{position:absolute;inset:0;pointer-events:none;z-index:5}
   .panel{background:rgba(16,22,34,.72);border:1px solid rgba(243,234,216,.22);border-radius:14px;backdrop-filter:blur(8px);box-shadow:0 8px 28px rgba(0,0,0,.45)}
-  #status{position:absolute;top:78px;left:12px;padding:10px 13px;width:238px}
+  #status{position:absolute;top:78px;left:12px;padding:10px 13px;width:266px}
   #status .name{font-size:15px;font-weight:700;letter-spacing:.12em}
   #status .sub{font-size:11px;opacity:.75;margin:2px 0 9px}
   .bar{height:11px;border-radius:6px;background:rgba(255,255,255,.14);overflow:hidden;margin:5px 0;position:relative}
@@ -34,8 +34,8 @@
   .slot b{position:absolute;top:3px;right:6px;font-size:12px;color:#ffd98a}
   .slot .key{position:absolute;top:3px;left:6px;font-size:9px;opacity:.6}
   #toast{position:absolute;left:50%;top:21%;transform:translateX(-50%);padding:10px 22px;font-size:16px;font-weight:600;opacity:0;transition:opacity .35s;text-align:center}
-  #interactTip{position:absolute;left:50%;bottom:96px;transform:translateX(-50%);padding:7px 16px;font-size:13.5px}
-  #dialog{position:absolute;left:50%;bottom:96px;transform:translateX(-50%);width:min(560px,92vw);padding:16px 20px;pointer-events:auto}
+  #interactTip{position:absolute;left:50%;bottom:138px;transform:translateX(-50%);padding:7px 16px;font-size:13.5px}
+  #dialog{position:absolute;left:50%;bottom:142px;transform:translateX(-50%);width:min(560px,92vw);padding:16px 20px;pointer-events:auto}
   #dialog .who{color:#ffd98a;font-weight:700;margin-bottom:5px}
   #dialog .txt{font-size:15px;line-height:1.65}
   #dialog .hint{font-size:11px;opacity:.65;margin-top:8px;text-align:right}
@@ -97,6 +97,41 @@
   body.touch #joy{display:block}
   body.touch #touchBtns{display:flex}
   body.touch #hotbar{bottom:auto;top:64px}
+
+  /* ---------- Crystal Choice / boss / race / banner / quant strip ---------- */
+  #seasonLine{font-size:11.5px;font-weight:800;color:#b9e7c9;margin-top:3px}
+  #fateLine{font-size:11.5px;font-weight:800;color:#9be7ff;margin-top:2px;line-height:1.35}
+  #chainLine{font-size:12.5px;font-weight:900;letter-spacing:.08em;color:#ffb347;margin-top:2px}
+  #bossBar{position:absolute;top:74px;left:50%;transform:translateX(-50%);width:min(560px,86vw);padding:8px 16px 10px;text-align:center;z-index:7}
+  #bossName{font-size:15px;font-weight:900;letter-spacing:.3em;color:#ffb59d;text-shadow:0 2px 8px #000}
+  #bossTrack{height:13px;border-radius:7px;background:rgba(255,255,255,.14);overflow:hidden;margin-top:5px;border:1px solid rgba(255,120,90,.5)}
+  #bossFill{display:block;height:100%;background:linear-gradient(90deg,#8a1f1f,#e5484d,#ff8a5c);transition:width .2s}
+  #bossWarn{font-size:11.5px;font-weight:900;letter-spacing:.18em;color:#ffd76e;margin-top:4px;min-height:14px}
+  #raceHud{position:absolute;top:74px;left:50%;transform:translateX(-50%);padding:8px 22px;text-align:center;z-index:7;white-space:nowrap}
+  #raceHud .rt{font-size:13px;font-weight:900;letter-spacing:.16em;color:#ffd98a}
+  #raceHud .rv{font-size:21px;font-weight:900;color:#fff;font-variant-numeric:tabular-nums}
+  #raceHud .rs{font-size:11px;font-weight:700;opacity:.9}
+  body.bossOn #raceHud{top:150px}
+  #bigBanner{position:absolute;left:50%;top:34%;transform:translate(-50%,-50%) scale(.92);text-align:center;z-index:8;pointer-events:none;opacity:0;transition:opacity .28s,transform .28s;width:min(1100px,96vw)}
+  #bigBanner.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
+  #bigBanner .bt{font-size:clamp(34px,6.2vw,74px);font-weight:900;letter-spacing:.14em;color:#fff;text-shadow:0 4px 0 rgba(0,0,0,.35),0 10px 38px rgba(0,0,0,.75)}
+  #bigBanner .bs{font-size:clamp(13px,1.7vw,20px);font-weight:800;letter-spacing:.22em;color:#ffe9bd;text-shadow:0 2px 14px rgba(0,0,0,.85);margin-top:8px}
+  #bigBanner .rule{height:3px;width:min(620px,70vw);margin:12px auto 0;background:linear-gradient(90deg,transparent,#ffd98a,transparent)}
+  #quantStrip{position:absolute;left:50%;bottom:82px;transform:translateX(-50%);padding:7px 26px 8px;text-align:center;white-space:nowrap;z-index:6}
+  #quantStrip b{font-size:21px;font-weight:900;color:#fff}
+  #quantStrip span{font-size:11px;font-weight:800;letter-spacing:.18em;color:#ffd98a}
+  #quantStrip i{font-style:normal;opacity:.55;margin:0 9px}
+  .fateGrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin:18px 0 8px}
+  .fateBtn{cursor:pointer;text-align:center;padding:20px 14px 16px;border-radius:16px;color:#f3ead8;border:1.5px solid rgba(255,217,138,.45);background:rgba(255,255,255,.06);transition:.16s;font-family:inherit}
+  .fateBtn:hover{transform:translateY(-3px);background:rgba(255,217,138,.16)}
+  .fateBtn .ic{font-size:38px}
+  .fateBtn .ft{font-size:18px;font-weight:900;letter-spacing:.14em;margin:6px 0 4px}
+  .fateBtn .odds{font-size:12px;font-weight:900;letter-spacing:.06em;line-height:1.55;color:#ffd98a}
+  .fateBtn .fd{font-size:12.5px;line-height:1.6;opacity:.88;margin-top:7px}
+  .fateBtn .key{display:inline-block;margin-top:10px;padding:2px 12px;border-radius:8px;border:1px solid rgba(243,234,216,.5);font-weight:900;font-size:12px}
+  .fateBtn.storm{border-color:rgba(155,231,255,.75);background:rgba(46,109,168,.28)}
+  .fateBtn.plant{border-color:rgba(155,225,93,.65);background:rgba(63,125,58,.25)}
+  @media(max-width:900px){#quantStrip{display:none}.fateGrid{grid-template-columns:1fr}}
   @media(max-width:640px){
     #quest{width:178px;padding:9px 11px}#questDesc{display:none}
     #status{min-width:160px;padding:9px 11px}
@@ -111,8 +146,8 @@
 
 <div id="hud" class="hidden">
   <div id="banner" class="panel">
-    <div class="slogan">THE VALE REMEMBERS EVERY ROAD YOU RIDE</div>
-    <div class="quant"><b>5</b> LANDMARKS &middot; <b>10</b> QUESTS &middot; <b>8</b> RECIPES &middot; <b>6</b> HORSES &middot; <b>5</b> CRYSTALS &middot; <b>7</b> BIOMES &middot; <b>12</b> FEATS</div>
+    <div class="slogan">EVERY CRYSTAL FORCES A CHOICE</div>
+    <div class="quant">BANK IT &middot; RIDE ITS STORM &middot; PLANT IT &amp; GROW THE VALE</div>
   </div>
   <div id="status" class="panel">
     <div class="name">&#127807; WANDERER &middot; AETHER VALE</div>
@@ -123,7 +158,10 @@
     <div id="clock">&#9728;&#65039; DAY 1 &middot; 08:00</div>
     <div id="duskLine">DUSK IN --:--</div>
     <div id="weatherLine">&#9728;&#65039; CLEAR SKIES</div>
-    <div id="scoreRow"><span class="lbl">VALE SCORE</span><span id="scoreVal">0</span><span id="featsVal">FEATS 0/12</span></div>
+    <div id="seasonLine">&#127800; SEASON: SPRING BLOOM (1/5)</div>
+    <div id="fateLine">&#128142; CRYSTAL FATE: unchosen &mdash; claim a landmark crystal</div>
+    <div id="chainLine">&#128293; CHAIN &times;1 &mdash; gather, fight, ride to build it</div>
+    <div id="scoreRow"><span class="lbl">VALE SCORE</span><span id="scoreVal">0</span><span id="featsVal">FEATS 0/15</span></div>
   </div>
   <div id="topBtns">
     <button class="iconBtn" id="btnCraft" title="Crafting (C)">&#128296;</button>
@@ -145,6 +183,12 @@
     <div id="threatList"></div>
   </div>
   <div id="feed" class="panel"><h3>&#9670; VALE LEDGER</h3><div id="feedList"></div></div>
+  <div id="bossBar" class="panel hidden"><div id="bossName">&#128058; ASHMAW THE ALPHA</div>
+    <div id="bossTrack"><i id="bossFill" style="width:100%"></i></div><div id="bossWarn"></div></div>
+  <div id="raceHud" class="panel hidden"><div class="rt" id="raceRoute">&#127937; RACE</div>
+    <div class="rv" id="raceTime">00:00.0</div><div class="rs" id="raceSub"></div></div>
+  <div id="bigBanner"><div class="bt" id="bigTitle"></div><div class="rule"></div><div class="bs" id="bigSub"></div></div>
+  <div id="quantStrip" class="panel"><b>5</b> <span>LANDMARKS</span><i>&middot;</i><b>16</b> <span>RACE ROUTES</span><i>&middot;</i><b>48</b> <span>MEDALS</span><i>&middot;</i><b>15</b> <span>FEATS</span><i>&middot;</i><b>5</b> <span>SEASONS</span><i>&middot;</i><b>3</b> <span>CRYSTAL FATES</span></div>
   <div id="toast" class="panel"></div>
   <div id="interactTip" class="panel hidden"></div>
   <div id="dialog" class="panel hidden">
@@ -164,10 +208,11 @@
 <div id="startScreen" class="overlay">
   <div class="card">
     <h1>AETHER VALE</h1>
-    <h2>THE VALE REMEMBERS EVERY ROAD YOU RIDE</h2>
-    <p>A procedurally generated open world: <b>5 landmarks &middot; 10 quests &middot; 8 recipes &middot; 6 horses &middot; 5 crystals &middot; 7 biomes &middot; 12 feats</b>.<br>
-    Ride lamp-lit roads through forest and snowfield, claim the aether crystals, eat before hunger bites &mdash;<br>
-    and when dusk falls, wolf packs hunt beyond the firelight. Build a campfire. Survive the night.</p>
+    <h2>EVERY CRYSTAL FORCES A CHOICE</h2>
+    <p><b>Bank it, ride its storm, or plant it and grow the vale.</b><br>
+    A procedurally generated open world: <b>5 landmarks &middot; 16 race routes &middot; 48 medals &middot; 15 feats &middot; 5 seasons &middot; 3 crystal fates</b>.<br>
+    Every landmark crystal forces a choice &mdash; safe +120, a 90-second storm ride at score &times;3 while the pack goes frenzied,<br>
+    or a permanent beacon that grows the village. Race the roads, chain your deeds, and when night falls, the Alpha comes.</p>
     <button class="btn" id="btnNew">&#127793; NEW JOURNEY</button>
     <button class="btn ghost hidden" id="btnContinue">&#8617; CONTINUE (LOAD SAVE)</button>
     <button class="btn ghost" id="btnHelp">&#128214; HOW TO PLAY</button>
@@ -184,10 +229,13 @@
       <div><b>C</b> Crafting (8 recipes)</div><div><b>1-9</b> Use item (berries feed you)</div>
       <div><b>Horses</b> Stable + wild horses, press E to ride</div><div><b>Landmarks</b> Follow the quest compass</div>
       <div><b>P / Esc</b> Pause</div><div><b>Mobile</b> Virtual joystick + buttons</div>
+      <div><b>Crystal</b> E at a landmark, then 1 Bank / 2 Storm / 3 Plant</div><div><b>Races</b> Ride through a &#127937; gate mounted</div>
+      <div><b>Chain</b> Gather / fight / ride without pause: up to &times;5</div><div><b>The Alpha</b> Night boss &mdash; dodge the red charge</div>
     </div>
     <p>Chop trees for wood &middot; mine rocks for stone &middot; berries and stew restore hunger &middot; herbs make bandages<br>
-    Every landmark guards an aether crystal &middot; campfires heal and repel wolves &middot; rain slows you, fog hides the pack<br>
-    Watch the DUSK countdown. Ride the roads, finish 10 quests, earn 12 feats, raise your VALE SCORE.</p>
+    Every crystal forces a choice: <b>bank +120</b>, <b>ride the storm</b> (90s, score &times;3, speed +40%, survive for +300, fall and lose half),<br>
+    or <b>plant it</b> (+80, permanent wolf-repelling beacon, village grows). Each crystal also turns the season.<br>
+    16 race routes &middot; 48 medals &middot; chain multiplier to &times;5 &middot; 15 feats. Watch the DUSK countdown &mdash; the Alpha hunts at night.</p>
     <button class="btn" id="btnHelpBack">BACK</button>
   </div>
 </div>
@@ -197,6 +245,30 @@
     <h2 style="letter-spacing:.3em">&#128296; CRAFTING &middot; 8 RECIPES</h2>
     <div id="craftList"></div>
     <button class="btn ghost" id="btnCraftClose">CLOSE (C)</button>
+  </div>
+</div>
+
+
+<div id="choiceScreen" class="overlay hidden">
+  <div class="card" style="width:min(880px,96vw)">
+    <h2 style="letter-spacing:.24em;font-size:26px;color:#9be7ff">&#128142; CRYSTAL CHOICE</h2>
+    <p id="choiceTitle" style="font-size:17px;font-weight:800"></p>
+    <p id="choiceSub" style="font-size:13.5px;opacity:.9"></p>
+    <div class="fateGrid">
+      <button class="fateBtn" id="fateBank"><div class="ic">&#127974;</div><div class="ft">BANK IT</div>
+        <div class="odds">+120 SCORE<br>GUARANTEED &middot; ZERO RISK</div>
+        <div class="fd">Safe money. No wolves, no glory, no regrets. The vale shrugs and the season turns.</div>
+        <span class="key">KEY 1</span></button>
+      <button class="fateBtn storm" id="fateStorm"><div class="ic">&#9928;&#65039;</div><div class="ft">RIDE THE STORM</div>
+        <div class="odds">90 SECONDS &middot; SCORE &times;3<br>SPEED +40% &middot; SURVIVE = +300</div>
+        <div class="fd">The pack goes frenzied and hunts you through the rain. Fall, and half your storm score burns.</div>
+        <span class="key">KEY 2</span></button>
+      <button class="fateBtn plant" id="fatePlant"><div class="ic">&#127793;</div><div class="ft">PLANT IT</div>
+        <div class="odds">+80 SCORE<br>PERMANENT BEACON</div>
+        <div class="fd">This landmark becomes a wolf-repelling light-ring forever &mdash; and the village grows a new building.</div>
+        <span class="key">KEY 3</span></button>
+    </div>
+    <p id="choiceFoot" style="font-size:12.5px;opacity:.75"></p>
   </div>
 </div>
 
@@ -238,9 +310,11 @@
      5. Survival systems: WEATHER (clear/rain/fog with real
         movement, stamina, hunger and visibility effects),
         campfire healing + wolf fear radius, torch/lantern light
-     6. Progression: 10-stage main quest with compass guide,
-        8 crafting recipes, 5 aether crystals, VALE SCORE with
-        a live event ledger, 12 unlockable FEATS
+     6. Progression: 10-stage main quest, 8 recipes, VALE SCORE
+        ledger, 15 FEATS, and the signature CRYSTAL CHOICE:
+        every crystal forces bank / storm-ride / plant, turning
+        the season (5), feeding a CHAIN multiplier (x1-x5), with
+        16 road-race routes (48 medals) and a night Alpha boss
      7. HUD: banner + quantified strip, numeric vitals, dusk
         countdown, landmark tracker (distance + crystal state),
         wolf threat list, entity nameplates (name/dist/status),
@@ -362,6 +436,7 @@ function genWorld(){
   }
   placeLandmarks();
   buildRoads();
+  buildRoutes();
   tileRand=new Array(MAP_W*MAP_H);
   for(let y=0;y<MAP_H;y++)for(let x=0;x<MAP_W;x++)tileRand[y*MAP_W+x]=hash2(x*3.7,y*3.7);
 }
@@ -378,7 +453,7 @@ function walkable(px,py){
 let trees=[],rocks=[],bushes=[],houses=[],npcs=[],animals=[],wolves=[],fires=[],particles=[],floaters=[],horses=[],decor=[];
 function scatter(){
   const rnd=mulberry(SEED);
-  trees=[];rocks=[];bushes=[];houses=[];npcs=[];animals=[];wolves=[];fires=[];horses=[];decor=[];
+  trees=[];rocks=[];bushes=[];houses=[];npcs=[];animals=[];wolves=[];fires=[];horses=[];decor=[];grownCount=0;
   for(let y=2;y<MAP_H-2;y++)for(let x=2;x<MAP_W-2;x++){
     const t=tiles[y*MAP_W+x],px=(x+0.5)*TILE,py=(y+0.5)*TILE,r=rnd();
     if(landmarks.some(lm=>Math.hypot(px-lm.x,py-lm.y)<185))continue;
@@ -508,7 +583,8 @@ let quests=[
 ];
 let questIdx=0;
 let stats={woodGot:0,firesMade:0,foraged:0,talked:new Set(),wolvesDown:0,nightsSafe:0,deaths:0,
-  rideDist:0,landmarksSeen:new Set(),crystalsGot:0,regionsSeen:new Set(),crafted:new Set()};
+  rideDist:0,landmarksSeen:new Set(),crystalsGot:0,regionsSeen:new Set(),crafted:new Set(),
+  choices:{bank:0,storm:0,plant:0},stormSurvived:0,bossDown:0,racesDone:0,chainBest:1};
 let gameState="title"; // title | play | pause | craft | help | dead
 let dayTime=0.33, dayCount=1;           // (see outline at top of script)
 const DAY_LEN=300;                       // (see outline at top of script)
@@ -534,31 +610,291 @@ const FEATS=[
   {id:"allcrystals",name:"All Five Crystals",test:()=>stats.crystalsGot>=5},
   {id:"maker",name:"Master Maker",test:()=>stats.crafted.size>=5},
   {id:"wolfbane",name:"Wolfbane",test:()=>stats.wolvesDown>=3},
-  {id:"survivor",name:"Night Survivor",test:()=>stats.nightsSafe>=2}
+  {id:"survivor",name:"Night Survivor",test:()=>stats.nightsSafe>=2},
+  {id:"stormrider",name:"Storm Rider",test:()=>stats.stormSurvived>=1},
+  {id:"alphaslayer",name:"Alpha Slayer",test:()=>stats.bossDown>=1},
+  {id:"roadchampion",name:"Road Champion",test:()=>medalsTotal()>=6}
 ];
-function addScore(pts,label){
-  valeScore+=pts;
-  feedEntries.unshift({pts,label});
+function addScore(pts,label,opts){
+  const raw=opts&&opts.raw;
+  const mult=raw?1:(storm.active?3:1)*chain.mult;
+  const final=Math.round(pts*mult);
+  valeScore+=final;
+  if(storm.active&&!raw)storm.earned+=final;
+  feedEntries.unshift({pts:final,label:label+(mult>1?"  [x"+mult+"]":"")});
   if(feedEntries.length>5)feedEntries.length=5;
   renderFeed();
+  return final;
 }
 function renderFeed(){
   const el=$("feedList");if(!el)return;
   el.innerHTML=feedEntries.length
-    ?feedEntries.map(f=>`<div><span class="pts">+${f.pts}</span> ${f.label}</div>`).join("")
+    ?feedEntries.map(f=>`<div><span class="pts" style="${f.pts<0?"color:#ff8a5c":""}">${f.pts>=0?"+":""}${f.pts}</span> ${f.label}</div>`).join("")
     :"<div style=\"opacity:.7\">Deeds will be written here...</div>";
 }
 function checkFeats(){
   for(const f of FEATS){
     if(!featsUnlocked.has(f.id)&&f.test()){
       featsUnlocked.add(f.id);
-      addScore(50,"FEAT: "+f.name.toUpperCase());
-      toast("\u{1F3C6} FEAT UNLOCKED - "+f.name+" ("+featsUnlocked.size+"/12)");
+      addScore(50,"FEAT: "+f.name.toUpperCase(),{raw:true});
+      toast("\u{1F3C6} FEAT UNLOCKED - "+f.name+" ("+featsUnlocked.size+"/15)");
       sfx.quest();
     }
   }
 }
 function meters(px){return Math.round(px/TILE*10);}
+function fmtTime(sec){sec=Math.max(0,sec);const m=Math.floor(sec/60),ss=sec-m*60;
+  return String(m).padStart(2,"0")+":"+(ss<10?"0":"")+ss.toFixed(1);}
+
+/* ============================================================
+   SIGNATURE SYSTEMS (original): CRYSTAL CHOICE + seasons +
+   chain multiplier + Alpha boss + 16 road races / 48 medals.
+   Every crystal forces a choice: bank it, ride its storm,
+   or plant it and grow the vale. Each choice turns the season.
+   ============================================================ */
+const SEASONS=[
+ {name:"SPRING BLOOM",icon:"\u{1F338}",grass:["#7fbc5c","#7ab657"],forest:["#4f8f46","#4c8a43"],
+  canopy:["#3c7f3e","#4c9448","#63a854"],birch:["#d98cae","#e6a4bf","#f0bcd0"],
+  fall:["#f6c6da","#ef9fc0","#fff0f5"],wash:"rgba(246,198,218,.07)",sub:"PETALS ON THE WIND \u00B7 THE VALE WAKES"},
+ {name:"SUMMER GREEN",icon:"\u2600\uFE0F",grass:["#76b254","#73ad51"],forest:["#4c8742","#4a833f"],
+  canopy:["#2f6b33","#3c7f3e","#4c9448"],birch:["#7fae4c","#93bd5e","#a9cc7d"],
+  fall:["#fff4be","#ffe9a8","#ffffff"],wash:"rgba(255,220,120,.05)",sub:"LONG LIGHT \u00B7 ROADS RUN FAST"},
+ {name:"AUTUMN MAPLE",icon:"\u{1F341}",grass:["#b5a04e","#ad9849"],forest:["#8a6b35","#846631"],
+  canopy:["#b5543c","#d97b3f","#e0a83c"],birch:["#d97b3f","#e0a83c","#c97b4a"],
+  fall:["#e08a3c","#c0453e","#f2c14e"],wash:"rgba(224,138,60,.08)",sub:"MAPLES BURN \u00B7 HARVEST ROADS"},
+ {name:"WINTER SNOW",icon:"\u2744\uFE0F",grass:["#dfe9ee","#d8e4ea"],forest:["#b9cdd6","#b0c4cf"],
+  canopy:["#2c5a44","#35694f","#40765a"],birch:["#c9d6dd","#d8e4ea","#e8eef2"],
+  fall:["#ffffff","#eef4f8"],wash:"rgba(200,225,245,.09)",sub:"THE VALE HOLDS ITS BREATH"},
+ {name:"AETHER AURORA",icon:"\u{1F30C}",grass:["#5f9e7a","#5a9873"],forest:["#356b5e","#316557"],
+  canopy:["#2f7d6b","#3fa08a","#63c7a8"],birch:["#7fd0c0","#9be7ff","#b9a7ff"],
+  fall:["#9be7ff","#b9a7ff","#9be15d"],wash:"rgba(120,200,255,.07)",sub:"SKY-RIVERS OVER THE VALE"}
+];
+let seasonIdx=0;
+let storm={active:false,timer:0,earned:0,reinf:0,from:""};
+let chain={count:0,mult:1,timer:0,decay:0,rideAcc:0};
+let pendingChoice=null, hasAmulet=false, grownCount=0;
+let bossNight=-1, bossTimer=0;
+let routes=[], race=null, raceBest={}, raceCooldown=0;
+const WOLF_NAMES=["GREYFANG","NIGHTPAW","THORNBACK","MOONHOWL","EMBERJAW","FROSTBITE"];
+const BOSS_NAMES=["ASHMAW THE ALPHA","VEXA THE PALE ALPHA","BRAMBLEKING THE ALPHA","NOCTIS THE ALPHA"];
+
+/* Central drama banner (queued so storm + season both land) */
+let bannerQueue=[],bannerBusy=false;
+function showBanner(title,sub,color){
+  bannerQueue.push({title,sub,color:color||"#ffffff"});
+  if(!bannerBusy)nextBanner();
+}
+function nextBanner(){
+  const b=bannerQueue.shift();
+  if(!b){bannerBusy=false;$("bigBanner").classList.remove("show");return;}
+  bannerBusy=true;
+  $("bigTitle").textContent=b.title;$("bigTitle").style.color=b.color;
+  $("bigSub").textContent=b.sub||"";
+  $("bigBanner").classList.add("show");
+  setTimeout(()=>{$("bigBanner").classList.remove("show");
+    setTimeout(nextBanner,320);},3400);
+}
+
+/* CHAIN multiplier: gather / fight / ride / race without pause */
+function bumpChain(){
+  chain.count++;chain.timer=7;chain.decay=0;
+  const m=1+Math.min(4,Math.floor(chain.count/3));
+  if(m>chain.mult){chain.mult=m;stats.chainBest=Math.max(stats.chainBest,m);
+    floater(player.x,player.y-92,"CHAIN x"+m+"!","#ffb347");
+    burst(player.x,player.y-30,"#ffb347",14);sfx.pick();}
+}
+function updateChain(dt){
+  if(chain.count<=0)return;
+  chain.timer-=dt;
+  if(chain.timer<=0){chain.decay+=dt;
+    if(chain.decay>=0.8){chain.decay=0;chain.count=Math.max(0,chain.count-2);
+      chain.mult=1+Math.min(4,Math.floor(chain.count/3));
+      if(chain.count===0)floater(player.x,player.y-92,"CHAIN LOST","#c9c2b4");}}
+}
+
+/* Seasons: every crystal choice turns the wheel */
+function advanceSeason(){
+  seasonIdx=(seasonIdx+1)%SEASONS.length;
+  minimapBase=null;
+  const se=SEASONS[seasonIdx];
+  showBanner(se.icon+" "+se.name,se.sub+"  \u00B7  SEASON "+(seasonIdx+1)+"/5","#ffe9bd");
+  burst(player.x,player.y-40,se.fall[0],30);
+}
+
+/* Village growth from planted crystals (deterministic spots) */
+const GROWTH_SPOTS=[[-335,150,"#7a4a63"],[335,-70,"#3f7d9b"],[-120,340,"#b5543c"],
+  [255,305,"#6d7f4f"],[-365,-185,"#a03d3d"]];
+function applyVillageGrowth(n){
+  while(grownCount<n&&grownCount<GROWTH_SPOTS.length){
+    const g=GROWTH_SPOTS[grownCount];
+    houses.push({x:village.x+g[0],y:village.y+g[1],w:96,h:78,roof:g[2],grown:true});
+    decor.push({kind:"stall",x:village.x+g[0]+95,y:village.y+g[1]+52,
+      color:["#8e6cc8","#c0453e","#3f7d9b","#e0a83c","#5da85f"][grownCount%5]});
+    grownCount++;
+  }
+}
+function plantedCount(){return landmarks.filter(l=>l.planted).length;}
+
+/* ---- CRYSTAL CHOICE: the signature decision ---- */
+function openCrystalChoice(lm){
+  pendingChoice=lm;gameState="choice";
+  const next=SEASONS[(seasonIdx+1)%SEASONS.length];
+  $("choiceTitle").textContent=lm.icon+" "+lm.name+" \u00B7 crystal "+(stats.crystalsGot+1)+" of 5";
+  $("choiceSub").textContent="Every crystal forces a choice: bank it, ride its storm, or plant it and grow the vale. "
+    +"Whichever you pick, the season turns to "+next.icon+" "+next.name+".";
+  $("choiceFoot").textContent="VALE SCORE "+valeScore.toLocaleString()+" \u00B7 CHAIN x"+chain.mult
+    +" \u00B7 BEACONS PLANTED "+plantedCount()+"/5 \u00B7 MEDALS "+medalsTotal()+"/48 \u00B7 FEATS "+featsUnlocked.size+"/15";
+  $("choiceScreen").classList.remove("hidden");
+  sfx.quest();
+}
+function chooseCrystal(kind){
+  if(!pendingChoice)return false;
+  const lm=pendingChoice;pendingChoice=null;
+  $("choiceScreen").classList.add("hidden");
+  lm.crystal=false;inv.crystal++;stats.crystalsGot++;
+  stats.landmarksSeen.add(lm.id);stats.choices[kind]=(stats.choices[kind]||0)+1;
+  bumpChain();burst(lm.x,lm.y-70,"#9be7ff",34);
+  gameState="play";
+  if(kind==="bank"){
+    addScore(120,"CRYSTAL BANKED - "+lm.name.split(" ").pop().toUpperCase(),{raw:true});
+    showBanner("\u{1F3E6} BANKED +120","SAFE MONEY \u00B7 NO WOLVES, NO GLORY, NO REGRETS","#ffe9bd");
+    sfx.craft();
+  }else if(kind==="plant"){
+    lm.planted=true;applyVillageGrowth(plantedCount());
+    addScore(80,"BEACON PLANTED - "+lm.name.split(" ").pop().toUpperCase(),{raw:true});
+    showBanner("\u{1F331} BEACON PLANTED +80",
+      lm.name.toUpperCase()+" REPELS WOLVES FOREVER \u00B7 THE VILLAGE GROWS","#9be15d");
+    sfx.quest();
+  }else{
+    startStorm(lm);
+  }
+  advanceSeason();
+  buildHotbar();checkQuest();saveGame(true);
+  return true;
+}
+function spawnStormWolves(n){
+  for(let i=0;i<n;i++){
+    const a=Math.random()*TAU,d=430+Math.random()*220;
+    const wx=clamp(player.x+Math.cos(a)*d,60,WORLD_W-60),
+          wy=clamp(player.y+Math.sin(a)*d,60,WORLD_H-60);
+    if(walkable(wx,wy))wolves.push({x:wx,y:wy,hp:40,maxHp:40,dir:1,
+      phase:Math.random()*TAU,atkCd:0,frenzy:true,
+      name:WOLF_NAMES[Math.floor(Math.random()*WOLF_NAMES.length)],
+      state:"STORM FRENZY"});
+  }
+}
+function startStorm(lm){
+  storm={active:true,timer:90,earned:0,reinf:16,from:lm?lm.name:""};
+  weather={kind:"RAIN",timer:999};
+  spawnStormWolves(4);
+  showBanner("\u26C8\uFE0F RIDE THE STORM",
+    "90s \u00B7 SCORE x3 \u00B7 SPEED +40% \u00B7 SURVIVE FOR +300 \u2014 FALL AND LOSE HALF","#9be7ff");
+  sfx.wolf();
+}
+function endStorm(survived){
+  if(!storm.active)return;
+  const earned=storm.earned;storm.active=false;storm.timer=0;
+  weather={kind:"CLEAR",timer:60};
+  wolves=wolves.filter(w=>!w.frenzy||isNight());
+  if(survived){
+    stats.stormSurvived++;
+    addScore(300,"STORM SURVIVED - BONUS",{raw:true});
+    showBanner("\u{1F31E} STORM SURVIVED +300",
+      "YOU BANKED "+earned.toLocaleString()+" STORM SCORE \u00B7 THE PACK SCATTERS","#ffd98a");
+    sfx.quest();checkFeats();
+  }
+}
+
+/* ---- Alpha boss ---- */
+function bossRef(){return wolves.find(w=>w.boss)||null;}
+function spawnBoss(){
+  const a=Math.random()*TAU,d=600;
+  const bx=clamp(player.x+Math.cos(a)*d,80,WORLD_W-80),
+        by=clamp(player.y+Math.sin(a)*d,80,WORLD_H-80);
+  const name=BOSS_NAMES[(dayCount-1)%BOSS_NAMES.length];
+  wolves.push({x:bx,y:by,hp:320,maxHp:320,dir:1,phase:0,atkCd:0,boss:true,
+    name,state:"THE ALPHA HUNTS",mode:"stalk",modeT:3.6,chargeDir:0,hitDone:false});
+  bossNight=dayCount;
+  showBanner("\u{1F43A} "+name,"NIGHT BOSS \u00B7 DODGE THE RED CHARGE \u00B7 SLAY IT FOR +500 AND THE WOLF-FANG AMULET","#ffb59d");
+  sfx.wolf();
+}
+
+/* ---- 16 road races, 48 medals (B=1, A=2, S=3 per route) ---- */
+function shortName(lm){return lm.name.split(" ").pop().toUpperCase();}
+function buildRoutes(){
+  const V={id:"village",name:"VILLAGE",x:village.x,y:village.y};
+  const nodes=landmarks.map(lm=>({id:lm.id,name:shortName(lm),x:lm.x,y:lm.y}));
+  routes=[];
+  const mid=(a,b)=>({x:(a.x+b.x)/2,y:(a.y+b.y)/2});
+  const add=(from,via,to,label)=>{
+    const cps=via?[mid(from,via),via,mid(via,to)]:nodes;
+    const pts=[from,...cps,to];let dist=0;
+    for(let i=1;i<pts.length;i++)dist+=Math.hypot(pts[i].x-pts[i-1].x,pts[i].y-pts[i-1].y);
+    routes.push({id:routes.length,from,to,cps,
+      label:label||(from.name+" \u2192 "+via.name+" \u2192 "+to.name),
+      dist,parS:dist/420,parA:dist/330,parB:dist/240,gate:null});
+  };
+  /* 16 multi-leg road tours (7-12s sprints; grand loop far longer) */
+  for(let i=0;i<5;i++)add(V,nodes[i],nodes[(i+1)%5]);
+  for(let i=0;i<5;i++)add(nodes[i],V,nodes[(i+2)%5]);
+  for(let i=0;i<5;i++)add(nodes[i],nodes[(i+2)%5],nodes[(i+4)%5]);
+  add(V,null,V,"VALE GRAND LOOP \u00B7 ALL 5 LANDMARKS");
+  const slots={};
+  for(const r of routes){
+    const k=r.from.id;slots[k]=(slots[k]||0)+1;
+    const total=routes.filter(q=>q.from.id===k).length;
+    const ang=0.7+(slots[k]-1)*(TAU/Math.max(1,total));
+    const rad=r.from.id==="village"?218:158;
+    r.gate={x:r.from.x+Math.cos(ang)*rad,y:r.from.y+Math.sin(ang)*rad};
+  }
+}
+function medalsTotal(){return Object.values(raceBest).reduce((a,b)=>a+(b.medals||0),0);}
+function startRace(route){
+  race={route,t:0,cp:0};
+  const best=raceBest[route.id];
+  showBanner("\u{1F3C1} RACE START",
+    route.label+" \u00B7 S "+fmtTime(route.parS)+" \u00B7 A "+fmtTime(route.parA)
+    +(best?" \u00B7 BEST "+fmtTime(best.time)+" "+best.grade:" \u00B7 NO MEDAL YET"),"#ffd98a");
+  sfx.quest();
+}
+function finishRace(){
+  const r=race.route,t=race.t;race=null;raceCooldown=5;
+  stats.racesDone++;
+  const grade=t<=r.parS?"S":t<=r.parA?"A":t<=r.parB?"B":"C";
+  const medals=grade==="S"?3:grade==="A"?2:grade==="B"?1:0;
+  const prev=raceBest[r.id];
+  const isBest=!prev||t<prev.time;
+  raceBest[r.id]={time:isBest?t:prev.time,
+    grade:medals>=(prev?prev.medals:0)?grade:prev.grade,
+    medals:Math.max(medals,prev?prev.medals:0)};
+  const pts=grade==="S"?150:grade==="A"?100:grade==="B"?60:30;
+  addScore(pts,"RACE "+grade+" - "+r.label,{raw:true});
+  showBanner("\u{1F3C1} "+grade+" RANK \u00B7 "+fmtTime(t),
+    r.label+" \u00B7 +"+pts+" SCORE \u00B7 MEDALS "+medalsTotal()+"/48"
+    +(isBest?" \u00B7 NEW BEST!":""),grade==="S"?"#ffd76e":"#ffe9bd");
+  bumpChain();sfx.quest();checkFeats();saveGame(true);
+}
+function updateRace(dt){
+  raceCooldown=Math.max(0,raceCooldown-dt);
+  if(!race){
+    if(player.mounted&&raceCooldown<=0){
+      const g=nearest(routes.map(r=>({x:r.gate.x,y:r.gate.y,r})),74);
+      if(g)startRace(g.r);
+    }
+    return;
+  }
+  race.t+=dt;
+  const r=race.route;
+  const target=race.cp<r.cps.length?r.cps[race.cp]:r.to;
+  const d=Math.hypot(player.x-target.x,player.y-target.y);
+  if(race.cp<r.cps.length&&d<125){
+    race.cp++;bumpChain();addScore(15,"RACE CHECKPOINT "+race.cp+"/"+r.cps.length);
+    floater(player.x,player.y-96,"CHECKPOINT "+race.cp+"/"+r.cps.length,"#ffd98a");
+    burst(player.x,player.y-30,"#ffd98a",16);sfx.pick();
+  }else if(race.cp>=r.cps.length&&d<108){
+    finishRace();
+  }
+}
 
 /* ---------- 9. Synthesized WebAudio SFX (no audio files) ---------- */
 let audioCtx=null,muted=false;
@@ -608,6 +944,10 @@ addEventListener("keydown",e=>{
     if(e.code==="KeyP"||e.code==="Escape")pauseGame(true);
     const n=parseInt(e.key);
     if(n>=1&&n<=ITEMS.length)useItem(ITEMS[n-1]);
+  }else if(gameState==="choice"){
+    if(e.key==="1")chooseCrystal("bank");
+    else if(e.key==="2")chooseCrystal("storm");
+    else if(e.key==="3")chooseCrystal("plant");
   }else if(gameState==="craft"&&(e.code==="KeyC"||e.code==="Escape"))closeCraft();
   else if(gameState==="pause"&&(e.code==="KeyP"||e.code==="Escape"))pauseGame(false);
 });
@@ -738,7 +1078,7 @@ function openCraft(){
 function closeCraft(){$("craftScreen").classList.add("hidden");if(gameState==="craft")gameState="play";}
 function pauseGame(on){
   if(on){gameState="pause";$("pauseScreen").classList.remove("hidden");
-    $("pauseInfo").textContent=`DAY ${dayCount} \u00B7 ${Math.floor(elapsed/60)} min explored \u00B7 QUEST ${Math.min(questIdx,quests.length)}/10 \u00B7 VALE SCORE ${valeScore.toLocaleString()} \u00B7 FEATS ${featsUnlocked.size}/12`;
+    $("pauseInfo").textContent=`DAY ${dayCount} \u00B7 ${Math.floor(elapsed/60)} min explored \u00B7 QUEST ${Math.min(questIdx,quests.length)}/10 \u00B7 VALE SCORE ${valeScore.toLocaleString()} \u00B7 FEATS ${featsUnlocked.size}/15`;
   }else{gameState="play";$("pauseScreen").classList.add("hidden");}
 }
 
@@ -752,7 +1092,11 @@ function saveGame(silent){
       stats:{woodGot:stats.woodGot,firesMade:stats.firesMade,foraged:stats.foraged,
         talked:[...stats.talked],wolvesDown:stats.wolvesDown,nightsSafe:stats.nightsSafe,deaths:stats.deaths,
         rideDist:stats.rideDist,landmarksSeen:[...stats.landmarksSeen],crystalsGot:stats.crystalsGot,
-        regionsSeen:[...stats.regionsSeen],crafted:[...stats.crafted]},
+        regionsSeen:[...stats.regionsSeen],crafted:[...stats.crafted],
+        choices:stats.choices,stormSurvived:stats.stormSurvived,bossDown:stats.bossDown,
+        racesDone:stats.racesDone,chainBest:stats.chainBest},
+      seasonIdx,hasAmulet,raceBest,
+      planted:landmarks.filter(l=>l.planted).map(l=>l.id),
       crystalsTaken:landmarks.filter(l=>!l.crystal).map(l=>l.id),
       fires:fires.map(f=>({x:f.x,y:f.y,tent:!!f.tent}))
     }));
@@ -774,7 +1118,19 @@ function loadGame(){
     stats.regionsSeen=new Set(s.stats.regionsSeen||[]);
     stats.crafted=new Set(s.stats.crafted||[]);
     stats.rideDist=s.stats.rideDist||0;stats.crystalsGot=s.stats.crystalsGot||0;
-    for(const lm of landmarks)if((s.crystalsTaken||[]).includes(lm.id))lm.crystal=false;
+    /* New-system fields default cleanly on pre-upgrade saves */
+    stats.choices=s.stats.choices||{bank:0,storm:0,plant:0};
+    stats.stormSurvived=s.stats.stormSurvived||0;stats.bossDown=s.stats.bossDown||0;
+    stats.racesDone=s.stats.racesDone||0;stats.chainBest=s.stats.chainBest||1;
+    seasonIdx=(s.seasonIdx===undefined?0:s.seasonIdx)%SEASONS.length;minimapBase=null;
+    hasAmulet=!!s.hasAmulet;raceBest=s.raceBest||{};
+    storm={active:false,timer:0,earned:0,reinf:0,from:""};
+    chain={count:0,mult:1,timer:0,decay:0,rideAcc:0};race=null;bossNight=-1;bossTimer=0;
+    for(const lm of landmarks){
+      if((s.crystalsTaken||[]).includes(lm.id))lm.crystal=false;
+      if((s.planted||[]).includes(lm.id))lm.planted=true;
+    }
+    applyVillageGrowth(plantedCount());
     if(s.fires&&s.fires.length)fires=s.fires.map(f=>({x:f.x,y:f.y,placed:true,tent:!!f.tent}));
     return true;
   }catch(e){return false;}
@@ -795,14 +1151,7 @@ function interact(){
     player.x=h.x+34;player.y=h.y+16;toast("\u{1F434} You dismount "+(h.name||"your horse"));sfx.pick();return;
   }
   const lm=nearest(landmarks.filter(l=>l.crystal),110);
-  if(lm){
-    lm.crystal=false;inv.crystal++;stats.crystalsGot++;
-    stats.landmarksSeen.add(lm.id);
-    toast(`\u{1F48E} AETHER CRYSTAL CLAIMED at ${lm.name} (${stats.crystalsGot}/5)`);
-    addScore(120,"CRYSTAL CLAIMED - "+lm.name.split(" ").pop().toUpperCase());
-    burst(lm.x,lm.y-70,"#9be7ff",30);sfx.quest();
-    buildHotbar();checkQuest();return;
-  }
+  if(lm){openCrystalChoice(lm);return;}
   const horse=nearest(horses,86);
   if(horse){
     horse.mounted=true;player.mounted=horse;
@@ -816,6 +1165,7 @@ function interact(){
     .sort((a,b)=>dist2(player.x,player.y,a.e.x,a.e.y)-dist2(player.x,player.y,b.e.x,b.e.y));
   if(!cands.length)return;
   const {e,k}=cands[0];
+  bumpChain();
   player.swing=0.28;player.faceX=Math.sign(e.x-player.x)||player.faceX;
   const power=inv.axe>0?2:1;
   if(k==="tree"){
@@ -859,15 +1209,27 @@ function attack(){
   let hit=false;
   for(const t of targets){
     if(dist2(player.x,player.y,t.x,t.y)<range*range){
-      t.hp-=dmg;hit=true;
+      const crit=t.boss&&t.mode==="recover";
+      const dealt=crit?dmg*2:dmg;
+      t.hp-=dealt;hit=true;bumpChain();
+      if(crit)floater(t.x,t.y-96,"CRIT -"+dealt+"!","#ffd76e");
       const a=Math.atan2(t.y-player.y,t.x-player.x);
       t.x+=Math.cos(a)*34;t.y+=Math.sin(a)*34;
-      burst(t.x,t.y-14,"#ff8a5c",11);floater(t.x,t.y-52,`-${dmg}`,"#ff6b5c");
+      burst(t.x,t.y-14,"#ff8a5c",11);if(!crit)floater(t.x,t.y-52,`-${dealt}`,"#ff6b5c");
       if(t.panic!==undefined)t.panic=3;
       if(t.hp<=0){
         if(wolves.includes(t)){wolves.splice(wolves.indexOf(t),1);stats.wolvesDown++;
-          inv.berry+=1;addScore(80,"WOLF DRIVEN OFF - "+(t.name||"WOLF"));
-          toast("\u{1F43A} Wolf driven off! +1 berries, +80 score");checkQuest();}
+          if(t.boss){
+            stats.bossDown++;hasAmulet=true;
+            addScore(500,"ALPHA SLAIN - "+t.name,{raw:true});
+            showBanner("\u{1F43A} ALPHA SLAIN +500",
+              t.name+" FALLS \u00B7 WOLF-FANG AMULET: +10% SPEED FOREVER","#ffd76e");
+            burst(t.x,t.y-30,"#ffd76e",42);sfx.quest();checkFeats();
+          }else{
+            inv.berry+=1;addScore(80,"WOLF DRIVEN OFF - "+(t.name||"WOLF"));
+            toast("\u{1F43A} Wolf driven off! +1 berries, +80 score");
+          }
+          checkQuest();}
         else{animals.splice(animals.indexOf(t),1);inv.berry+=1;
           addScore(30,t.kind==="deer"?"DEER HUNTED":"RABBIT CAUGHT");
           toast(t.kind==="deer"?"\u{1F98C} Deer hunted - supplies gained":"\u{1F407} Rabbit caught - supplies gained");}
@@ -886,6 +1248,16 @@ function hurtPlayer(dmg,fromX,fromY){
   player.x+=Math.cos(a)*26;player.y+=Math.sin(a)*26;
   if(player.hp<=0){
     player.hp=0;stats.deaths++;gameState="dead";
+    chain={count:0,mult:1,timer:0,decay:0,rideAcc:0};
+    if(storm.active){
+      const penalty=Math.floor(storm.earned/2);
+      valeScore-=penalty;storm.active=false;storm.timer=0;
+      weather={kind:"CLEAR",timer:60};
+      feedEntries.unshift({pts:-penalty,label:"STORM CLAIMED ITS CUT"});
+      if(feedEntries.length>5)feedEntries.length=5;
+      renderFeed();
+    }
+    race=null;
     $("deathScreen").classList.remove("hidden");saveGame(true);
   }
 }
@@ -912,11 +1284,12 @@ function update(dt){
   if(dayTime>=1){dayTime-=1;dayCount++;toast(`\u{1F305} DAY ${dayCount} - the valley wakes`);}
   const night=isNight();
   if(wasNight&&!night){stats.nightsSafe++;addScore(100,"NIGHT SURVIVED - DAY "+dayCount);checkQuest();}
-  if(!wasNight&&night){toast("\u{1F319} NIGHT FALLS - the wolf pack is hunting. Stay by the fire!");sfx.wolf();}
+  if(!wasNight&&night){toast("\u{1F319} NIGHT FALLS - the wolf pack is hunting. Stay by the fire!");sfx.wolf();
+    if(bossNight!==dayCount)bossTimer=7;}
   wasNight=night;
   /* Weather cycle: clear / rain / fog, each with real effects below */
   weather.timer-=dt;
-  if(weather.timer<=0){
+  if(weather.timer<=0&&!storm.active){
     weather.timer=70+Math.random()*60;
     const roll=Math.random();
     weather.kind=roll<0.52?"CLEAR":(roll<0.78?"RAIN":"FOG");
@@ -944,10 +1317,13 @@ function update(dt){
   if(player.moving){
     mx/=Math.max(1,len);my/=Math.max(1,len);
     const rideMul=player.mounted?2.05:1;
-    const sp=player.speed*(sprint?1.55:1)*rideMul*(weather.kind==="RAIN"?0.92:weather.kind==="FOG"?0.97:1);
+    const sp=player.speed*(sprint?1.55:1)*rideMul*(weather.kind==="RAIN"?0.92:weather.kind==="FOG"?0.97:1)
+      *(storm.active?1.4:1)*(hasAmulet?1.1:1);
     const ox=player.x,oy=player.y;
     tryMove(player,mx*sp*dt,my*sp*dt);
-    if(player.mounted){stats.rideDist+=Math.hypot(player.x-ox,player.y-oy);
+    if(player.mounted){const rd=Math.hypot(player.x-ox,player.y-oy);
+      stats.rideDist+=rd;chain.rideAcc+=rd;
+      if(chain.rideAcc>=520){chain.rideAcc=0;bumpChain();}
       player.hunger=clamp(player.hunger-dt*0.22,0,100);
       if(stats.rideDist-rideMilestone>=2400){rideMilestone=stats.rideDist;
         addScore(25,"ROADS RIDDEN - "+meters(stats.rideDist)+"m TOTAL");checkFeats();}}
@@ -1025,21 +1401,64 @@ function update(dt){
         name:WOLF_NAMES[Math.floor(Math.random()*WOLF_NAMES.length)],state:"STALKING YOU"});
     }
   }
-  if(!night&&wolves.length){wolves=[];toast("\u2600\uFE0F Dawn - the pack retreats into the deep forest");}
+  if(!night&&wolves.length&&!storm.active){wolves=[];toast("\u2600\uFE0F Dawn - the pack retreats into the deep forest");}
+  /* Storm countdown + frenzy reinforcements */
+  if(storm.active){
+    storm.timer-=dt;storm.reinf-=dt;
+    if(storm.reinf<=0){storm.reinf=16;if(wolves.length<7)spawnStormWolves(2);}
+    if(storm.timer<=0)endStorm(true);
+  }
+  /* Alpha arrives shortly after nightfall, once per night */
+  if(night&&bossTimer>0&&!bossRef()){
+    bossTimer-=dt;if(bossTimer<=0&&bossNight!==dayCount)spawnBoss();
+  }
+  updateChain(dt);
+  updateRace(dt);
   for(const w of wolves){
     w.phase+=dt*10;w.atkCd-=dt;
     const pd=Math.hypot(player.x-w.x,player.y-w.y);
-    const fireNear=fires.some(f=>dist2(w.x,w.y,f.x,f.y)<210*210);
-    const torchFear=(inv.lantern>0&&pd<330)||(inv.torch>0&&pd<190);
+    if(w.boss){
+      /* Alpha: stalk -> telegraphed windup -> charge -> winded (crit window) */
+      w.modeT-=dt;
+      let bsp=0,bang=Math.atan2(player.y-w.y,player.x-w.x);
+      if(w.mode==="stalk"){
+        w.state="THE ALPHA HUNTS";bsp=172;
+        if(pd<60&&w.atkCd<=0){w.atkCd=1.2;hurtPlayer(14,w.x,w.y);}
+        if(w.modeT<=0&&pd<640){w.mode="windup";w.modeT=1.15;
+          w.chargeDir=bang;w.state="CHARGE INCOMING!";sfx.wolf();}
+      }else if(w.mode==="windup"){
+        w.state="CHARGE INCOMING!";bsp=0;
+        w.x+=(Math.random()-0.5)*3;w.y+=(Math.random()-0.5)*3;
+        if(w.modeT<=0){w.mode="charge";w.modeT=0.62;w.hitDone=false;w.state="CHARGING!";}
+      }else if(w.mode==="charge"){
+        w.state="CHARGING!";bsp=560;bang=w.chargeDir;
+        burst(w.x,w.y-6,"#c9c2b4",2);
+        if(pd<64&&!w.hitDone){w.hitDone=true;hurtPlayer(22,w.x,w.y);}
+        if(w.modeT<=0){w.mode="recover";w.modeT=1.4;w.state="WINDED - STRIKE NOW!";}
+      }else{
+        w.state="WINDED - STRIKE NOW!";bsp=55;
+        if(w.modeT<=0){w.mode="stalk";w.modeT=3+Math.random()*2;}
+      }
+      const bnx=w.x+Math.cos(bang)*bsp*dt,bny=w.y+Math.sin(bang)*bsp*dt;
+      if(bsp>0&&walkable(bnx,bny)){w.x=bnx;w.y=bny;}
+      w.dir=Math.cos(w.mode==="windup"||w.mode==="charge"?w.chargeDir:bang)>=0?1:-1;
+      continue;
+    }
+    const fireR=w.frenzy?125:210;
+    const fireNear=fires.some(f=>dist2(w.x,w.y,f.x,f.y)<fireR*fireR);
+    const beaconNear=landmarks.some(l=>l.planted&&dist2(w.x,w.y,l.x,l.y)<285*285);
+    const torchFear=!w.frenzy&&((inv.lantern>0&&pd<330)||(inv.torch>0&&pd<190));
+    const flee=fireNear||torchFear||beaconNear;
     let ang;
-    if(fireNear||torchFear)ang=Math.atan2(w.y-player.y,w.x-player.x); // (see outline at top of script)
+    if(flee)ang=Math.atan2(w.y-player.y,w.x-player.x);
     else ang=Math.atan2(player.y-w.y,player.x-w.x);
-    w.state=(fireNear||torchFear)?"CIRCLING FIRE":(pd<70?"LUNGING":"STALKING YOU");
-    const sp=(fireNear||torchFear?120:158)*(weather.kind==="RAIN"?0.9:1)*dt;
+    w.state=beaconNear?"REPELLED BY BEACON":(fireNear||torchFear)?"CIRCLING FIRE"
+      :(w.frenzy?"STORM FRENZY":(pd<70?"LUNGING":"STALKING YOU"));
+    const sp=(flee?150:(w.frenzy?192:158))*(weather.kind==="RAIN"&&!w.frenzy?0.9:1)*dt;
     const nx=w.x+Math.cos(ang)*sp,ny=w.y+Math.sin(ang)*sp;
     if(walkable(nx,ny)){w.x=nx;w.y=ny;}
     w.dir=Math.cos(ang)>=0?1:-1;
-    if(pd<44&&w.atkCd<=0){w.atkCd=1.1;hurtPlayer(9,w.x,w.y);}
+    if(pd<44&&w.atkCd<=0){w.atkCd=1.1;hurtPlayer(w.frenzy?10:9,w.x,w.y);}
   }
   // Particles + floaters
   for(const p of particles){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=260*dt;p.life-=dt;}
@@ -1085,7 +1504,38 @@ function updateHUD(night){
   const wi=WEATHER_INFO[weather.kind];
   $("weatherLine").textContent=wi.icon+" "+wi.label+" - "+wi.note;
   $("scoreVal").textContent=valeScore.toLocaleString();
-  $("featsVal").textContent="FEATS "+featsUnlocked.size+"/12";
+  $("featsVal").textContent="FEATS "+featsUnlocked.size+"/15";
+  const se=SEASONS[seasonIdx];
+  $("seasonLine").textContent=se.icon+" SEASON: "+se.name+" ("+(seasonIdx+1)+"/5) \u00B7 MEDALS "+medalsTotal()+"/48"
+    +(hasAmulet?" \u00B7 \u{1F9B7} AMULET +10%":"");
+  $("fateLine").textContent=storm.active
+    ?"\u26C8\uFE0F STORM "+fmtTime(storm.timer)+" \u00B7 SCORE x3 \u00B7 SPEED +40% \u00B7 BANKED +"+storm.earned.toLocaleString()+" \u00B7 SURVIVE +300"
+    :("\u{1F48E} FATES BANK "+stats.choices.bank+" \u00B7 STORM "+stats.choices.storm+" \u00B7 PLANT "+stats.choices.plant
+      +" \u00B7 BEACONS "+plantedCount()+"/5");
+  $("chainLine").textContent=chain.count>0
+    ?"\u{1F525} CHAIN x"+chain.mult+" \u00B7 "+chain.count+" LINKS \u00B7 "+Math.max(0,chain.timer).toFixed(0)+"s TO KEEP IT"
+    :"\u{1F525} CHAIN x1 \u2014 gather, fight, ride to build it";
+  $("chainLine").style.color=["#ffb347","#ffb347","#ff9a3c","#ff7a3c","#ff5c3c","#ffd76e"][chain.mult];
+  const boss=bossRef();
+  document.body.classList.toggle("bossOn",!!boss);
+  $("bossBar").classList.toggle("hidden",!boss);
+  if(boss){
+    $("bossName").textContent="\u{1F43A} "+boss.name+" \u00B7 HP "+Math.max(0,Math.ceil(boss.hp))+"/"+boss.maxHp;
+    $("bossFill").style.width=(Math.max(0,boss.hp)/boss.maxHp*100)+"%";
+    $("bossWarn").textContent=boss.mode==="windup"?"\u26A0 CHARGE INCOMING \u2014 DODGE SIDEWAYS!"
+      :boss.mode==="charge"?"\u26A0 CHARGING!"
+      :boss.mode==="recover"?"WINDED \u2014 STRIKE NOW FOR CRIT x2":"";
+  }
+  $("raceHud").classList.toggle("hidden",!race);
+  if(race){
+    const r=race.route,best=raceBest[r.id];
+    $("raceRoute").textContent="\u{1F3C1} "+r.label;
+    $("raceTime").textContent=fmtTime(race.t);
+    $("raceSub").textContent=(race.cp<r.cps.length
+        ?"CHECKPOINT "+race.cp+"/"+r.cps.length+" \u00B7 FOLLOW THE GOLD BEACON"
+        :"FINAL STRETCH \u00B7 "+meters(Math.hypot(player.x-r.to.x,player.y-r.to.y))+"m TO FINISH")
+      +" \u00B7 S "+fmtTime(r.parS)+(best?" \u00B7 BEST "+fmtTime(best.time)+" "+best.grade:"");
+  }
   const nearLm=nearest(landmarks,520);
   $("biomeLabel").textContent=(player.mounted?"\u{1F434} RIDING "+(player.mounted.name||"")+" \u00B7 ":"")
     +(nearLm?nearLm.icon+" "+nearLm.name.split(" ").pop().toUpperCase():BIOME_NAME[tileAtPx(player.x,player.y)]);
@@ -1107,11 +1557,11 @@ function updateHUD(night){
       const seen=stats.landmarksSeen.has(lm.id);
       const short=lm.name.split(" ").pop();
       return `<div class="trkRow${seen?"":" done"}"><span>${lm.icon} ${short}</span>`
-        +`<span><span class="cr">${lm.crystal?"\u25C6 CRYSTAL":"\u25C7 CLAIMED"}</span> <span class="d">${d}m</span></span></div>`;
+        +`<span><span class="cr">${lm.crystal?"\u25C6 CRYSTAL":lm.planted?"\u{1F331} BEACON":"\u25C7 CLAIMED"}</span> <span class="d">${d}m</span></span></div>`;
     }).join("");
     $("threatList").innerHTML=wolves.length
       ?wolves.slice().sort((a,b)=>dist2(player.x,player.y,a.x,a.y)-dist2(player.x,player.y,b.x,b.y)).slice(0,3)
-        .map(w=>`<div class="trkRow threat"><span>\u{1F43A} ${w.name||"WOLF"} ${(w.state||"STALKING").split(" ")[0]}</span>`
+        .map(w=>`<div class="trkRow threat"><span>\u{1F43A} ${w.boss?"\u2605 ":""}${w.name||"WOLF"} ${(w.state||"STALKING").split(" ")[0]}</span>`
           +`<span class="d">${meters(Math.hypot(w.x-player.x,w.y-player.y))}m \u00B7 HP ${Math.max(0,w.hp)}</span></div>`).join("")
       :`<div class="trkRow"><span>${night?"\u{1F43A} Pack prowling nearby":"\u2600\uFE0F No wolves by day"}</span>`
         +`<span class="d">${night?"stay near fire":"wolves at dusk"}</span></div>`;
@@ -1119,7 +1569,8 @@ function updateHUD(night){
   const tip=$("interactTip");
   let txt="";
   if(player.mounted)txt="E \u00B7 DISMOUNT \u{1F434}";
-  else if(nearest(landmarks.filter(l=>l.crystal),110))txt="E \u00B7 CLAIM AETHER CRYSTAL \u{1F48E}";
+  else if(nearest(landmarks.filter(l=>l.crystal),110))txt="E \u00B7 CRYSTAL CHOICE \u{1F48E} BANK / STORM / PLANT";
+  else if(player.mounted&&!race&&nearest(routes.map(r=>({x:r.gate.x,y:r.gate.y})),150))txt="\u{1F3C1} RACE GATE \u2014 RIDE THROUGH TO START";
   else if(nearest(horses,86)){const h=nearest(horses,86);txt="E \u00B7 RIDE "+(h.name||"HORSE")+" \u{1F434}";}
   else if(dialogNpc)txt="";
   else if(nearest(npcs,74))txt="E \u00B7 TALK";
@@ -1146,7 +1597,8 @@ function drawWorld(now){
   const y0=Math.max(0,Math.floor(cam.y/TILE)),y1=Math.min(MAP_H-1,Math.ceil((cam.y+viewH)/TILE));
   for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){
     const t=tiles[y*MAP_W+x],sx=x*TILE-cam.x,sy=y*TILE-cam.y;
-    const cols=TILE_COLORS[t];
+    const cols=t===T.GRASS?SEASONS[seasonIdx].grass
+      :t===T.FOREST?SEASONS[seasonIdx].forest:TILE_COLORS[t];
     ctx.fillStyle=cols[(x+y)%2];ctx.fillRect(sx,sy,TILE+1,TILE+1);
     const h=tileRand[y*MAP_W+x],h2=(h*7.31)%1,h3=(h*13.73)%1,h4=(h*29.17)%1,h5=(h*43.91)%1;
     if(t===T.WATER){
@@ -1277,7 +1729,7 @@ function drawTree(t,now){
     ctx.fillStyle="#e8e2d4";ctx.fillRect(x-3.5*s,y-52*s,7*s,58*s);
     ctx.fillStyle="#4a4238";
     for(let i=0;i<4;i++)ctx.fillRect(x-3.5*s,y-(14+i*11)*s,7*s,2.4*s);
-    const pinks=["#d98cae","#e6a4bf","#f0bcd0"];
+    const pinks=SEASONS[seasonIdx].birch;
     [[0,-78,27],[-20,-60,20],[20,-60,20]].forEach((c,i)=>{
       ctx.fillStyle=pinks[i%3];ctx.beginPath();
       ctx.arc(x+c[0]*s+sway,y+c[1]*s,c[2]*s,0,TAU);ctx.fill();
@@ -1287,7 +1739,7 @@ function drawTree(t,now){
     ctx.strokeStyle="#6d4a2c";ctx.lineWidth=5*s;ctx.beginPath();
     ctx.moveTo(x,y-30*s);ctx.lineTo(x-18*s,y-48*s);
     ctx.moveTo(x,y-32*s);ctx.lineTo(x+18*s,y-50*s);ctx.stroke();
-    const greens=["#2f6b33","#3c7f3e","#4c9448"];
+    const greens=SEASONS[seasonIdx].canopy;
     [[0,-62,34],[-24,-44,25],[24,-44,25],[0,-40,28]].forEach((c,i)=>{
       ctx.fillStyle=greens[i%3];ctx.beginPath();
       ctx.arc(x+c[0]*s+sway,y+c[1]*s,c[2]*s,0,TAU);ctx.fill();
@@ -1478,10 +1930,24 @@ function drawLandmark(lm,now){
     ctx.fillStyle="rgba(255,255,255,.85)";ctx.beginPath();
     ctx.moveTo(cx2,cy-27);ctx.lineTo(cx2+13,cy-4);ctx.lineTo(cx2,cy+2);ctx.closePath();ctx.fill();
   }
-  // (see outline at top of script)
+  if(lm.planted){
+    const pulse=1+Math.sin(now*0.004+lm.x)*0.06;
+    ctx.strokeStyle="rgba(155,225,93,.85)";ctx.lineWidth=4;
+    ctx.beginPath();ctx.ellipse(x,y+12,118*pulse,40*pulse,0,0,TAU);ctx.stroke();
+    ctx.strokeStyle="rgba(155,231,255,.55)";ctx.lineWidth=2.4;
+    ctx.beginPath();ctx.ellipse(x,y+12,142*pulse,49*pulse,0,0,TAU);ctx.stroke();
+    const bg2=ctx.createLinearGradient(x,y-300,x,y);
+    bg2.addColorStop(0,"rgba(155,231,255,0)");bg2.addColorStop(1,"rgba(155,231,255,.4)");
+    ctx.fillStyle=bg2;ctx.beginPath();
+    ctx.moveTo(x-13,y-300);ctx.lineTo(x+13,y-300);ctx.lineTo(x+30,y+8);ctx.lineTo(x-30,y+8);
+    ctx.closePath();ctx.fill();
+    ctx.fillStyle="#9be7ff";ctx.beginPath();
+    ctx.moveTo(x,y-318+Math.sin(now*0.003)*6);ctx.lineTo(x+12,y-294);ctx.lineTo(x,y-272);ctx.lineTo(x-12,y-294);
+    ctx.closePath();ctx.fill();
+  }
   ctx.font="800 15px 'Segoe UI',system-ui,sans-serif";ctx.textAlign="center";
   const label=lm.icon+" "+lm.name.split(" ").pop()+" \u00B7 "+meters(Math.hypot(lm.x-player.x,lm.y-player.y))+"m"
-    +(lm.crystal?" \u00B7 \u25C6 CRYSTAL":" \u00B7 \u25C7 CLAIMED"),tw=ctx.measureText(label).width;
+    +(lm.crystal?" \u00B7 \u25C6 CRYSTAL CHOICE":lm.planted?" \u00B7 \u{1F331} BEACON":" \u00B7 \u25C7 CLAIMED"),tw=ctx.measureText(label).width;
   if(x<-30||x>viewW+30||y<-60||y>viewH+10)return;
   const lx=clamp(x,tw/2+16,viewW-tw/2-16);
   ctx.fillStyle="rgba(16,22,34,.72)";
@@ -1692,13 +2158,26 @@ function drawAnimal(a){
 }
 function drawWolf(w){
   const x=w.x-cam.x,y=w.y-cam.y;
-  shadow(w.x,w.y+12,25);
-  ctx.save();ctx.translate(x,y);ctx.scale(w.dir,1);
+  if(w.boss&&(w.mode==="windup"||w.mode==="charge")){
+    const prog=w.mode==="windup"?1-w.modeT/1.15:1;
+    ctx.strokeStyle=`rgba(229,72,77,${0.45+prog*0.5})`;ctx.lineWidth=4;
+    ctx.beginPath();ctx.ellipse(x,y+14,58+prog*30,20+prog*10,0,0,TAU);ctx.stroke();
+    ctx.strokeStyle="rgba(229,72,77,.75)";ctx.lineWidth=13;ctx.setLineDash([16,12]);
+    ctx.beginPath();ctx.moveTo(x,y-8);
+    ctx.lineTo(x+Math.cos(w.chargeDir)*360,y-8+Math.sin(w.chargeDir)*360);ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.font="900 17px 'Segoe UI',system-ui,sans-serif";ctx.textAlign="center";
+    ctx.fillStyle="#ff8a5c";ctx.strokeStyle="rgba(0,0,0,.7)";ctx.lineWidth=4;
+    const warn=w.mode==="windup"?"\u26A0 CHARGE INCOMING":"\u26A0 CHARGING!";
+    ctx.strokeText(warn,x,y-104);ctx.fillText(warn,x,y-104);
+  }
+  shadow(w.x,w.y+12,w.boss?46:25);
+  ctx.save();ctx.translate(x,y);ctx.scale(w.dir*(w.boss?1.85:1),w.boss?1.85:1);
   ctx.strokeStyle="#3c4149";ctx.lineWidth=5;ctx.lineCap="round";
   const ls=Math.sin(w.phase)*8;
   ctx.beginPath();
   ctx.moveTo(-15,2);ctx.lineTo(-15+ls,18);ctx.moveTo(15,2);ctx.lineTo(15-ls,18);ctx.stroke();
-  ctx.fillStyle="#4a5058";ctx.beginPath();ctx.ellipse(0,-8,27,14,0,0,TAU);ctx.fill();
+  ctx.fillStyle=w.boss?"#2e2a30":w.frenzy?"#54424a":"#4a5058";ctx.beginPath();ctx.ellipse(0,-8,27,14,0,0,TAU);ctx.fill();
   ctx.fillStyle="#5d646e";ctx.beginPath();ctx.ellipse(-2,-13,20,9,0,0,TAU);ctx.fill();
   ctx.beginPath();ctx.moveTo(-26,-12);ctx.quadraticCurveTo(-44,-20,-46,-6);
   ctx.quadraticCurveTo(-34,-2,-26,-4);ctx.closePath();ctx.fill();
@@ -1709,8 +2188,9 @@ function drawWolf(w){
   ctx.fillStyle="#fff";ctx.beginPath();
   ctx.moveTo(38,-11);ctx.lineTo(41,-6);ctx.lineTo(35,-7);ctx.closePath();ctx.fill();
   ctx.restore();
-  if(w.hp<(w.maxHp||40)){ctx.fillStyle="rgba(0,0,0,.55)";ctx.fillRect(x-22,y-54,44,6);
-    ctx.fillStyle="#e5484d";ctx.fillRect(x-22,y-54,44*Math.max(0,w.hp)/(w.maxHp||40),6);}
+  if(w.hp<(w.maxHp||40)){const bw=w.boss?96:44,by=w.boss?-92:-54;
+    ctx.fillStyle="rgba(0,0,0,.55)";ctx.fillRect(x-bw/2,y+by,bw,7);
+    ctx.fillStyle="#e5484d";ctx.fillRect(x-bw/2,y+by,bw*Math.max(0,w.hp)/(w.maxHp||40),7);}
 }
 function darknessAlpha(){
   // (see outline at top of script)
@@ -1739,7 +2219,7 @@ function drawLighting(){
   for(const f of fires)light(f.x-cam.x,f.y-cam.y,228,0.95);
   for(const h of houses)light(h.x-cam.x,h.y-cam.y,150,0.55);
   for(const l of roadLamps)light(l.x-cam.x,l.y-cam.y,120,0.6);
-  for(const lm of landmarks)light(lm.x-cam.x,lm.y-cam.y-60,lm.crystal?230:170,0.7);
+  for(const lm of landmarks)light(lm.x-cam.x,lm.y-cam.y-60,lm.planted?330:lm.crystal?230:170,lm.planted?0.95:0.7);
   ctx.drawImage(off,0,0);
   // (see outline at top of script)
   ctx.globalCompositeOperation="lighter";
@@ -1754,12 +2234,14 @@ function drawLighting(){
 let minimapBase=null,minimapSeed=null;
 function drawMinimap(){
   const mm=$("minimap"),m=mm.getContext("2d"),S=mm.width,scale=S/MAP_W;
-  if(!minimapBase||minimapSeed!==SEED){
-    minimapSeed=SEED;minimapBase=document.createElement("canvas");
+  if(!minimapBase||minimapSeed!==SEED*10+seasonIdx){
+    minimapSeed=SEED*10+seasonIdx;minimapBase=document.createElement("canvas");
     minimapBase.width=S;minimapBase.height=S;
     const b=minimapBase.getContext("2d");
     for(let y=0;y<MAP_H;y++)for(let x=0;x<MAP_W;x++){
-      b.fillStyle=TILE_COLORS[tiles[y*MAP_W+x]][0];
+      const tt=tiles[y*MAP_W+x];
+      b.fillStyle=(tt===T.GRASS?SEASONS[seasonIdx].grass
+        :tt===T.FOREST?SEASONS[seasonIdx].forest:TILE_COLORS[tt])[0];
       b.fillRect(x*scale,y*scale,scale+0.6,scale+0.6);
     }
   }
@@ -1788,7 +2270,10 @@ function drawMinimap(){
   m.fillStyle="#ff8a5c";
   for(const f of fires){m.beginPath();m.arc(f.x/WORLD_W*S,f.y/WORLD_H*S,2.6,0,TAU);m.fill();}
   m.fillStyle="#e5484d";
-  for(const w of wolves){m.beginPath();m.arc(w.x/WORLD_W*S,w.y/WORLD_H*S,3,0,TAU);m.fill();}
+  for(const w of wolves){m.beginPath();m.arc(w.x/WORLD_W*S,w.y/WORLD_H*S,w.boss?5:3,0,TAU);m.fill();}
+  if(race){const r=race.route,t=race.cp<r.cps.length?r.cps[race.cp]:r.to;
+    m.strokeStyle="#ffd76e";m.lineWidth=2.4;m.beginPath();
+    m.arc(t.x/WORLD_W*S,t.y/WORLD_H*S,6+Math.sin(performance.now()*0.008)*2,0,TAU);m.stroke();}
   const px=player.x/WORLD_W*S,py=player.y/WORLD_H*S;
   m.fillStyle="#fff";m.strokeStyle="#2f6b33";m.lineWidth=2;
   m.beginPath();m.arc(px,py,4.4,0,TAU);m.fill();m.stroke();
@@ -1802,7 +2287,8 @@ function drawNameplates(){
   const plates=[];
   for(const w of wolves){
     const d=Math.hypot(w.x-player.x,w.y-player.y);
-    if(d<sight+220)plates.push({x:w.x,y:w.y-78,title:"\u{1F43A} "+(w.name||"WOLF"),
+    if(d<sight+220)plates.push({x:w.x,y:w.y-(w.boss?128:78),
+      title:(w.boss?"\u2605 BOSS \u00B7 ":"\u{1F43A} ")+(w.name||"WOLF"),
       sub:meters(d)+"m \u00B7 "+(w.state||"STALKING YOU")+" \u00B7 HP "+Math.max(0,w.hp),color:"#ffb59d"});
   }
   for(const n of npcs){
@@ -1841,6 +2327,67 @@ function drawNameplates(){
     ctx.fillStyle="rgba(243,234,216,.92)";ctx.fillText(pl.sub,sx,sy+12);
   }
 }
+function drawRaceGate(r,now){
+  const x=r.gate.x-cam.x,y=r.gate.y-cam.y;
+  const best=raceBest[r.id];
+  const flagCol=!best?"#8d99a6":best.grade==="S"?"#ffd76e":best.grade==="A"?"#cfd8e2":"#e0a83c";
+  shadow(r.gate.x,r.gate.y+16,52);
+  ctx.strokeStyle="rgba(255,217,138,.75)";ctx.lineWidth=3.4;
+  ctx.beginPath();ctx.ellipse(x,y+16,64+Math.sin(now*0.005+r.id)*4,20,0,0,TAU);ctx.stroke();
+  ctx.fillStyle="#6d4a2c";ctx.fillRect(x-52,y-96,9,112);ctx.fillRect(x+43,y-96,9,112);
+  for(let i=0;i<8;i++)for(let j=0;j<2;j++){
+    ctx.fillStyle=(i+j)%2?"#1c2230":"#f3ead8";
+    ctx.fillRect(x-52+i*13,y-96+j*11,13,11);
+  }
+  ctx.fillStyle=flagCol;ctx.beginPath();
+  const wav=Math.sin(now*0.007+r.id*2)*4;
+  ctx.moveTo(x-47,y-96);ctx.lineTo(x-47,y-126);ctx.lineTo(x-16,y-118+wav);ctx.lineTo(x-47,y-108);
+  ctx.closePath();ctx.fill();
+  ctx.fillStyle=flagCol;ctx.beginPath();
+  ctx.moveTo(x+47,y-96);ctx.lineTo(x+47,y-126);ctx.lineTo(x+16,y-118-wav);ctx.lineTo(x+47,y-108);
+  ctx.closePath();ctx.fill();
+  ctx.font="900 19px 'Segoe UI',system-ui,sans-serif";ctx.textAlign="center";
+  ctx.fillText("\u{1F3C1}",x,y-78);
+}
+function drawRaceTarget(now){
+  if(!race)return;
+  const r=race.route;
+  const t=race.cp<r.cps.length?r.cps[race.cp]:r.to;
+  const x=t.x-cam.x,y=t.y-cam.y;
+  const g=ctx.createLinearGradient(x,y-340,x,y);
+  g.addColorStop(0,"rgba(255,215,110,0)");g.addColorStop(1,"rgba(255,215,110,.5)");
+  ctx.fillStyle=g;ctx.beginPath();
+  ctx.moveTo(x-16,y-340);ctx.lineTo(x+16,y-340);ctx.lineTo(x+38,y+10);ctx.lineTo(x-38,y+10);
+  ctx.closePath();ctx.fill();
+  ctx.strokeStyle="#ffd76e";ctx.lineWidth=4.4;
+  ctx.beginPath();ctx.ellipse(x,y+12,74+Math.sin(now*0.006)*7,25,0,0,TAU);ctx.stroke();
+  ctx.font="900 30px 'Segoe UI',system-ui,sans-serif";ctx.textAlign="center";
+  ctx.fillText(race.cp<r.cps.length?"\u{1F6A9}":"\u{1F3C1}",x,y-52+Math.sin(now*0.005)*7);
+  ctx.font="900 15px 'Segoe UI',system-ui,sans-serif";
+  const lbl=(race.cp<r.cps.length?"CHECKPOINT "+(race.cp+1)+"/"+r.cps.length:"FINISH")
+    +" \u00B7 "+meters(Math.hypot(player.x-t.x,player.y-t.y))+"m";
+  const tw=ctx.measureText(lbl).width;
+  ctx.fillStyle="rgba(16,22,34,.78)";
+  ctx.beginPath();ctx.roundRect(x-tw/2-12,y-44,tw+24,26,13);ctx.fill();
+  ctx.fillStyle="#ffd98a";ctx.fillText(lbl,x,y-26);
+}
+function drawGateLabel(now){
+  if(gameState==="title"||race)return;
+  let bestR=null,bd=560*560;
+  for(const r of routes){const d=dist2(player.x,player.y,r.gate.x,r.gate.y);
+    if(d<bd){bd=d;bestR=r;}}
+  if(!bestR)return;
+  const r=bestR,b=raceBest[r.id];
+  const x=clamp(r.gate.x-cam.x,230,viewW-230),y=r.gate.y-cam.y-142;
+  const lbl="\u{1F3C1} RACE "+r.label+" \u00B7 S "+fmtTime(r.parS)
+    +(b?" \u00B7 BEST "+fmtTime(b.time)+" "+b.grade+" \u00B7 MEDALS "+b.medals+"/3":" \u00B7 RIDE THROUGH MOUNTED");
+  ctx.font="800 13.5px 'Segoe UI',system-ui,sans-serif";ctx.textAlign="center";
+  const tw=ctx.measureText(lbl).width;
+  ctx.fillStyle="rgba(16,22,34,.78)";
+  ctx.beginPath();ctx.roundRect(x-tw/2-13,y-19,tw+26,28,14);ctx.fill();
+  ctx.strokeStyle="rgba(255,215,110,.65)";ctx.lineWidth=1.5;ctx.stroke();
+  ctx.fillStyle="#ffe9bd";ctx.fillText(lbl,x,y);
+}
 function render(now){
   ctx.setTransform(1,0,0,1,0,0);
   ctx.fillStyle="#79b657";ctx.fillRect(0,0,canvas.width,canvas.height);
@@ -1850,6 +2397,7 @@ function render(now){
   const drawables=[];
   const inView=(x,y,pad)=>x>cam.x-pad&&x<cam.x+viewW+pad&&y>cam.y-pad&&y<cam.y+viewH+pad;
   for(const l of roadLamps)if(inView(l.x,l.y,80))drawables.push({y:l.y,f:()=>drawLamp(l,now)});
+  for(const r of routes)if(inView(r.gate.x,r.gate.y,150))drawables.push({y:r.gate.y+16,f:()=>drawRaceGate(r,now)});
   for(const d of decor)if(inView(d.x,d.y,110))drawables.push({y:d.y+10,f:()=>drawDecor(d,now)});
   for(const lm of landmarks)if(inView(lm.x,lm.y,340))drawables.push({y:lm.y+14,f:()=>drawLandmark(lm,now)});
   for(const h of houses)if(inView(h.x,h.y,160))drawables.push({y:h.y+40,f:()=>drawHouse(h,night)});
@@ -1872,6 +2420,7 @@ function render(now){
       drawPerson(player.x,player.y,player.dir,player.walkPhase,player.moving,"#3f7d3a",null,true)});
   }
   drawables.sort((a,b)=>a.y-b.y).forEach(d=>d.f());
+  drawRaceTarget(now);drawGateLabel(now);
   for(const p of particles){
     ctx.globalAlpha=clamp(p.life*1.8,0,1);ctx.fillStyle=p.color;
     ctx.beginPath();ctx.arc(p.x-cam.x,p.y-cam.y,p.size,0,TAU);ctx.fill();
@@ -1894,20 +2443,21 @@ function render(now){
       ctx.moveTo(bx-11,by+fl);ctx.quadraticCurveTo(bx-4,by-5,bx,by);
       ctx.quadraticCurveTo(bx+4,by-5,bx+11,by+fl);ctx.stroke();
     }
-    // drifting pollen + falling leaves
-    for(let i=0;i<34;i++){
-      const px2=(hash2(i,21)*viewW+now*0.018*(1+i%3))%(viewW+40)-20;
-      const py2=(hash2(9,i)*viewH+Math.sin(now*0.0012+i*2.1)*26+viewH)%viewH;
-      ctx.fillStyle=`rgba(255,244,190,${0.35+0.3*Math.abs(Math.sin(now*0.002+i))})`;
-      ctx.beginPath();ctx.arc(px2,py2,1.9,0,TAU);ctx.fill();
-    }
-    for(let i=0;i<9;i++){
-      const lx=(hash2(i,33)*viewW+now*0.03)%(viewW+60)-30;
-      const ly=(hash2(4,i)*viewH+now*0.022*(1+(i%3)*0.4))%(viewH+40)-20;
+    // seasonal fall: spring petals / summer pollen / autumn leaves /
+    // winter snow / aether sparks, tinted by the current season
+    const fallCols=SEASONS[seasonIdx].fall;
+    for(let i=0;i<46;i++){
+      const speed=seasonIdx===3?0.055:seasonIdx===4?-0.02:0.03;
+      const lx=(hash2(i,33)*viewW+now*0.02*(1+i%3)+Math.sin(now*0.001+i*2.2)*30)%(viewW+60)-30;
+      const ly=((hash2(4,i)*viewH+now*speed*(1+(i%3)*0.4))%(viewH+40)+viewH+40)%(viewH+40)-20;
       ctx.save();ctx.translate(lx,ly);ctx.rotate(now*0.002+i);
-      ctx.fillStyle=i%2?"rgba(224,168,60,.8)":"rgba(160,190,90,.8)";
-      ctx.beginPath();ctx.ellipse(0,0,5,2.8,0,0,TAU);ctx.fill();ctx.restore();
+      ctx.globalAlpha=0.55+0.4*Math.abs(Math.sin(now*0.002+i));
+      ctx.fillStyle=fallCols[i%fallCols.length];
+      if(seasonIdx===3){ctx.beginPath();ctx.arc(0,0,2.6+(i%3),0,TAU);ctx.fill();}
+      else{ctx.beginPath();ctx.ellipse(0,0,seasonIdx===1?2.4:5.4,seasonIdx===1?2.4:3,0,0,TAU);ctx.fill();}
+      ctx.restore();
     }
+    ctx.globalAlpha=1;
   }else{
     for(let i=0;i<38;i++){
       const fx=(hash2(i,7)*WORLD_W+Math.sin(now*0.001+i*2.4)*60-cam.x+WORLD_W)%WORLD_W;
@@ -1930,6 +2480,27 @@ function render(now){
     const sg=ctx.createRadialGradient(sunX,canvas.height*0.24,10,sunX,canvas.height*0.24,canvas.width*0.62);
     sg.addColorStop(0,`rgba(255,196,96,${0.34*dawnDusk})`);sg.addColorStop(1,"rgba(255,196,96,0)");
     ctx.fillStyle=sg;ctx.fillRect(0,0,canvas.width,canvas.height);
+  }
+  if(gameState!=="title"){
+    ctx.fillStyle=SEASONS[seasonIdx].wash;ctx.fillRect(0,0,canvas.width,canvas.height);
+    if(seasonIdx===4){ /* aether aurora ribbons */
+      for(let band=0;band<3;band++){
+        ctx.beginPath();
+        for(let x=0;x<=canvas.width;x+=36){
+          const y=52+band*46+Math.sin(x*0.004+now*0.0006+band*1.7)*30;
+          x===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
+        }
+        ctx.strokeStyle=["rgba(120,255,190,.34)","rgba(155,231,255,.28)","rgba(185,167,255,.26)"][band];
+        ctx.lineWidth=26-band*6;ctx.lineCap="round";ctx.stroke();
+      }
+    }
+    if(storm.active){ /* storm vignette pulse */
+      const sv=ctx.createRadialGradient(canvas.width/2,canvas.height/2,canvas.height*0.3,
+        canvas.width/2,canvas.height/2,canvas.height*0.92);
+      sv.addColorStop(0,"rgba(30,60,110,0)");
+      sv.addColorStop(1,`rgba(24,48,96,${0.34+Math.sin(now*0.004)*0.08})`);
+      ctx.fillStyle=sv;ctx.fillRect(0,0,canvas.width,canvas.height);
+    }
   }
   if(weather.kind==="RAIN"&&gameState!=="title"){
     ctx.strokeStyle="rgba(190,220,255,.5)";ctx.lineWidth=1.6;ctx.beginPath();
@@ -1983,10 +2554,10 @@ function loop(now){
 }
 
 /* ---------- Boot / title screen ---------- */
-function startGame(fresh){
+function startGame(fresh,seedOverride){
   ensureAudio();
   if(fresh){
-    SEED=(Date.now()%100000000)|0;
+    SEED=seedOverride||((Date.now()%100000000)|0);
     genWorld();scatter();
     player.x=village.x;player.y=village.y+90;player.hp=100;player.st=100;player.hunger=100;
     valeScore=0;feedEntries=[];featsUnlocked=new Set();rideMilestone=0;
@@ -1995,12 +2566,19 @@ function startGame(fresh){
     player.mounted=null;
     questIdx=0;dayTime=0.33;dayCount=1;elapsed=0;
     stats={woodGot:0,firesMade:0,foraged:0,talked:new Set(),wolvesDown:0,nightsSafe:0,deaths:0,
-      rideDist:0,landmarksSeen:new Set(),crystalsGot:0,regionsSeen:new Set(),crafted:new Set()};
+      rideDist:0,landmarksSeen:new Set(),crystalsGot:0,regionsSeen:new Set(),crafted:new Set(),
+      choices:{bank:0,storm:0,plant:0},stormSurvived:0,bossDown:0,racesDone:0,chainBest:1};
+    seasonIdx=0;minimapBase=null;hasAmulet=false;raceBest={};race=null;raceCooldown=0;
+    storm={active:false,timer:0,earned:0,reinf:0,from:""};
+    chain={count:0,mult:1,timer:0,decay:0,rideAcc:0};
+    pendingChoice=null;bossNight=-1;bossTimer=0;bannerQueue=[];bannerBusy=false;
     try{localStorage.removeItem(SAVE_KEY);}catch(e){}
   }else if(!loadGame()){
     genWorld();scatter();
   }
   wolves=[];dialogNpc=null;$("dialog").classList.add("hidden");
+  $("choiceScreen").classList.add("hidden");
+  if(isNight()&&bossNight!==dayCount)bossTimer=7;
   $("startScreen").classList.add("hidden");
   $("hud").classList.remove("hidden");
   gameState="play";wasNight=isNight();
@@ -2026,10 +2604,30 @@ $("btnQuit").onclick=()=>{
   $("hud").classList.add("hidden");$("startScreen").classList.remove("hidden");
   if(hasSave())$("btnContinue").classList.remove("hidden");
 };
+$("fateBank").onclick=()=>chooseCrystal("bank");
+$("fateStorm").onclick=()=>chooseCrystal("storm");
+$("fatePlant").onclick=()=>chooseCrystal("plant");
+/* Small handle for automated smoke tests / screenshot staging */
+window.AETHER={player,inv,startGame,openCrystalChoice,chooseCrystal,spawnBoss,startRace,
+  addScore,bumpChain,attack,hurtPlayer,update,saveGame,loadGame,showBanner,medalsTotal,
+  endStorm,checkFeats,refreshQuestUI,buildHotbar,FEATS,SEASONS,
+  get stats(){return stats;},get landmarks(){return landmarks;},
+  get wolves(){return wolves;},get horses(){return horses;},get trees(){return trees;},
+  get storm(){return storm;},get chain(){return chain;},
+  get race(){return race;},get routes(){return routes;},
+  get seasonIdx(){return seasonIdx;},set seasonIdx(v){seasonIdx=v;minimapBase=null;},
+  get valeScore(){return valeScore;},set valeScore(v){valeScore=v;},
+  get dayTime(){return dayTime;},set dayTime(v){dayTime=v;},
+  get gameState(){return gameState;},get hasAmulet(){return hasAmulet;},
+  get raceBest(){return raceBest;},set raceBest(v){raceBest=v;},
+  get feats(){return featsUnlocked;},get weather(){return weather;},
+  get questIdx(){return questIdx;},set questIdx(v){questIdx=v;refreshQuestUI();},
+  set weather(v){weather=v;},get houses(){return houses;}};
 $("btnRespawn").onclick=()=>{
   $("deathScreen").classList.add("hidden");
   player.x=village.x;player.y=village.y+90;player.hp=70;player.st=100;player.hunger=70;
-  dayTime=0.3;wolves=[];gameState="play";
+  dayTime=0.3;wolves=[];gameState="play";race=null;
+  storm={active:false,timer:0,earned:0,reinf:0,from:""};
   toast("\u{1F305} You wake in the village - Elder Mia made you hot soup");
   saveGame(true);
 };
