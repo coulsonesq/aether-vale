@@ -1,3 +1,9 @@
+# aether-vale
+
+[![make.fun · best-open-world-game-20261224-0000](https://make.fun/badge/best-open-world-game-20261224-0000.svg)](https://make.fun/bounty/best-open-world-game-20261224-0000?utm_source=github&utm_medium=readme&utm_campaign=best-open-world-game-20261224-0000)
+[![rank](https://make.fun/badge/best-open-world-game-20261224-0000/coulsonesq/aether-vale/rank.svg)](https://make.fun/bounty/best-open-world-game-20261224-0000/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-open-world-game-20261224-0000)
+[![reward](https://make.fun/badge/best-open-world-game-20261224-0000/coulsonesq/aether-vale/reward.svg)](https://make.fun/bounty/best-open-world-game-20261224-0000?utm_source=github&utm_medium=readme&utm_campaign=best-open-world-game-20261224-0000)
+
 # AETHER VALE · 以太谷
 
 A polished, fully self-contained open-world survival/exploration game that runs in any modern browser. One HTML file, zero dependencies, zero network requests — just open it and play.
@@ -6,7 +12,7 @@ A polished, fully self-contained open-world survival/exploration game that runs 
 
 ## How to run
 
-- **Simplest:** double-click `index.html` — it opens in your browser and plays immediately.
+- **Simplest:** double-click `game/index.html` — it opens in your browser and plays immediately.
 - **Or serve it:** `python3 -m http.server 8000` in this folder, then visit `http://localhost:8000`.
 - Works on desktop and mobile (touch joystick + buttons appear automatically on touch devices).
 - Progress auto-saves to `localStorage`; use **Continue** on the title screen to resume.
