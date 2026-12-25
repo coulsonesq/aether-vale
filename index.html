@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>AETHER VALE · 以太谷 — Open World</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{width:100%;height:100%;overflow:hidden;background:#0b1220;font-family:"Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:#f3ead8}
+  #game{position:absolute;inset:0;display:block}
+  .hidden{display:none!important}
+  /* ---------- HUD ---------- */
+  #hud{position:absolute;inset:0;pointer-events:none;z-index:5}
+  .panel{background:rgba(16,22,34,.72);border:1px solid rgba(243,234,216,.22);border-radius:14px;backdrop-filter:blur(8px);box-shadow:0 8px 28px rgba(0,0,0,.45)}
+  #status{position:absolute;top:14px;left:14px;padding:12px 14px;min-width:218px}
+  #status .name{font-size:15px;font-weight:700;letter-spacing:.12em}
+  #status .sub{font-size:11px;opacity:.75;margin:2px 0 9px}
+  .bar{height:11px;border-radius:6px;background:rgba(255,255,255,.14);overflow:hidden;margin:5px 0;position:relative}
+  .bar>i{display:block;height:100%;border-radius:6px;transition:width .25s}
+  #hpFill{background:linear-gradient(90deg,#e5484d,#ff8a5c)}
+  #stFill{background:linear-gradient(90deg,#46a758,#b7e26b)}
+  .bar span{position:absolute;right:6px;top:-1px;font-size:9px;line-height:13px;color:#fff;text-shadow:0 1px 2px #000}
+  #clock{font-size:12px;opacity:.9;margin-top:7px}
+  #quest{position:absolute;top:14px;right:14px;padding:12px 14px;width:248px}
+  #quest h3{font-size:12px;letter-spacing:.25em;color:#ffd98a;margin-bottom:6px}
+  #questTitle{font-size:15px;font-weight:700}
+  #questDesc{font-size:12.5px;line-height:1.55;opacity:.88;margin-top:3px}
+  #questProg{font-size:12px;color:#9be15d;margin-top:6px;font-weight:600}
+  #minimapWrap{position:absolute;right:14px;bottom:14px;padding:8px}
+  #minimap{display:block;border-radius:9px}
+  #hotbar{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);display:flex;gap:8px;padding:8px 10px;pointer-events:auto}
+  .slot{width:56px;height:56px;border-radius:11px;background:rgba(255,255,255,.07);border:1px solid rgba(243,234,216,.25);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:21px;position:relative}
+  .slot small{font-size:10px;opacity:.85}
+  .slot b{position:absolute;top:3px;right:6px;font-size:12px;color:#ffd98a}
+  .slot .key{position:absolute;top:3px;left:6px;font-size:9px;opacity:.6}
+  #toast{position:absolute;left:50%;top:18%;transform:translateX(-50%);padding:10px 22px;font-size:16px;font-weight:600;opacity:0;transition:opacity .35s;text-align:center}
+  #interactTip{position:absolute;left:50%;bottom:96px;transform:translateX(-50%);padding:7px 16px;font-size:13.5px}
+  #dialog{position:absolute;left:50%;bottom:96px;transform:translateX(-50%);width:min(560px,92vw);padding:16px 20px;pointer-events:auto}
+  #dialog .who{color:#ffd98a;font-weight:700;margin-bottom:5px}
+  #dialog .txt{font-size:15px;line-height:1.65}
+  #dialog .hint{font-size:11px;opacity:.65;margin-top:8px;text-align:right}
+  #topBtns{position:absolute;top:14px;left:50%;transform:translateX(-50%);display:flex;gap:8px;pointer-events:auto}
+  .iconBtn{width:40px;height:40px;border-radius:11px;border:1px solid rgba(243,234,216,.25);background:rgba(16,22,34,.72);color:#f3ead8;font-size:17px;cursor:pointer;backdrop-filter:blur(8px)}
+  .iconBtn:hover{background:rgba(52,68,96,.85)}
+  /* ---------- Overlays ---------- */
+  .overlay{position:absolute;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 35%,rgba(38,64,92,.55),rgba(5,9,17,.88) 75%)}
+  .card{width:min(620px,94vw);max-height:92vh;overflow:auto;padding:38px 42px;text-align:center;background:rgba(13,19,31,.82);border:1px solid rgba(255,217,138,.35);border-radius:22px;box-shadow:0 24px 70px rgba(0,0,0,.65);backdrop-filter:blur(12px)}
+  .card h1{font-size:44px;letter-spacing:.28em;font-weight:800;background:linear-gradient(180deg,#fff3d6,#e8b95d);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .card h2{font-size:19px;letter-spacing:.5em;color:#ffd98a;margin:4px 0 14px;font-weight:600}
+  .card p{font-size:14.5px;line-height:1.75;opacity:.92}
+  .btn{display:block;width:100%;margin:12px 0;padding:14px;border-radius:13px;border:1px solid rgba(255,217,138,.5);background:linear-gradient(180deg,rgba(232,185,93,.28),rgba(232,185,93,.12));color:#ffe9bd;font-size:16.5px;font-weight:700;letter-spacing:.15em;cursor:pointer;transition:.18s}
+  .btn:hover{transform:translateY(-1px);background:linear-gradient(180deg,rgba(232,185,93,.45),rgba(232,185,93,.2))}
+  .btn.ghost{background:rgba(255,255,255,.06);border-color:rgba(243,234,216,.3);color:#f3ead8}
+  .keys{display:grid;grid-template-columns:1fr 1fr;gap:7px 22px;text-align:left;font-size:13.5px;margin:16px 0;line-height:1.5}
+  .keys b{display:inline-block;min-width:64px;color:#ffd98a;font-weight:700}
+  .craftRow{display:flex;align-items:center;gap:12px;text-align:left;padding:11px 13px;margin:9px 0;border-radius:13px;background:rgba(255,255,255,.06);border:1px solid rgba(243,234,216,.18)}
+  .craftRow .ic{font-size:28px}
+  .craftRow .info{flex:1}
+  .craftRow .info b{font-size:15px}
+  .craftRow .info div{font-size:12px;opacity:.8;line-height:1.5}
+  .craftRow button{padding:9px 16px;border-radius:10px;border:1px solid rgba(255,217,138,.55);background:rgba(232,185,93,.22);color:#ffe9bd;font-weight:700;cursor:pointer}
+  .craftRow button:disabled{opacity:.35;cursor:not-allowed}
+  /* ---------- Touch ---------- */
+  #joy{position:absolute;left:26px;bottom:96px;width:124px;height:124px;border-radius:50%;border:2px solid rgba(243,234,216,.35);background:rgba(16,22,34,.4);pointer-events:auto;touch-action:none;display:none}
+  #joyKnob{position:absolute;left:50%;top:50%;width:54px;height:54px;border-radius:50%;background:rgba(243,234,216,.75);transform:translate(-50%,-50%)}
+  #touchBtns{position:absolute;right:26px;bottom:190px;display:none;flex-direction:column;gap:12px;pointer-events:auto}
+  .tBtn{width:62px;height:62px;border-radius:50%;border:2px solid rgba(243,234,216,.4);background:rgba(16,22,34,.55);color:#f3ead8;font-size:15px;font-weight:700;touch-action:none}
+  body.touch #joy{display:block}
+  body.touch #touchBtns{display:flex}
+  body.touch #hotbar{bottom:auto;top:64px}
+  @media(max-width:640px){
+    #quest{width:178px;padding:9px 11px}#questDesc{display:none}
+    #status{min-width:160px;padding:9px 11px}
+    #minimapWrap{display:none}
+    .card{padding:26px 20px}.card h1{font-size:30px}
+    .slot{width:46px;height:46px;font-size:17px}
+  }
+</style>
+</head>
+<body>
+<canvas id="game"></canvas>
+
+<div id="hud" class="hidden">
+  <div id="status" class="panel">
+    <div class="name">🌿 旅人 · AETHER VALE</div>
+    <div class="sub" id="biomeLabel">以太谷 · 村庄</div>
+    <div class="bar"><i id="hpFill" style="width:100%"></i><span id="hpText">100</span></div>
+    <div class="bar"><i id="stFill" style="width:100%"></i><span id="stText">100</span></div>
+    <div id="clock">☀️ 第 1 天 · 08:00</div>
+  </div>
+  <div id="topBtns">
+    <button class="iconBtn" id="btnCraft" title="合成 (C)">🔨</button>
+    <button class="iconBtn" id="btnSave" title="存档">💾</button>
+    <button class="iconBtn" id="btnSound" title="音效开关">🔊</button>
+    <button class="iconBtn" id="btnPause" title="暂停 (P)">⏸️</button>
+  </div>
+  <div id="quest" class="panel">
+    <h3>◆ 主线任务 QUEST</h3>
+    <div id="questTitle"></div>
+    <div id="questDesc"></div>
+    <div id="questProg"></div>
+  </div>
+  <div id="toast" class="panel"></div>
+  <div id="interactTip" class="panel hidden"></div>
+  <div id="dialog" class="panel hidden">
+    <div class="who" id="dialogWho"></div>
+    <div class="txt" id="dialogTxt"></div>
+    <div class="hint">按 E / 点击继续 ▸</div>
+  </div>
+  <div id="hotbar" class="panel"></div>
+  <div id="minimapWrap" class="panel"><canvas id="minimap" width="156" height="156"></canvas></div>
+  <div id="joy"><div id="joyKnob"></div></div>
+  <div id="touchBtns">
+    <button class="tBtn" id="tAtk">攻击</button>
+    <button class="tBtn" id="tAct">互动</button>
+  </div>
+</div>
+
+<div id="startScreen" class="overlay">
+  <div class="card">
+    <h1>AETHER VALE</h1>
+    <h2>以 太 谷</h2>
+    <p>一片程序生成的开放世界：森林、湖泊、山地与村庄在昼夜之间呼吸。<br>
+    采集、合成、与村民交谈，完成长老的委托——但夜幕降临后，狼群会在林间游荡。<br>
+    点一堆篝火，活下去，探索这片山谷的每一个角落。</p>
+    <button class="btn" id="btnNew">🌱 开始新旅程</button>
+    <button class="btn ghost hidden" id="btnContinue">↩ 继续旅程（读取存档）</button>
+    <button class="btn ghost" id="btnHelp">📖 操作说明</button>
+    <p style="font-size:12px;opacity:.6;margin-top:10px">键盘 / 触屏均可游玩 · 进度自动存档 · 无需联网</p>
+  </div>
+</div>
+
+<div id="helpScreen" class="overlay hidden">
+  <div class="card">
+    <h2 style="letter-spacing:.3em">操作说明 HOW TO PLAY</h2>
+    <div class="keys">
+      <div><b>WASD / 方向键</b> 移动</div><div><b>Shift</b> 冲刺（消耗体力）</div>
+      <div><b>E</b> 采集 / 交谈 / 互动</div><div><b>F / 空格</b> 攻击</div>
+      <div><b>C</b> 合成面板</div><div><b>1–5</b> 使用物品（吃浆果回血）</div>
+      <div><b>P / Esc</b> 暂停</div><div><b>移动端</b> 虚拟摇杆 + 按钮</div>
+    </div>
+    <p>🪓 砍树得木材 · ⛏️ 敲岩石得矿石 · 🫐 采浆果回血 · 🌿 草药可做绷带<br>
+    🔥 篝火能回血并吓退狼群 · 🌙 夜晚危险，尽量靠近火光<br>
+    跟随右上角任务指引，一步步成为山谷的守护者。</p>
+    <button class="btn" id="btnHelpBack">返回</button>
+  </div>
+</div>
+
+<div id="craftScreen" class="overlay hidden">
+  <div class="card">
+    <h2 style="letter-spacing:.3em">🔨 合成 CRAFTING</h2>
+    <div id="craftList"></div>
+    <button class="btn ghost" id="btnCraftClose">关闭 (C)</button>
+  </div>
+</div>
+
+<div id="pauseScreen" class="overlay hidden">
+  <div class="card">
+    <h2 style="letter-spacing:.3em">⏸ 已暂停 PAUSED</h2>
+    <p id="pauseInfo"></p>
+    <button class="btn" id="btnResume">继续探索</button>
+    <button class="btn ghost" id="btnSave2">💾 保存进度</button>
+    <button class="btn ghost" id="btnQuit">回到标题</button>
+  </div>
+</div>
+
+<div id="deathScreen" class="overlay hidden">
+  <div class="card">
+    <h1 style="font-size:34px">🌑 你倒在了山谷中</h1>
+    <p style="margin:14px 0">村民把你抬回了村庄。背包里的物资还在，<br>只是这一夜的教训，值得记住：火光之外，危险常在。</p>
+    <button class="btn" id="btnRespawn">在村庄醒来</button>
+  </div>
+</div>
+
+<script>
+"use strict";
+/* ============================================================
+   AETHER VALE 以太谷 — 原创单文件开放世界游戏
+   Canvas 2D · 程序生成地形 · 昼夜 · 任务 · 合成 · 存档
+   ============================================================ */
+const $=id=>document.getElementById(id);
+const clamp=(v,a,b)=>v<a?a:v>b?b:v;
+const lerp=(a,b,t)=>a+(b-a)*t;
+const dist2=(x1,y1,x2,y2)=>{const dx=x2-x1,dy=y2-y1;return dx*dx+dy*dy;};
+const TAU=Math.PI*2;
+
+/* ---------- 确定性随机与噪声（同一种子生成同一世界） ---------- */
+let SEED=20261225;
+function mulberry(seed){let s=seed>>>0;return()=>{s=(s+0x6D2B79F5)>>>0;let t=s;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296;};}
+function hash2(x,y){let h=Math.sin(x*127.1+y*311.7+SEED*0.001)*43758.5453;return h-Math.floor(h);}
+function smoothNoise(x,y){
+  const xi=Math.floor(x),yi=Math.floor(y),xf=x-xi,yf=y-yi;
+  const u=xf*xf*(3-2*xf),v=yf*yf*(3-2*yf);
+  return lerp(lerp(hash2(xi,yi),hash2(xi+1,yi),u),lerp(hash2(xi,yi+1),hash2(xi+1,yi+1),u),v);
+}
+function fbm(x,y){return smoothNoise(x,y)*0.55+smoothNoise(x*2.1,y*2.1)*0.3+smoothNoise(x*4.3,y*4.3)*0.15;}
+
+/* ---------- 世界 ---------- */
+const TILE=48, MAP_W=92, MAP_H=92;
+const WORLD_W=MAP_W*TILE, WORLD_H=MAP_H*TILE;
+const T={WATER:0,SAND:1,GRASS:2,FOREST:3,MOUNT:4,SNOW:5,PATH:6};
+const BIOME_NAME={0:"湖泊",1:"湖畔",2:"草原",3:"森林",4:"山地",5:"雪峰",6:"村庄"};
+let tiles=[];
+const village={x:WORLD_W/2,y:WORLD_H/2};
+function genWorld(){
+  tiles=new Array(MAP_W*MAP_H);
+  for(let y=0;y<MAP_H;y++)for(let x=0;x<MAP_W;x++){
+    const nx=x/MAP_W,ny=y/MAP_H;
+    const edge=Math.min(nx,ny,1-nx,1-ny);
+    let h=fbm(x*0.045,y*0.045)+edge*0.55-0.16;          // 边缘抬升，天然边界
+    const dv=Math.hypot(x-MAP_W/2,y-MAP_H/2);
+    if(dv<11)h=lerp(0.52,h,clamp((dv-6)/5,0,1));          // 村庄周边平整
+    const moist=fbm(x*0.06+40,y*0.06+40);
+    let t;
+    if(h<0.34)t=T.WATER; else if(h<0.385)t=T.SAND;
+    else if(h>0.86)t=T.SNOW; else if(h>0.74)t=T.MOUNT;
+    else if(moist>0.56&&h>0.44)t=T.FOREST; else t=T.GRASS;
+    if(dv<6.5)t=T.PATH;
+    tiles[y*MAP_W+x]=t;
+  }
+}
+function tileAtPx(px,py){
+  const x=clamp(Math.floor(px/TILE),0,MAP_W-1),y=clamp(Math.floor(py/TILE),0,MAP_H-1);
+  return tiles[y*MAP_W+x];
+}
+function walkable(px,py){
+  const t=tileAtPx(px,py);
+  return t!==T.WATER&&t!==T.MOUNT&&t!==T.SNOW;
+}
+
+/* ---------- 实体 ---------- */
+let trees=[],rocks=[],bushes=[],houses=[],npcs=[],animals=[],wolves=[],fires=[],particles=[],floaters=[];
+function scatter(){
+  const rnd=mulberry(SEED);
+  trees=[];rocks=[];bushes=[];houses=[];npcs=[];animals=[];wolves=[];fires=[];
+  for(let y=2;y<MAP_H-2;y++)for(let x=2;x<MAP_W-2;x++){
+    const t=tiles[y*MAP_W+x],px=(x+0.5)*TILE,py=(y+0.5)*TILE,r=rnd();
+    if(t===T.FOREST&&r<0.52)trees.push({x:px+(rnd()-0.5)*22,y:py+(rnd()-0.5)*22,hp:3,s:0.85+rnd()*0.5,shake:0});
+    else if(t===T.GRASS&&r<0.055)trees.push({x:px,y:py,hp:3,s:0.8+rnd()*0.45,shake:0});
+    else if((t===T.GRASS||t===T.FOREST)&&r>0.93)bushes.push({x:px,y:py,berries:3,regrow:0,kind:rnd()<0.55?"berry":"herb"});
+    else if(t===T.MOUNT&&r<0.3)rocks.push({x:px,y:py,hp:4,s:0.8+rnd()*0.6,shake:0});
+    else if(t===T.SAND&&r<0.06)rocks.push({x:px,y:py,hp:4,s:0.6+rnd()*0.4,shake:0});
+  }
+  // 村庄房屋（环绕广场）
+  const houseDefs=[[-190,-150],[170,-170],[-230,60],[215,80],[-90,-235],[60,225],[-260,-40]];
+  const roofs=["#b5543c","#8a5a3b","#a03d3d","#6d7f4f","#b5543c","#7a4a63","#8a5a3b"];
+  houseDefs.forEach((d,i)=>houses.push({x:village.x+d[0],y:village.y+d[1],w:104,h:84,roof:roofs[i%roofs.length]}));
+  fires.push({x:village.x,y:village.y+40,placed:true});
+  const npcDefs=[
+    {name:"长老 · 米娅",emoji:"🧙‍♀️",color:"#8e6cc8",dx:-60,dy:-30,
+     lines:["旅人，欢迎来到以太谷。山谷的平衡，靠每一个愿意伸手的人。","先去林子里收集些木材吧，夜晚的火，是我们最老的盟友。","狼群只在黑暗里逞凶。记住：火光所及之处，皆是家园。"]},
+    {name:"铁匠 · 巴图",emoji:"⚒️",color:"#c97b4a",dx:120,dy:30,
+     lines:["斧头不锋利，砍树就费劲。凑齐木材和矿石，我教你合成的法子——按 C 就行。","山上的矿石最硬，敲的时候小心别把手震麻了。"]},
+    {name:"采药人 · 青禾",emoji:"🌿",color:"#5da85f",dx:-140,dy:110,
+     lines:["浆果能回血，草药能做绷带。野外受伤了，先吃点东西再说。","湖边的沙滩上常有矿石，被水冲得圆圆的，很好认。"]},
+    {name:"孩童 · 小满",emoji:"🧒",color:"#e0a83c",dx:40,dy:140,
+     lines:["我追过兔子！它们跑得可快了，你肯定追不上……除非你冲刺！","晚上我才不怕呢，我就躲在篝火边上。"]}
+  ];
+  npcDefs.forEach(d=>npcs.push({name:d.name,emoji:d.emoji,color:d.color,lines:d.lines,li:0,
+    x:village.x+d.dx,y:village.y+d.dy,homeX:village.x+d.dx,homeY:village.y+d.dy,
+    tx:village.x+d.dx,ty:village.y+d.dy,wait:rnd()*3,dir:1,phase:rnd()*TAU}));
+  for(let i=0;i<26;i++){
+    let x,y,tries=0;
+    do{x=rnd()*WORLD_W;y=rnd()*WORLD_H;tries++;}while(!walkable(x,y)&&tries<40);
+    const deer=rnd()<0.35;
+    animals.push({kind:deer?"deer":"rabbit",x,y,hp:deer?4:2,dir:rnd()<0.5?-1:1,
+      tx:x,ty:y,wait:rnd()*4,phase:rnd()*TAU,panic:0});
+  }
+}
+
+/* ---------- 玩家与游戏状态 ---------- */
+const player={x:village.x,y:village.y+90,r:15,hp:100,maxHp:100,st:100,speed:215,dir:1,faceX:0,faceY:1,
+  swing:0,hurtCd:0,walkPhase:0,moving:false};
+const inv={wood:0,stone:0,berry:2,herb:0,bandage:0,axe:0,torch:0};
+const ITEMS=[
+  {id:"wood",icon:"🪵",name:"木材"},{id:"stone",icon:"🪨",name:"矿石"},
+  {id:"berry",icon:"🫐",name:"浆果",use:()=>eat(18,"浆果酸甜可口，恢复了生命")},
+  {id:"herb",icon:"🌿",name:"草药"},
+  {id:"bandage",icon:"🩹",name:"绷带",use:()=>eat(45,"包扎完毕，伤口好多了")},
+  {id:"axe",icon:"🪓",name:"石斧"},{id:"torch",icon:"🔦",name:"火把"}
+];
+const RECIPES=[
+  {id:"fire",icon:"🔥",name:"篝火",desc:"放置在脚下：持续回血，夜晚吓退狼群",cost:{wood:5,stone:3},
+   make:()=>{fires.push({x:player.x+player.faceX*44,y:player.y+player.faceY*44,placed:true});toast("🔥 篝火点燃了，火光令人安心");}},
+  {id:"axe",icon:"🪓",name:"石斧",desc:"采集速度翻倍，攻击伤害提升",cost:{wood:3,stone:2},
+   make:()=>{inv.axe=1;toast("🪓 获得石斧！采集与战斗都更利落了");}},
+  {id:"torch",icon:"🔦",name:"火把",desc:"夜晚照亮更大范围，狼群不敢靠近",cost:{wood:2,herb:1},
+   make:()=>{inv.torch=1;toast("🔦 获得火把，夜路不再漆黑");}},
+  {id:"bandage",icon:"🩹",name:"绷带",desc:"使用恢复 45 点生命（按 5）",cost:{herb:2},
+   make:()=>{inv.bandage++;toast("🩹 制作了绷带");}}
+];
+let quests=[
+  {title:"初入山谷",desc:"长老请你收集木材，为夜晚做准备。砍伐任意树木（靠近按 E）。",goal:5,
+   prog:()=>stats.woodGot,reward:()=>{inv.berry+=2;toast("🎁 任务完成！长老送你 2 颗浆果");}},
+  {title:"点燃希望",desc:"用 5 木材 + 3 矿石合成一堆篝火（按 C 打开合成）。矿石在山地与湖畔。",goal:1,
+   prog:()=>stats.firesMade,reward:()=>{player.hp=player.maxHp;toast("🎁 任务完成！生命完全恢复");}},
+  {title:"山谷的馈赠",desc:"采集 3 份浆果或草药（灌木丛按 E），它们是野外生存的保障。",goal:3,
+   prog:()=>stats.foraged,reward:()=>{inv.herb+=2;toast("🎁 任务完成！青禾送你 2 份草药");}},
+  {title:"与村民交谈",desc:"回到村庄，与任意 2 位村民聊聊（靠近按 E），听听山谷的故事。",goal:2,
+   prog:()=>stats.talked.size,reward:()=>{inv.wood+=4;inv.stone+=2;toast("🎁 任务完成！村民们送你木材与矿石");}},
+  {title:"守护之夜",desc:"夜幕降临后狼群出没。击退 2 只狼（F 攻击），或在篝火边平安度过一夜。",goal:2,
+   prog:()=>Math.max(stats.wolvesDown,stats.nightsSafe*2),reward:()=>{toast("🏆 你已成为以太谷的守护者！自由探索吧");}}
+];
+let questIdx=0;
+let stats={woodGot:0,firesMade:0,foraged:0,talked:new Set(),wolvesDown:0,nightsSafe:0,deaths:0};
+let gameState="title"; // title | play | pause | craft | help | dead
+let dayTime=0.33, dayCount=1;           // 0=午夜 0.5=正午
+const DAY_LEN=300;                       // 一天 300 秒
+let cam={x:0,y:0};
+let saveTimer=0, elapsed=0;
+
+/* ---------- 音效（WebAudio 合成，无外部文件） ---------- */
+let audioCtx=null,muted=false;
+function ensureAudio(){if(!audioCtx){try{audioCtx=new(window.AudioContext||window.webkitAudioContext)();}catch(e){}}
+  if(audioCtx&&audioCtx.state==="suspended")audioCtx.resume();}
+function tone(freq,dur,type,vol,slideTo){
+  if(muted||!audioCtx)return;
+  const t=audioCtx.currentTime,o=audioCtx.createOscillator(),g=audioCtx.createGain();
+  o.type=type||"sine";o.frequency.setValueAtTime(freq,t);
+  if(slideTo)o.frequency.exponentialRampToValueAtTime(slideTo,t+dur);
+  g.gain.setValueAtTime(vol||0.12,t);g.gain.exponentialRampToValueAtTime(0.001,t+dur);
+  o.connect(g).connect(audioCtx.destination);o.start(t);o.stop(t+dur);
+}
+function noiseBurst(dur,vol,filterFreq){
+  if(muted||!audioCtx)return;
+  const t=audioCtx.currentTime,len=audioCtx.sampleRate*dur;
+  const buf=audioCtx.createBuffer(1,len,audioCtx.sampleRate),d=buf.getChannelData(0);
+  for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*(1-i/len);
+  const src=audioCtx.createBufferSource();src.buffer=buf;
+  const f=audioCtx.createBiquadFilter();f.type="lowpass";f.frequency.value=filterFreq||800;
+  const g=audioCtx.createGain();g.gain.value=vol||0.15;
+  src.connect(f).connect(g).connect(audioCtx.destination);src.start(t);
+}
+const sfx={
+  chop:()=>noiseBurst(0.12,0.2,500),
+  rock:()=>{noiseBurst(0.08,0.16,2400);tone(180,0.08,"square",0.05,90);},
+  pick:()=>tone(660,0.14,"sine",0.1,990),
+  craft:()=>{tone(523,0.12,"triangle",0.12);setTimeout(()=>tone(784,0.18,"triangle",0.12),90);},
+  hurt:()=>tone(220,0.2,"sawtooth",0.1,110),
+  swing:()=>noiseBurst(0.09,0.07,1800),
+  quest:()=>{[523,659,784,1047].forEach((f,i)=>setTimeout(()=>tone(f,0.22,"triangle",0.11),i*110));},
+  eat:()=>tone(440,0.12,"sine",0.09,660),
+  wolf:()=>tone(392,0.5,"sawtooth",0.05,294),
+  bird:()=>tone(1800+Math.random()*900,0.12,"sine",0.025,2400)
+};
+
+/* ---------- 输入 ---------- */
+const keys={};
+let joyVec={x:0,y:0};
+addEventListener("keydown",e=>{
+  if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight","Space"].includes(e.code))e.preventDefault();
+  keys[e.code]=true;ensureAudio();
+  if(gameState==="play"){
+    if(e.code==="KeyE")interact();
+    if(e.code==="KeyF"||e.code==="Space")attack();
+    if(e.code==="KeyC")openCraft();
+    if(e.code==="KeyP"||e.code==="Escape")pauseGame(true);
+    const n=parseInt(e.key);
+    if(n>=1&&n<=ITEMS.length)useItem(ITEMS[n-1]);
+  }else if(gameState==="craft"&&(e.code==="KeyC"||e.code==="Escape"))closeCraft();
+  else if(gameState==="pause"&&(e.code==="KeyP"||e.code==="Escape"))pauseGame(false);
+});
+addEventListener("keyup",e=>keys[e.code]=false);
+if("ontouchstart" in window)document.body.classList.add("touch");
+(function setupJoystick(){
+  const joy=$("joy"),knob=$("joyKnob");let active=false;
+  function move(e){
+    const r=joy.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+    let dx=e.clientX-cx,dy=e.clientY-cy;
+    const len=Math.hypot(dx,dy),max=r.width/2-8;
+    if(len>max){dx*=max/len;dy*=max/len;}
+    knob.style.transform=`translate(calc(-50% + ${dx}px),calc(-50% + ${dy}px))`;
+    joyVec={x:dx/max,y:dy/max};
+  }
+  joy.addEventListener("pointerdown",e=>{active=true;joy.setPointerCapture(e.pointerId);move(e);ensureAudio();});
+  joy.addEventListener("pointermove",e=>{if(active)move(e);});
+  const end=()=>{active=false;joyVec={x:0,y:0};knob.style.transform="translate(-50%,-50%)";};
+  joy.addEventListener("pointerup",end);joy.addEventListener("pointercancel",end);
+  $("tAct").addEventListener("pointerdown",e=>{e.preventDefault();ensureAudio();interact();});
+  $("tAtk").addEventListener("pointerdown",e=>{e.preventDefault();ensureAudio();attack();});
+})();
+
+/* ---------- UI 辅助 ---------- */
+let toastTimer=null;
+function toast(msg){
+  const el=$("toast");el.textContent=msg;el.style.opacity=1;
+  clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.style.opacity=0,2600);
+}
+function floater(x,y,text,color){floaters.push({x,y,text,color:color||"#ffe9bd",life:1.4});}
+function burst(x,y,color,n){
+  for(let i=0;i<(n||10);i++){
+    const a=Math.random()*TAU,sp=40+Math.random()*110;
+    particles.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-50,life:0.5+Math.random()*0.5,color,size:2+Math.random()*3.5});
+  }
+}
+function buildHotbar(){
+  const hb=$("hotbar");hb.innerHTML="";
+  ITEMS.forEach((it,i)=>{
+    const d=document.createElement("div");d.className="slot";
+    d.innerHTML=`<span class="key">${i+1}</span>${it.icon}<small>${it.name}</small><b>${inv[it.id]}</b>`;
+    d.title=it.use?`${it.name}（点击使用）`:it.name;
+    d.onclick=()=>{ensureAudio();useItem(it);};
+    hb.appendChild(d);
+  });
+}
+function eat(amount,msg){
+  if(player.hp>=player.maxHp){toast("生命已满，不需要进食");return false;}
+  player.hp=clamp(player.hp+amount,0,player.maxHp);sfx.eat();toast("💚 "+msg);
+  burst(player.x,player.y-16,"#9be15d",8);return true;
+}
+function useItem(it){
+  if(!it.use)return;
+  if(inv[it.id]<=0){toast(`${it.icon} ${it.name} 不足，去野外采集吧`);return;}
+  if(it.use()){inv[it.id]--;buildHotbar();}
+}
+function refreshQuestUI(){
+  if(questIdx>=quests.length){
+    $("questTitle").textContent="自由探索";
+    $("questDesc").textContent="山谷的委托已全部完成。探索雪峰、湖畔与森林深处，建造属于你的营地吧。";
+    $("questProg").textContent="🏆 以太谷守护者";
+    return;
+  }
+  const q=quests[questIdx];
+  $("questTitle").textContent=`${questIdx+1}/${quests.length} · ${q.title}`;
+  $("questDesc").textContent=q.desc;
+  $("questProg").textContent=`进度 ${Math.min(q.prog(),q.goal)} / ${q.goal}`;
+}
+function checkQuest(){
+  if(questIdx>=quests.length)return;
+  const q=quests[questIdx];
+  if(q.prog()>=q.goal){
+    questIdx++;sfx.quest();q.reward();
+    burst(player.x,player.y-24,"#ffd98a",26);
+    refreshQuestUI();buildHotbar();saveGame(true);
+  }else refreshQuestUI();
+}
+function openCraft(){
+  gameState="craft";$("craftScreen").classList.remove("hidden");
+  const list=$("craftList");list.innerHTML="";
+  RECIPES.forEach(r=>{
+    const costTxt=Object.entries(r.cost).map(([k,v])=>{
+      const it=ITEMS.find(i=>i.id===k);
+      return `${it.icon}${it.name} ${inv[k]}/${v}`;
+    }).join(" · ");
+    const can=Object.entries(r.cost).every(([k,v])=>inv[k]>=v)&&!(r.id==="axe"&&inv.axe>0)&&!(r.id==="torch"&&inv.torch>0);
+    const row=document.createElement("div");row.className="craftRow";
+    row.innerHTML=`<div class="ic">${r.icon}</div><div class="info"><b>${r.name}</b><div>${r.desc}</div><div>${costTxt}</div></div>`;
+    const btn=document.createElement("button");
+    btn.textContent=(r.id==="axe"&&inv.axe>0)||(r.id==="torch"&&inv.torch>0)?"已拥有":"合成";
+    btn.disabled=!can;
+    btn.onclick=()=>{
+      Object.entries(r.cost).forEach(([k,v])=>inv[k]-=v);
+      r.make();sfx.craft();
+      if(r.id==="fire")stats.firesMade++;
+      buildHotbar();openCraft();checkQuest();
+    };
+    row.appendChild(btn);list.appendChild(row);
+  });
+}
+function closeCraft(){$("craftScreen").classList.add("hidden");if(gameState==="craft")gameState="play";}
+function pauseGame(on){
+  if(on){gameState="pause";$("pauseScreen").classList.remove("hidden");
+    $("pauseInfo").textContent=`第 ${dayCount} 天 · 已探索 ${Math.floor(elapsed/60)} 分钟 · 任务进度 ${Math.min(questIdx,quests.length)}/${quests.length}`;
+  }else{gameState="play";$("pauseScreen").classList.add("hidden");}
+}
+
+/* ---------- 存档 ---------- */
+const SAVE_KEY="aether-vale-save-v1";
+function saveGame(silent){
+  try{
+    localStorage.setItem(SAVE_KEY,JSON.stringify({
+      seed:SEED,px:player.x,py:player.y,hp:player.hp,inv,questIdx,dayTime,dayCount,elapsed,
+      stats:{woodGot:stats.woodGot,firesMade:stats.firesMade,foraged:stats.foraged,
+        talked:[...stats.talked],wolvesDown:stats.wolvesDown,nightsSafe:stats.nightsSafe,deaths:stats.deaths},
+      fires:fires.map(f=>({x:f.x,y:f.y}))
+    }));
+    if(!silent)toast("💾 进度已保存");
+  }catch(e){if(!silent)toast("存档失败：浏览器存储不可用");}
+}
+function loadGame(){
+  try{
+    const raw=localStorage.getItem(SAVE_KEY);if(!raw)return false;
+    const s=JSON.parse(raw);
+    SEED=s.seed||SEED;genWorld();scatter();
+    player.x=s.px;player.y=s.py;player.hp=s.hp;
+    Object.assign(inv,s.inv);questIdx=s.questIdx||0;
+    dayTime=s.dayTime;dayCount=s.dayCount||1;elapsed=s.elapsed||0;
+    Object.assign(stats,s.stats);stats.talked=new Set(s.stats.talked||[]);
+    if(s.fires&&s.fires.length)fires=s.fires.map(f=>({x:f.x,y:f.y,placed:true}));
+    return true;
+  }catch(e){return false;}
+}
+function hasSave(){try{return !!localStorage.getItem(SAVE_KEY);}catch(e){return false;}}
+
+/* ---------- 交互与战斗 ---------- */
+function nearest(list,maxD){
+  let best=null,bd=maxD*maxD;
+  for(const e of list){const d=dist2(player.x,player.y,e.x,e.y);if(d<bd){bd=d;best=e;}}
+  return best;
+}
+let dialogNpc=null;
+function interact(){
+  if(dialogNpc){advanceDialog();return;}
+  const npc=nearest(npcs,74);
+  if(npc){dialogNpc=npc;npc.li=0;showDialog();return;}
+  const tree=nearest(trees,78),rock=nearest(rocks,78),bush=nearest(bushes.filter(b=>b.berries>0),72);
+  const cands=[{e:tree,k:"tree"},{e:rock,k:"rock"},{e:bush,k:"bush"}].filter(c=>c.e)
+    .sort((a,b)=>dist2(player.x,player.y,a.e.x,a.e.y)-dist2(player.x,player.y,b.e.x,b.e.y));
+  if(!cands.length)return;
+  const {e,k}=cands[0];
+  player.swing=0.28;player.faceX=Math.sign(e.x-player.x)||player.faceX;
+  const power=inv.axe>0?2:1;
+  if(k==="tree"){
+    e.hp-=power;e.shake=0.3;sfx.chop();burst(e.x,e.y-30,"#7fae4c",7);
+    const gain=power;inv.wood+=gain;stats.woodGot+=gain;
+    floater(e.x,e.y-56,`+${gain} 🪵`);
+    if(e.hp<=0){trees.splice(trees.indexOf(e),1);inv.wood+=2;stats.woodGot+=2;
+      floater(e.x,e.y-80,"树倒了 +2 🪵","#ffd98a");burst(e.x,e.y-20,"#a9743f",18);}
+  }else if(k==="rock"){
+    e.hp-=power;e.shake=0.3;sfx.rock();burst(e.x,e.y-14,"#b9c2cc",7);
+    inv.stone+=1;floater(e.x,e.y-48,"+1 🪨");
+    if(e.hp<=0){rocks.splice(rocks.indexOf(e),1);inv.stone+=2;
+      floater(e.x,e.y-72,"矿石碎裂 +2 🪨","#ffd98a");burst(e.x,e.y-10,"#8d99a6",18);}
+  }else{
+    e.berries--;if(e.berries<=0)e.regrow=45;
+    sfx.pick();
+    if(e.kind==="berry"){inv.berry++;floater(e.x,e.y-44,"+1 🫐");}
+    else{inv.herb++;floater(e.x,e.y-44,"+1 🌿");}
+    stats.foraged++;burst(e.x,e.y-16,e.kind==="berry"?"#7b6fd0":"#9be15d",8);
+  }
+  buildHotbar();checkQuest();
+}
+function showDialog(){
+  $("dialog").classList.remove("hidden");
+  $("dialogWho").textContent=`${dialogNpc.emoji} ${dialogNpc.name}`;
+  $("dialogTxt").textContent=dialogNpc.lines[dialogNpc.li];
+  stats.talked.add(dialogNpc.name);checkQuest();
+}
+function advanceDialog(){
+  dialogNpc.li++;
+  if(dialogNpc.li>=dialogNpc.lines.length){dialogNpc=null;$("dialog").classList.add("hidden");}
+  else $("dialogTxt").textContent=dialogNpc.lines[dialogNpc.li];
+}
+$("dialog").addEventListener("click",()=>{if(dialogNpc)advanceDialog();});
+function attack(){
+  if(player.swing>0.12)return;
+  player.swing=0.3;sfx.swing();
+  const range=86,dmg=inv.axe>0?2:1;
+  const targets=[...wolves,...animals];
+  let hit=false;
+  for(const t of targets){
+    if(dist2(player.x,player.y,t.x,t.y)<range*range){
+      t.hp-=dmg;hit=true;
+      const a=Math.atan2(t.y-player.y,t.x-player.x);
+      t.x+=Math.cos(a)*34;t.y+=Math.sin(a)*34;
+      burst(t.x,t.y-14,"#ff8a5c",9);floater(t.x,t.y-46,`-${dmg}`,"#ffb59d");
+      if(t.panic!==undefined)t.panic=3;
+      if(t.hp<=0){
+        if(wolves.includes(t)){wolves.splice(wolves.indexOf(t),1);stats.wolvesDown++;
+          inv.berry+=1;toast("🐺 击退了狼！掉落 1 颗浆果");checkQuest();}
+        else{animals.splice(animals.indexOf(t),1);inv.berry+=1;
+          toast(t.kind==="deer"?"🦌 猎到了鹿，获得浆果补给":"🐇 抓到了兔子，获得浆果补给");}
+        buildHotbar();
+      }
+    }
+  }
+  if(hit)sfx.rock();
+}
+function hurtPlayer(dmg,fromX,fromY){
+  if(player.hurtCd>0||gameState!=="play")return;
+  player.hp-=dmg;player.hurtCd=0.9;sfx.hurt();
+  burst(player.x,player.y-16,"#e5484d",12);
+  floater(player.x,player.y-52,`-${dmg} ❤️`,"#ff9d9d");
+  const a=Math.atan2(player.y-fromY,player.x-fromX);
+  player.x+=Math.cos(a)*26;player.y+=Math.sin(a)*26;
+  if(player.hp<=0){
+    player.hp=0;stats.deaths++;gameState="dead";
+    $("deathScreen").classList.remove("hidden");saveGame(true);
+  }
+}
+
+/* ---------- 更新逻辑 ---------- */
+function collides(px,py){
+  if(px<30||py<30||px>WORLD_W-30||py>WORLD_H-30)return true;
+  if(!walkable(px,py))return true;
+  for(const h of houses)if(Math.abs(px-h.x)<h.w/2+8&&Math.abs(py-(h.y+10))<h.h/2+6)return true;
+  for(const t of trees)if(dist2(px,py,t.x,t.y)<20*20)return true;
+  for(const r of rocks)if(dist2(px,py,r.x,r.y)<24*24)return true;
+  return false;
+}
+function tryMove(ent,dx,dy){
+  if(!collides(ent.x+dx,ent.y))ent.x+=dx;
+  if(!collides(ent.x,ent.y+dy))ent.y+=dy;
+}
+let wasNight=false,wolfTimer=0,birdTimer=4;
+function isNight(){return dayTime<0.24||dayTime>0.78;}
+function update(dt){
+  elapsed+=dt;
+  const prevDay=dayTime;
+  dayTime+=dt/DAY_LEN;
+  if(dayTime>=1){dayTime-=1;dayCount++;toast(`🌅 第 ${dayCount} 天，山谷醒了`);}
+  const night=isNight();
+  if(wasNight&&!night){stats.nightsSafe++;checkQuest();}
+  if(!wasNight&&night){toast("🌙 夜幕降临，狼群开始游荡……靠近篝火！");sfx.wolf();}
+  wasNight=night;
+  // 移动
+  let mx=0,my=0;
+  if(keys.KeyA||keys.ArrowLeft)mx-=1;
+  if(keys.KeyD||keys.ArrowRight)mx+=1;
+  if(keys.KeyW||keys.ArrowUp)my-=1;
+  if(keys.KeyS||keys.ArrowDown)my+=1;
+  mx+=joyVec.x;my+=joyVec.y;
+  const len=Math.hypot(mx,my);
+  player.moving=len>0.12;
+  const sprint=(keys.ShiftLeft||keys.ShiftRight||len>0.92)&&player.st>1;
+  if(player.moving){
+    mx/=Math.max(1,len);my/=Math.max(1,len);
+    const sp=player.speed*(sprint?1.55:1);
+    tryMove(player,mx*sp*dt,my*sp*dt);
+    player.dir=mx!==0?Math.sign(mx):player.dir;
+    if(Math.abs(mx)>0.1||Math.abs(my)>0.1){player.faceX=mx;player.faceY=my;}
+    player.walkPhase+=dt*(sprint?13:9);
+    if(sprint)player.st=clamp(player.st-dt*26,0,100);
+    else player.st=clamp(player.st+dt*10,0,100);
+  }else player.st=clamp(player.st+dt*18,0,100);
+  player.swing=Math.max(0,player.swing-dt);
+  player.hurtCd=Math.max(0,player.hurtCd-dt);
+  // 篝火回血
+  const nearFire=fires.some(f=>dist2(player.x,player.y,f.x,f.y)<120*120);
+  if(nearFire&&player.hp>0)player.hp=clamp(player.hp+dt*2.2,0,player.maxHp);
+  // 灌木再生
+  for(const b of bushes)if(b.berries<=0){b.regrow-=dt;if(b.regrow<=0)b.berries=3;}
+  for(const t of trees)t.shake=Math.max(0,t.shake-dt);
+  for(const r of rocks)r.shake=Math.max(0,r.shake-dt);
+  // NPC 漫步
+  for(const n of npcs){
+    n.phase+=dt*6;
+    if(dialogNpc===n)continue;
+    n.wait-=dt;
+    if(n.wait<=0){n.tx=n.homeX+(Math.random()-0.5)*190;n.ty=n.homeY+(Math.random()-0.5)*150;n.wait=2.5+Math.random()*4;}
+    const d=Math.hypot(n.tx-n.x,n.ty-n.y);
+    if(d>6){const sp=42*dt;n.x+=(n.tx-n.x)/d*sp;n.y+=(n.ty-n.y)/d*sp;n.dir=n.tx>n.x?1:-1;}
+  }
+  // 动物
+  for(const a of animals){
+    a.phase+=dt*8;a.panic=Math.max(0,a.panic-dt);
+    const pd=Math.hypot(player.x-a.x,player.y-a.y);
+    if(pd<130||a.panic>0){
+      const ang=Math.atan2(a.y-player.y,a.x-player.x),sp=(a.kind==="deer"?185:165)*dt;
+      const nx=a.x+Math.cos(ang)*sp,ny=a.y+Math.sin(ang)*sp;
+      if(walkable(nx,ny)){a.x=nx;a.y=ny;}a.dir=Math.cos(ang)>=0?1:-1;
+    }else{
+      a.wait-=dt;
+      if(a.wait<=0){a.tx=a.x+(Math.random()-0.5)*320;a.ty=a.y+(Math.random()-0.5)*320;a.wait=2+Math.random()*4;}
+      const d=Math.hypot(a.tx-a.x,a.ty-a.y);
+      if(d>8&&walkable(a.tx,a.ty)){const sp=52*dt;a.x+=(a.tx-a.x)/d*sp;a.y+=(a.ty-a.y)/d*sp;a.dir=a.tx>a.x?1:-1;}
+    }
+  }
+  // 狼群（夜晚）
+  wolfTimer-=dt;
+  if(night&&wolfTimer<=0&&wolves.length<5){
+    wolfTimer=14;
+    const a=Math.random()*TAU,d=560+Math.random()*220;
+    const wx=clamp(player.x+Math.cos(a)*d,60,WORLD_W-60),wy=clamp(player.y+Math.sin(a)*d,60,WORLD_H-60);
+    if(walkable(wx,wy))wolves.push({x:wx,y:wy,hp:4,dir:1,phase:Math.random()*TAU,atkCd:0});
+  }
+  if(!night&&wolves.length){wolves=[];toast("☀️ 天亮了，狼群退回了森林深处");}
+  for(const w of wolves){
+    w.phase+=dt*10;w.atkCd-=dt;
+    const pd=Math.hypot(player.x-w.x,player.y-w.y);
+    const fireNear=fires.some(f=>dist2(w.x,w.y,f.x,f.y)<210*210);
+    const torchFear=inv.torch>0&&pd<190;
+    let ang;
+    if(fireNear||torchFear)ang=Math.atan2(w.y-player.y,w.x-player.x); // 畏火后退
+    else ang=Math.atan2(player.y-w.y,player.x-w.x);
+    const sp=(fireNear||torchFear?120:158)*dt;
+    const nx=w.x+Math.cos(ang)*sp,ny=w.y+Math.sin(ang)*sp;
+    if(walkable(nx,ny)){w.x=nx;w.y=ny;}
+    w.dir=Math.cos(ang)>=0?1:-1;
+    if(pd<44&&w.atkCd<=0){w.atkCd=1.1;hurtPlayer(9,w.x,w.y);}
+  }
+  // 粒子与浮字
+  for(const p of particles){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=260*dt;p.life-=dt;}
+  particles=particles.filter(p=>p.life>0);
+  for(const f of floaters){f.y-=34*dt;f.life-=dt;}
+  floaters=floaters.filter(f=>f.life>0);
+  // 环境音
+  birdTimer-=dt;
+  if(birdTimer<=0){birdTimer=3+Math.random()*7;if(!night&&Math.random()<0.7)sfx.bird();}
+  // 自动存档
+  saveTimer+=dt;
+  if(saveTimer>12){saveTimer=0;saveGame(true);}
+  // 相机
+  cam.x=clamp(player.x-canvas.width/2,0,Math.max(0,WORLD_W-canvas.width));
+  cam.y=clamp(player.y-canvas.height/2,0,Math.max(0,WORLD_H-canvas.height));
+  if(WORLD_W<canvas.width)cam.x=(WORLD_W-canvas.width)/2;
+  if(WORLD_H<canvas.height)cam.y=(WORLD_H-canvas.height)/2;
+  updateHUD(night);
+}
+function updateHUD(night){
+  $("hpFill").style.width=(player.hp/player.maxHp*100)+"%";
+  $("hpText").textContent=Math.ceil(player.hp);
+  $("stFill").style.width=player.st+"%";
+  $("stText").textContent=Math.ceil(player.st);
+  const hours=dayTime*24,hh=Math.floor(hours),mm=Math.floor((hours-hh)*60);
+  const icon=night?"🌙":(hours<8||hours>17.5?"🌇":"☀️");
+  $("clock").textContent=`${icon} 第 ${dayCount} 天 · ${String(hh).padStart(2,"0")}:${String(mm).padStart(2,"0")}${night?" · 狼群出没":""}`;
+  $("biomeLabel").textContent="以太谷 · "+BIOME_NAME[tileAtPx(player.x,player.y)];
+  // 互动提示
+  const tip=$("interactTip");
+  let txt="";
+  if(dialogNpc)txt="";
+  else if(nearest(npcs,74))txt="E · 与村民交谈";
+  else if(nearest(trees,78))txt="E · 砍伐树木 🪵";
+  else if(nearest(rocks,78))txt="E · 开采矿石 🪨";
+  else if(nearest(bushes.filter(b=>b.berries>0),72))txt="E · 采集";
+  tip.textContent=txt;tip.classList.toggle("hidden",!txt);
+}
+
+/* ---------- 渲染 ---------- */
+const canvas=$("game"),ctx=canvas.getContext("2d");
+function resize(){canvas.width=innerWidth;canvas.height=innerHeight;}
+addEventListener("resize",resize);resize();
+const TILE_COLORS={
+  [T.WATER]:["#2e6da8","#3577b5"],[T.SAND]:["#e3cf9e","#dcc491"],
+  [T.GRASS]:["#79b657","#71ac50"],[T.FOREST]:["#4e8a44","#487f3e"],
+  [T.MOUNT]:["#8d8578","#7f776a"],[T.SNOW]:["#eef2f5","#e2e9ee"],[T.PATH]:["#c9b183","#bfa478"]
+};
+function drawWorld(now){
+  const x0=Math.max(0,Math.floor(cam.x/TILE)),x1=Math.min(MAP_W-1,Math.ceil((cam.x+canvas.width)/TILE));
+  const y0=Math.max(0,Math.floor(cam.y/TILE)),y1=Math.min(MAP_H-1,Math.ceil((cam.y+canvas.height)/TILE));
+  for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){
+    const t=tiles[y*MAP_W+x],sx=x*TILE-cam.x,sy=y*TILE-cam.y;
+    const cols=TILE_COLORS[t];
+    ctx.fillStyle=cols[(x+y)%2];ctx.fillRect(sx,sy,TILE+1,TILE+1);
+    const h=hash2(x*3.7,y*3.7);
+    if(t===T.WATER){
+      ctx.strokeStyle="rgba(255,255,255,.28)";ctx.lineWidth=2;ctx.beginPath();
+      const wy=sy+14+((h*20+now*0.02)%22);
+      ctx.moveTo(sx+8,wy);ctx.quadraticCurveTo(sx+24,wy-4,sx+40,wy);ctx.stroke();
+    }else if(t===T.GRASS||t===T.FOREST){
+      if(h>0.55){ctx.strokeStyle="rgba(40,90,35,.5)";ctx.lineWidth=2;ctx.beginPath();
+        const gx=sx+10+h*26,gy=sy+34;
+        ctx.moveTo(gx,gy);ctx.lineTo(gx-3,gy-9);ctx.moveTo(gx+5,gy);ctx.lineTo(gx+7,gy-11);ctx.stroke();}
+      if(t===T.GRASS&&h>0.93){ctx.fillStyle=h>0.965?"#f2d06b":"#ef9fc0";
+        ctx.beginPath();ctx.arc(sx+24,sy+22,3.4,0,TAU);ctx.fill();}
+    }else if(t===T.MOUNT){
+      ctx.fillStyle="rgba(0,0,0,.14)";ctx.beginPath();
+      ctx.moveTo(sx+8,sy+40);ctx.lineTo(sx+24,sy+12);ctx.lineTo(sx+42,sy+40);ctx.closePath();ctx.fill();
+    }else if(t===T.PATH&&h>0.6){
+      ctx.fillStyle="rgba(120,95,60,.35)";ctx.beginPath();
+      ctx.arc(sx+12+h*24,sy+14+h*20,3,0,TAU);ctx.fill();
+    }
+  }
+}
+function shadow(x,y,rx){ctx.fillStyle="rgba(0,0,0,.24)";ctx.beginPath();
+  ctx.ellipse(x-cam.x,y-cam.y,rx,rx*0.36,0,0,TAU);ctx.fill();}
+function drawTree(t,now){
+  const x=t.x-cam.x+(t.shake>0?Math.sin(now*0.09)*3*t.shake*3:0),y=t.y-cam.y,s=t.s;
+  shadow(t.x,t.y+6,26*s);
+  ctx.fillStyle="#6d4a2c";ctx.fillRect(x-5*s,y-34*s,10*s,40*s);
+  const sway=Math.sin(now*0.001+t.x*0.01)*2;
+  const greens=["#2f6b33","#3c7f3e","#4c9448"];
+  [[0,-62,34],[-24,-44,25],[24,-44,25],[0,-40,28]].forEach((c,i)=>{
+    ctx.fillStyle=greens[i%3];ctx.beginPath();
+    ctx.arc(x+c[0]*s+sway,y+c[1]*s,c[2]*s,0,TAU);ctx.fill();
+  });
+  ctx.fillStyle="rgba(255,255,255,.14)";ctx.beginPath();
+  ctx.arc(x-12*s+sway,y-72*s,15*s,0,TAU);ctx.fill();
+  if(t.hp<3){ctx.fillStyle="rgba(0,0,0,.45)";ctx.fillRect(x-18,y-108*s,36,5);
+    ctx.fillStyle="#9be15d";ctx.fillRect(x-18,y-108*s,36*t.hp/3,5);}
+}
+function drawRock(r){
+  const x=r.x-cam.x+(r.shake>0?Math.sin(performance.now()*0.12)*2:0),y=r.y-cam.y,s=r.s;
+  shadow(r.x,r.y+8,26*s);
+  ctx.fillStyle="#98a2ab";ctx.beginPath();
+  ctx.moveTo(x-26*s,y+10*s);ctx.lineTo(x-16*s,y-18*s);ctx.lineTo(x+4*s,y-28*s);
+  ctx.lineTo(x+24*s,y-12*s);ctx.lineTo(x+27*s,y+10*s);ctx.closePath();ctx.fill();
+  ctx.fillStyle="#b7c0c8";ctx.beginPath();
+  ctx.moveTo(x-16*s,y-18*s);ctx.lineTo(x+4*s,y-28*s);ctx.lineTo(x+10*s,y-6*s);ctx.lineTo(x-6*s,y-2*s);
+  ctx.closePath();ctx.fill();
+  ctx.fillStyle="#ffd98a";ctx.beginPath();ctx.arc(x+12*s,y-14*s,3.2,0,TAU);ctx.fill();
+}
+function drawBush(b,now){
+  const x=b.x-cam.x,y=b.y-cam.y;
+  shadow(b.x,b.y+8,20);
+  ctx.fillStyle="#3f7d3a";
+  [[-13,-8,16],[13,-8,16],[0,-18,19]].forEach(c=>{ctx.beginPath();ctx.arc(x+c[0],y+c[1],c[2],0,TAU);ctx.fill();});
+  if(b.berries>0){
+    ctx.fillStyle=b.kind==="berry"?"#6a5acd":"#cfe89a";
+    for(let i=0;i<b.berries*2;i++){
+      const a=hash2(b.x+i,b.y)*TAU,r=8+hash2(b.y,b.x+i)*14;
+      ctx.beginPath();ctx.arc(x+Math.cos(a)*r,y-14+Math.sin(a)*r*0.6,3.4,0,TAU);ctx.fill();
+    }
+  }
+}
+function drawHouse(h,night){
+  const x=h.x-cam.x,y=h.y-cam.y;
+  shadow(h.x,h.y+h.h/2,58);
+  ctx.fillStyle="#e8dcc4";ctx.fillRect(x-h.w/2,y-h.h/2+16,h.w,h.h-16);
+  ctx.fillStyle="rgba(0,0,0,.08)";ctx.fillRect(x-h.w/2,y+h.h/2-14,h.w,14);
+  ctx.fillStyle=h.roof;ctx.beginPath();
+  ctx.moveTo(x-h.w/2-14,y-h.h/2+22);ctx.lineTo(x,y-h.h/2-30);ctx.lineTo(x+h.w/2+14,y-h.h/2+22);
+  ctx.closePath();ctx.fill();
+  ctx.fillStyle="rgba(255,255,255,.16)";ctx.beginPath();
+  ctx.moveTo(x,y-h.h/2-30);ctx.lineTo(x+h.w/2+14,y-h.h/2+22);ctx.lineTo(x,y-h.h/2+22);ctx.closePath();ctx.fill();
+  ctx.fillStyle="#6d4a2c";ctx.fillRect(x-13,y+h.h/2-44,26,44);
+  ctx.fillStyle="#ffd98a";ctx.beginPath();ctx.arc(x+7,y+h.h/2-22,2.6,0,TAU);ctx.fill();
+  const win=night?"#ffd76e":"#9fc6dd";
+  ctx.fillStyle=win;ctx.fillRect(x-h.w/2+14,y-6,20,20);ctx.fillRect(x+h.w/2-34,y-6,20,20);
+  ctx.strokeStyle="#6d4a2c";ctx.lineWidth=2;
+  ctx.strokeRect(x-h.w/2+14,y-6,20,20);ctx.strokeRect(x+h.w/2-34,y-6,20,20);
+}
+function drawFire(f,now){
+  const x=f.x-cam.x,y=f.y-cam.y;
+  shadow(f.x,f.y+8,24);
+  ctx.strokeStyle="#6d4a2c";ctx.lineWidth=6;ctx.lineCap="round";
+  ctx.beginPath();ctx.moveTo(x-18,y+8);ctx.lineTo(x+18,y+2);
+  ctx.moveTo(x-16,y+1);ctx.lineTo(x+17,y+9);ctx.stroke();
+  const fl=1+Math.sin(now*0.02+f.x)*0.16;
+  const grad=ctx.createRadialGradient(x,y-8,2,x,y-8,30*fl);
+  grad.addColorStop(0,"rgba(255,240,180,.95)");grad.addColorStop(0.45,"rgba(255,150,50,.9)");
+  grad.addColorStop(1,"rgba(220,60,20,0)");
+  ctx.fillStyle=grad;ctx.beginPath();
+  ctx.moveTo(x-17,y+6);ctx.quadraticCurveTo(x-12,y-26*fl,x,y-40*fl);
+  ctx.quadraticCurveTo(x+13,y-24*fl,x+17,y+6);ctx.closePath();ctx.fill();
+  if(Math.random()<0.35)particles.push({x:f.x+(Math.random()-0.5)*16,y:f.y-22,
+    vx:(Math.random()-0.5)*22,vy:-55-Math.random()*45,life:0.7,color:"#ffb347",size:2.4});
+}
+function drawPerson(x,y,dir,phase,moving,coat,emoji,isPlayer){
+  const sx=x-cam.x,sy=y-cam.y;
+  shadow(x,y+16,17);
+  const bob=moving?Math.abs(Math.sin(phase))*3.4:Math.sin(phase*0.4)*0.8;
+  const legSwing=moving?Math.sin(phase)*8:0;
+  ctx.strokeStyle="#3c4656";ctx.lineWidth=6;ctx.lineCap="round";
+  ctx.beginPath();
+  ctx.moveTo(sx-4,sy+4-bob);ctx.lineTo(sx-4+legSwing,sy+17);
+  ctx.moveTo(sx+4,sy+4-bob);ctx.lineTo(sx+4-legSwing,sy+17);ctx.stroke();
+  ctx.fillStyle=coat;
+  ctx.beginPath();ctx.roundRect(sx-13,sy-22-bob,26,29,9);ctx.fill();
+  ctx.fillStyle="rgba(255,255,255,.18)";ctx.fillRect(sx-13,sy-22-bob,26,6);
+  // 手臂与挥砍
+  let armA=0.5+ (moving?Math.sin(phase)*0.4:0);
+  if(isPlayer&&player.swing>0)armA=-1.9+(0.3-player.swing)/0.3*2.6;
+  ctx.strokeStyle=coat;ctx.lineWidth=6;
+  ctx.beginPath();ctx.moveTo(sx+dir*10,sy-14-bob);
+  ctx.lineTo(sx+dir*10+Math.cos(armA)*dir*15,sy-14-bob+Math.sin(armA)*15);ctx.stroke();
+  if(isPlayer&&player.swing>0){
+    ctx.strokeStyle="rgba(255,233,189,.75)";ctx.lineWidth=3.4;ctx.beginPath();
+    ctx.arc(sx,sy-12,46,dir>0?-1.1:Math.PI-0.6,dir>0?0.6:Math.PI+1.1,dir<0);ctx.stroke();
+  }
+  ctx.fillStyle="#f2c894";ctx.beginPath();ctx.arc(sx,sy-32-bob,11.5,0,TAU);ctx.fill();
+  ctx.fillStyle=isPlayer?"#4a3626":"#5a4632";
+  ctx.beginPath();ctx.arc(sx,sy-36-bob,11.5,Math.PI,TAU);ctx.fill();
+  if(isPlayer){ctx.fillStyle="#3f7d3a";ctx.beginPath();
+    ctx.moveTo(sx-14,sy-40-bob);ctx.lineTo(sx,sy-56-bob);ctx.lineTo(sx+14,sy-40-bob);ctx.closePath();ctx.fill();}
+  if(emoji){ctx.font="15px serif";ctx.textAlign="center";ctx.fillText(emoji,sx,sy-50-bob);}
+  if(player.hurtCd>0&&isPlayer){ctx.strokeStyle="rgba(229,72,77,.8)";ctx.lineWidth=3;
+    ctx.beginPath();ctx.arc(sx,sy-16,26,0,TAU);ctx.stroke();}
+}
+function drawAnimal(a){
+  const x=a.x-cam.x,y=a.y-cam.y,hop=Math.abs(Math.sin(a.phase))*4;
+  shadow(a.x,a.y+10,a.kind==="deer"?24:14);
+  ctx.save();ctx.translate(x,y-hop);ctx.scale(a.dir,1);
+  if(a.kind==="rabbit"){
+    ctx.fillStyle="#d8d3c8";ctx.beginPath();ctx.ellipse(0,-6,15,10,0,0,TAU);ctx.fill();
+    ctx.beginPath();ctx.arc(13,-13,8,0,TAU);ctx.fill();
+    ctx.fillStyle="#c9c2b4";
+    ctx.beginPath();ctx.ellipse(10,-27,3.4,10,-0.25,0,TAU);ctx.fill();
+    ctx.beginPath();ctx.ellipse(17,-27,3.4,10,0.2,0,TAU);ctx.fill();
+    ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(-15,-9,5,0,TAU);ctx.fill();
+    ctx.fillStyle="#222";ctx.beginPath();ctx.arc(16,-14,1.8,0,TAU);ctx.fill();
+  }else{
+    ctx.strokeStyle="#8a5a3b";ctx.lineWidth=4.5;ctx.lineCap="round";
+    const ls=Math.sin(a.phase)*6;
+    ctx.beginPath();
+    ctx.moveTo(-14,0);ctx.lineTo(-14+ls,16);ctx.moveTo(14,0);ctx.lineTo(14-ls,16);ctx.stroke();
+    ctx.fillStyle="#a9743f";ctx.beginPath();ctx.ellipse(0,-10,25,14,0,0,TAU);ctx.fill();
+    ctx.fillStyle="#e8dcc4";ctx.beginPath();ctx.ellipse(2,-6,17,8,0,0,TAU);ctx.fill();
+    ctx.strokeStyle="#a9743f";ctx.lineWidth=8;ctx.beginPath();
+    ctx.moveTo(20,-16);ctx.lineTo(31,-32);ctx.stroke();
+    ctx.fillStyle="#a9743f";ctx.beginPath();ctx.ellipse(35,-35,10,7,0.4,0,TAU);ctx.fill();
+    ctx.strokeStyle="#6d4a2c";ctx.lineWidth=2.6;ctx.beginPath();
+    ctx.moveTo(31,-41);ctx.lineTo(26,-55);ctx.moveTo(27,-48);ctx.lineTo(19,-52);
+    ctx.moveTo(36,-42);ctx.lineTo(35,-57);ctx.stroke();
+    ctx.fillStyle="#222";ctx.beginPath();ctx.arc(38,-36,2,0,TAU);ctx.fill();
+  }
+  ctx.restore();
+}
+function drawWolf(w){
+  const x=w.x-cam.x,y=w.y-cam.y;
+  shadow(w.x,w.y+12,25);
+  ctx.save();ctx.translate(x,y);ctx.scale(w.dir,1);
+  ctx.strokeStyle="#3c4149";ctx.lineWidth=5;ctx.lineCap="round";
+  const ls=Math.sin(w.phase)*8;
+  ctx.beginPath();
+  ctx.moveTo(-15,2);ctx.lineTo(-15+ls,18);ctx.moveTo(15,2);ctx.lineTo(15-ls,18);ctx.stroke();
+  ctx.fillStyle="#4a5058";ctx.beginPath();ctx.ellipse(0,-8,27,14,0,0,TAU);ctx.fill();
+  ctx.fillStyle="#5d646e";ctx.beginPath();ctx.ellipse(-2,-13,20,9,0,0,TAU);ctx.fill();
+  ctx.beginPath();ctx.moveTo(-26,-12);ctx.quadraticCurveTo(-44,-20,-46,-6);
+  ctx.quadraticCurveTo(-34,-2,-26,-4);ctx.closePath();ctx.fill();
+  ctx.fillStyle="#4a5058";ctx.beginPath();ctx.ellipse(29,-17,13,9,0.25,0,TAU);ctx.fill();
+  ctx.beginPath();ctx.moveTo(22,-25);ctx.lineTo(25,-36);ctx.lineTo(30,-26);ctx.closePath();ctx.fill();
+  ctx.fillStyle="#ffd76e";ctx.beginPath();ctx.arc(33,-19,2.4,0,TAU);ctx.fill();
+  ctx.fillStyle="#e5484d";ctx.beginPath();ctx.arc(33,-19,1.1,0,TAU);ctx.fill();
+  ctx.fillStyle="#fff";ctx.beginPath();
+  ctx.moveTo(38,-11);ctx.lineTo(41,-6);ctx.lineTo(35,-7);ctx.closePath();ctx.fill();
+  ctx.restore();
+  if(w.hp<4){ctx.fillStyle="rgba(0,0,0,.5)";ctx.fillRect(x-20,y-52,40,5);
+    ctx.fillStyle="#e5484d";ctx.fillRect(x-20,y-52,40*w.hp/4,5);}
+}
+function darknessAlpha(){
+  // dayTime: 0 午夜, 0.25 日出, 0.5 正午, 0.75 日落
+  const sun=Math.sin(dayTime*Math.PI); // 0..1..0
+  return clamp(0.78-sun*0.95,0,0.78);
+}
+let lightCanvas=null;
+function drawLighting(){
+  const a=darknessAlpha();
+  if(a<=0.02)return;
+  if(!lightCanvas)lightCanvas=document.createElement("canvas");
+  const off=lightCanvas;
+  if(off.width!==canvas.width||off.height!==canvas.height){off.width=canvas.width;off.height=canvas.height;}
+  const o=off.getContext("2d");
+  o.clearRect(0,0,off.width,off.height);
+  o.fillStyle=`rgba(8,12,34,${a})`;o.fillRect(0,0,off.width,off.height);
+  o.globalCompositeOperation="destination-out";
+  function light(x,y,r,strength){
+    const g=o.createRadialGradient(x,y,4,x,y,r);
+    g.addColorStop(0,`rgba(0,0,0,${strength})`);g.addColorStop(1,"rgba(0,0,0,0)");
+    o.fillStyle=g;o.beginPath();o.arc(x,y,r,0,TAU);o.fill();
+  }
+  light(player.x-cam.x,player.y-cam.y,inv.torch>0?300:185,0.92);
+  for(const f of fires)light(f.x-cam.x,f.y-cam.y,265,0.95);
+  for(const h of houses)light(h.x-cam.x,h.y-cam.y,150,0.55);
+  ctx.drawImage(off,0,0);
+  // 暖色火光叠加
+  ctx.globalCompositeOperation="lighter";
+  for(const f of fires){
+    const x=f.x-cam.x,y=f.y-cam.y;
+    const g=ctx.createRadialGradient(x,y,4,x,y,190);
+    g.addColorStop(0,`rgba(255,150,50,${0.16*a+0.05})`);g.addColorStop(1,"rgba(255,150,50,0)");
+    ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,190,0,TAU);ctx.fill();
+  }
+  ctx.globalCompositeOperation="source-over";
+}
+let minimapBase=null,minimapSeed=null;
+function drawMinimap(){
+  const mm=$("minimap"),m=mm.getContext("2d"),S=mm.width,scale=S/MAP_W;
+  if(!minimapBase||minimapSeed!==SEED){
+    minimapSeed=SEED;minimapBase=document.createElement("canvas");
+    minimapBase.width=S;minimapBase.height=S;
+    const b=minimapBase.getContext("2d");
+    for(let y=0;y<MAP_H;y++)for(let x=0;x<MAP_W;x++){
+      b.fillStyle=TILE_COLORS[tiles[y*MAP_W+x]][0];
+      b.fillRect(x*scale,y*scale,scale+0.6,scale+0.6);
+    }
+  }
+  m.drawImage(minimapBase,0,0);
+  m.fillStyle="#ffd98a";
+  for(const h of houses)m.fillRect(h.x/WORLD_W*S-2,h.y/WORLD_H*S-2,4,4);
+  m.fillStyle="#ff8a5c";
+  for(const f of fires){m.beginPath();m.arc(f.x/WORLD_W*S,f.y/WORLD_H*S,2.6,0,TAU);m.fill();}
+  m.fillStyle="#e5484d";
+  for(const w of wolves){m.beginPath();m.arc(w.x/WORLD_W*S,w.y/WORLD_H*S,3,0,TAU);m.fill();}
+  const px=player.x/WORLD_W*S,py=player.y/WORLD_H*S;
+  m.fillStyle="#fff";m.strokeStyle="#2f6b33";m.lineWidth=2;
+  m.beginPath();m.arc(px,py,4.4,0,TAU);m.fill();m.stroke();
+  m.strokeStyle="rgba(255,255,255,.55)";m.lineWidth=1;
+  m.strokeRect(cam.x/WORLD_W*S,cam.y/WORLD_H*S,canvas.width/WORLD_W*S,canvas.height/WORLD_H*S);
+}
+function render(now){
+  ctx.fillStyle="#79b657";ctx.fillRect(0,0,canvas.width,canvas.height);
+  drawWorld(now);
+  const night=isNight();
+  const drawables=[];
+  const inView=(x,y,pad)=>x>cam.x-pad&&x<cam.x+canvas.width+pad&&y>cam.y-pad&&y<cam.y+canvas.height+pad;
+  for(const h of houses)if(inView(h.x,h.y,160))drawables.push({y:h.y+40,f:()=>drawHouse(h,night)});
+  for(const f of fires)if(inView(f.x,f.y,90))drawables.push({y:f.y+6,f:()=>drawFire(f,now)});
+  for(const b of bushes)if(inView(b.x,b.y,70))drawables.push({y:b.y+8,f:()=>drawBush(b,now)});
+  for(const r of rocks)if(inView(r.x,r.y,80))drawables.push({y:r.y+10,f:()=>drawRock(r)});
+  for(const t of trees)if(inView(t.x,t.y,130))drawables.push({y:t.y+8,f:()=>drawTree(t,now)});
+  for(const a of animals)if(inView(a.x,a.y,80))drawables.push({y:a.y+12,f:()=>drawAnimal(a)});
+  for(const n of npcs)if(inView(n.x,n.y,80))drawables.push({y:n.y+16,f:()=>
+    drawPerson(n.x,n.y,n.dir,n.phase,true,n.color,n.emoji,false)});
+  for(const w of wolves)if(inView(w.x,w.y,90))drawables.push({y:w.y+14,f:()=>drawWolf(w)});
+  drawables.push({y:player.y+16,f:()=>
+    drawPerson(player.x,player.y,player.dir,player.walkPhase,player.moving,"#3f7d3a",null,true)});
+  drawables.sort((a,b)=>a.y-b.y).forEach(d=>d.f());
+  for(const p of particles){
+    ctx.globalAlpha=clamp(p.life*1.8,0,1);ctx.fillStyle=p.color;
+    ctx.beginPath();ctx.arc(p.x-cam.x,p.y-cam.y,p.size,0,TAU);ctx.fill();
+  }
+  ctx.globalAlpha=1;
+  drawLighting();
+  ctx.font="bold 15px 'PingFang SC','Microsoft YaHei',sans-serif";ctx.textAlign="center";
+  for(const f of floaters){
+    ctx.globalAlpha=clamp(f.life,0,1);
+    ctx.strokeStyle="rgba(0,0,0,.55)";ctx.lineWidth=3.4;
+    ctx.strokeText(f.text,f.x-cam.x,f.y-cam.y);
+    ctx.fillStyle=f.color;ctx.fillText(f.text,f.x-cam.x,f.y-cam.y);
+  }
+  ctx.globalAlpha=1;
+  if(gameState!=="title")drawMinimap();
+}
+
+/* ---------- 主循环 ---------- */
+let lastT=performance.now();
+function loop(now){
+  requestAnimationFrame(loop);
+  const dt=clamp((now-lastT)/1000,0,0.05);lastT=now;
+  if(gameState==="play")update(dt);
+  else{ // 标题界面背景缓慢巡游
+    cam.x=clamp(village.x-canvas.width/2+Math.sin(now*0.00006)*420,0,Math.max(0,WORLD_W-canvas.width));
+    cam.y=clamp(village.y-canvas.height/2+Math.cos(now*0.000045)*300,0,Math.max(0,WORLD_H-canvas.height));
+    for(const p of particles){p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=dt;}
+    particles=particles.filter(p=>p.life>0);
+  }
+  render(now);
+}
+
+/* ---------- 启动 ---------- */
+function startGame(fresh){
+  ensureAudio();
+  if(fresh){
+    SEED=(Date.now()%100000000)|0;
+    genWorld();scatter();
+    player.x=village.x;player.y=village.y+90;player.hp=100;player.st=100;
+    Object.assign(inv,{wood:0,stone:0,berry:2,herb:0,bandage:0,axe:0,torch:0});
+    questIdx=0;dayTime=0.33;dayCount=1;elapsed=0;
+    stats={woodGot:0,firesMade:0,foraged:0,talked:new Set(),wolvesDown:0,nightsSafe:0,deaths:0};
+    try{localStorage.removeItem(SAVE_KEY);}catch(e){}
+  }else if(!loadGame()){
+    genWorld();scatter();
+  }
+  wolves=[];dialogNpc=null;$("dialog").classList.add("hidden");
+  $("startScreen").classList.add("hidden");
+  $("hud").classList.remove("hidden");
+  gameState="play";wasNight=isNight();
+  buildHotbar();refreshQuestUI();
+  toast(fresh?"🌿 欢迎来到以太谷！跟随右上角任务探索吧":"↩ 欢迎回来，旅人");
+  sfx.quest();
+}
+genWorld();scatter();
+if(hasSave())$("btnContinue").classList.remove("hidden");
+$("btnNew").onclick=()=>startGame(true);
+$("btnContinue").onclick=()=>startGame(false);
+$("btnHelp").onclick=()=>{$("helpScreen").classList.remove("hidden");};
+$("btnHelpBack").onclick=()=>$("helpScreen").classList.add("hidden");
+$("btnCraft").onclick=()=>{ensureAudio();if(gameState==="play")openCraft();};
+$("btnCraftClose").onclick=closeCraft;
+$("btnSave").onclick=()=>saveGame(false);
+$("btnSave2").onclick=()=>saveGame(false);
+$("btnSound").onclick=e=>{muted=!muted;e.target.textContent=muted?"🔇":"🔊";if(!muted)ensureAudio();};
+$("btnPause").onclick=()=>{if(gameState==="play")pauseGame(true);};
+$("btnResume").onclick=()=>pauseGame(false);
+$("btnQuit").onclick=()=>{
+  saveGame(true);pauseGame(false);gameState="title";
+  $("hud").classList.add("hidden");$("startScreen").classList.remove("hidden");
+  if(hasSave())$("btnContinue").classList.remove("hidden");
+};
+$("btnRespawn").onclick=()=>{
+  $("deathScreen").classList.add("hidden");
+  player.x=village.x;player.y=village.y+90;player.hp=70;player.st=100;
+  dayTime=0.3;wolves=[];gameState="play";
+  toast("🌅 你在村庄醒来，长老为你熬了热汤");
+  saveGame(true);
+};
+addEventListener("beforeunload",()=>{if(gameState==="play")saveGame(true);});
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
