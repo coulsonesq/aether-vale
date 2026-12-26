@@ -6,7 +6,9 @@
 
 # AETHER VALE — EVERY CRYSTAL FORCES A CHOICE
 
-## Bank it, ride its storm, or plant it and grow the vale
+## Bank, storm, or plant every crystal
+
+![Aether Vale](screenshots/1-cover.jpg)
 
 ## 8,464 TILES · 5 LANDMARKS · 16 RACES · 48 MEDALS · 21 FEATS · 5 SEASONS · 5 DIRECTOR EVENTS
 
@@ -33,6 +35,7 @@ A polished, fully self-contained open-world survival game that runs in any moder
 - 🦊 **Ember the fox** — a companion who trails you on foot and horseback, wags, and sniffs out berry bushes with a distance callout.
 - ⚔️ **Combo + perfect dodge** — chained hits build COMBO ×N with a shockwave every 5th; dash (Q) through an incoming bite for a slow-motion **PERFECT DODGE** +40. Screen shake, attack lunge, cinematic letterbox bars in boss/storm fights.
 - 🎼 **Generative music** — a live-synthesized WebAudio pad shifts chord by day / night / storm, under the synthesized SFX. God rays at dawn/dusk, shooting stars at night, cloud shadows and bird flocks by day.
+- 🎬 **Focus cinema mode** — the game opens in a restrained, film-graded frame: one focal subject, serif title, a thin health line and a single objective. Press `H` to reveal the full ledger HUD (tracker, threat list, quantified strip). Tilt-shift miniature bands and a muted western palette keep every screenshot a postcard.
 - 🎬 **Drama banners** — storm start/survival, Alpha arrival/slaying, race start/finish, banking, planting and season turns all land as queued centre-screen announcements with the stakes spelled out.
 
 ## The world
