@@ -152,7 +152,7 @@
 <div id="hud" class="hidden">
   <div id="banner" class="panel">
     <div class="slogan">EVERY CRYSTAL FORCES A CHOICE</div>
-    <div class="quant">BANK IT &middot; RIDE ITS STORM &middot; PLANT IT &amp; GROW THE VALE &middot; 8,464 TILES &middot; 4 DIRECTOR EVENTS</div>
+    <div class="quant">BANK IT &middot; RIDE ITS STORM &middot; PLANT IT &amp; GROW THE VALE &middot; 8,464 TILES &middot; 5 DIRECTOR EVENTS</div>
   </div>
   <div id="status" class="panel">
     <div class="name">&#127807; WANDERER &middot; AETHER VALE</div>
@@ -167,7 +167,7 @@
     <div id="fateLine">&#128142; CRYSTAL FATE: unchosen &mdash; claim a landmark crystal</div>
     <div id="directorLine">&#127775; VALE DIRECTOR: first event soon</div>
     <div id="chainLine">&#128293; CHAIN &times;1 &mdash; gather, fight, ride to build it</div>
-    <div id="scoreRow"><span class="lbl">VALE SCORE</span><span id="scoreVal">0</span><span id="featsVal">FEATS 0/18</span></div>
+    <div id="scoreRow"><span class="lbl">VALE SCORE</span><span id="scoreVal">0</span><span id="featsVal">FEATS 0/21</span></div>
   </div>
   <div id="topBtns">
     <button class="iconBtn" id="btnCraft" title="Crafting (C)">&#128296;</button>
@@ -194,7 +194,7 @@
   <div id="raceHud" class="panel hidden"><div class="rt" id="raceRoute">&#127937; RACE</div>
     <div class="rv" id="raceTime">00:00.0</div><div class="rs" id="raceSub"></div></div>
   <div id="bigBanner"><div class="bt" id="bigTitle"></div><div class="rule"></div><div class="bs" id="bigSub"></div></div>
-  <div id="quantStrip" class="panel"><b>8,464</b> <span>TILES</span><i>&middot;</i><b>5</b> <span>LANDMARKS</span><i>&middot;</i><b>16</b> <span>RACES</span><i>&middot;</i><b>48</b> <span>MEDALS</span><i>&middot;</i><b>18</b> <span>FEATS</span><i>&middot;</i><b>5</b> <span>SEASONS</span></div>
+  <div id="quantStrip" class="panel"><b>8,464</b> <span>TILES</span><i>&middot;</i><b>5</b> <span>LANDMARKS</span><i>&middot;</i><b>16</b> <span>RACES</span><i>&middot;</i><b>48</b> <span>MEDALS</span><i>&middot;</i><b>21</b> <span>FEATS</span><i>&middot;</i><b>5</b> <span>SEASONS</span></div>
   <div id="toast" class="panel"></div>
   <div id="interactTip" class="panel hidden"></div>
   <div id="dialog" class="panel hidden">
@@ -318,7 +318,7 @@
         movement, stamina, hunger and visibility effects),
         campfire healing + wolf fear radius, torch/lantern light
      6. Progression: 10-stage main quest, 8 recipes, VALE SCORE
-        ledger, 18 FEATS, and the signature CRYSTAL CHOICE:
+        ledger, 21 FEATS, and the signature CRYSTAL CHOICE:
         every crystal forces bank / storm-ride / plant, turning
         the season (5), feeding a CHAIN multiplier (x1-x5), with
         16 road-race routes (48 medals) and a night Alpha boss
@@ -328,9 +328,11 @@
         damage & gather floaters, minimap with roads/markers
      8. Events: Golden Stag chase (+200, chain fuel), Q dash,
         VALE DIRECTOR rotating world-event chain (meteor shards /
-        tailwind / market day / aurora blessing), Ember the fox
+        tailwind / market day / aurora blessing / THE AETHER WYRM
+        sky serpent shedding collectible scales), Ember the fox
         companion, combat combo + perfect-dodge slow-motion
-     9. Rendering (pseudo-3D depth): close camera, extruded
+     9. Rendering (pseudo-3D depth): parallax mountain skyline
+        horizon, close camera, extruded
         south cliff faces on high ground, long sun-cast shadows,
         oversized hero/horse/boss sprites, foreground pine
         silhouettes + horizon haze for parallax depth, y-sorted
@@ -637,7 +639,10 @@ const FEATS=[
   {id:"roadchampion",name:"Road Champion",test:()=>medalsTotal()>=6},
   {id:"shardhunter",name:"Shard Hunter",test:()=>(stats.shards||0)>=8},
   {id:"director",name:"Director\u2019s Favourite",test:()=>(stats.eventsDone||0)>=3},
-  {id:"combo",name:"Combo Master",test:()=>(stats.comboBest||0)>=10}
+  {id:"combo",name:"Combo Master",test:()=>(stats.comboBest||0)>=10},
+  {id:"wyrm",name:"Wyrm Witness",test:()=>(stats.scales||0)>=3},
+  {id:"dodge",name:"Untouchable",test:()=>(stats.dodges||0)>=5},
+  {id:"grandloop",name:"Grand Loop Legend",test:()=>medalsTotal()>=24}
 ];
 function addScore(pts,label,opts){
   const raw=opts&&opts.raw;
@@ -768,7 +773,7 @@ function openCrystalChoice(lm){
   $("choiceSub").textContent="Every crystal forces a choice: bank it, ride its storm, or plant it and grow the vale. "
     +"Whichever you pick, the season turns to "+next.icon+" "+next.name+".";
   $("choiceFoot").textContent="VALE SCORE "+valeScore.toLocaleString()+" \u00B7 CHAIN x"+chain.mult
-    +" \u00B7 BEACONS PLANTED "+plantedCount()+"/5 \u00B7 MEDALS "+medalsTotal()+"/48 \u00B7 FEATS "+featsUnlocked.size+"/18";
+    +" \u00B7 BEACONS PLANTED "+plantedCount()+"/5 \u00B7 MEDALS "+medalsTotal()+"/48 \u00B7 FEATS "+featsUnlocked.size+"/21";
   $("choiceScreen").classList.remove("hidden");
   sfx.quest();
 }
@@ -937,9 +942,12 @@ const DIRECTOR_EVENTS=[
  {id:"market",icon:"\u{1F9FA}",name:"MARKET DAY",dur:55,
   sub:"GATHERING PAYS DOUBLE SCORE \u00B7 BERRIES REGROW FAST"},
  {id:"aurora",icon:"\u{1F30C}",name:"AURORA BLESSING",dur:55,
-  sub:"HEALTH + HUNGER REGENERATE \u00B7 THE SKY IS KIND TONIGHT"}
+  sub:"HEALTH + HUNGER REGENERATE \u00B7 THE SKY IS KIND TONIGHT"},
+ {id:"wyrm",icon:"\u{1F409}",name:"THE AETHER WYRM",dur:60,
+  sub:"A SKY SERPENT CROSSES THE VALE \u00B7 CATCH ITS FALLING SCALES +60"}
 ];
 let director={timer:38,active:null,t:0,idx:0,shards:[]};
+let wyrm={t:0};
 let fox={x:village.x-70,y:village.y+150,dir:1,phase:0,sniff:6};
 let combo={count:0,timer:0},timeScale=1,shake=0,slowmo=0;
 function startDirectorEvent(forceId){
@@ -952,6 +960,10 @@ function startDirectorEvent(forceId){
       if(walkable(sx,sy))director.shards.push({x:sx,y:sy,phase:Math.random()*TAU});
     }
   }
+  if(ev.id==="wyrm"){wyrm.t=0;
+    for(let i=0;i<10;i++){const a=Math.random()*TAU,d=140+Math.random()*560;
+      const sx=clamp(player.x+Math.cos(a)*d,70,WORLD_W-70),sy=clamp(player.y+Math.sin(a)*d,70,WORLD_H-70);
+      if(walkable(sx,sy))director.shards.push({x:sx,y:sy,phase:Math.random()*TAU,scale:true});}}
   showBanner(ev.icon+" "+ev.name,ev.sub+"  \u00B7  VALE DIRECTOR","#ffd76e");
   burst(player.x,player.y-60,"#ffd76e",26);sfx.quest();
   return ev;
@@ -976,15 +988,19 @@ function updateDirector(dt){
   for(const sh of director.shards)sh.phase+=dt*4;
   director.shards=director.shards.filter(sh=>{
     if(Math.hypot(player.x-sh.x,player.y-sh.y)<54){
-      stats.shards=(stats.shards||0)+1;bumpChain();
-      const got=addScore(40,"AETHER SHARD "+stats.shards);
-      floater(sh.x,sh.y-64,"+"+got+" SHARD","#ffd76e");
+      bumpChain();
+      let got;
+      if(sh.scale){stats.scales=(stats.scales||0)+1;got=addScore(60,"WYRM SCALE "+stats.scales);
+        floater(sh.x,sh.y-64,"+"+got+" WYRM SCALE","#9be7ff");}
+      else{stats.shards=(stats.shards||0)+1;got=addScore(40,"AETHER SHARD "+stats.shards);
+        floater(sh.x,sh.y-64,"+"+got+" SHARD","#ffd76e");}
       burst(sh.x,sh.y-18,"#ffd76e",18);sfx.pick();checkFeats();
       return false;
     }
     return true;
   });
-  if(director.t<=0||(ev.id==="meteor"&&director.shards.length===0)){
+  if(ev.id==="wyrm")wyrm.t+=dt;
+  if(director.t<=0||((ev.id==="meteor"||ev.id==="wyrm")&&director.shards.length===0)){
     stats.eventsDone=(stats.eventsDone||0)+1;
     addScore(60,"DIRECTOR EVENT: "+ev.name,{raw:true});
     toast(ev.icon+" "+ev.name+" complete - the Director turns the page");
@@ -1032,6 +1048,51 @@ function drawFox(now){
   ctx.beginPath();ctx.arc(21,-15,2.1,0,TAU);ctx.fill();
   ctx.restore();
 }
+function drawHorizon(now){
+  // parallax mountain skyline + sky glow band: depth behind the vale
+  const g=ctx.createLinearGradient(0,0,0,150);
+  const night=isNight();
+  g.addColorStop(0,night?"rgba(18,24,58,.55)":"rgba(150,200,235,.42)");
+  g.addColorStop(1,"rgba(255,255,255,0)");
+  ctx.fillStyle=g;ctx.fillRect(0,0,viewW,150);
+  for(const[layer,base,amp,col]of[[0.18,118,46,night?"rgba(30,38,78,.75)":"rgba(96,128,160,.55)"],
+                                   [0.34,142,34,night?"rgba(22,30,64,.85)":"rgba(70,104,84,.6)"]]){
+    ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(0,base+40);
+    for(let x=0;x<=viewW;x+=40){
+      const wx=(x+cam.x*layer)/260;
+      const y=base-Math.abs(Math.sin(wx*2.1+layer*9))*amp-Math.sin(wx*5.7)*12;
+      ctx.lineTo(x,y);
+    }
+    ctx.lineTo(viewW,base+40);ctx.closePath();ctx.fill();
+  }
+}
+function drawWyrm(now){
+  if(!director.active||director.active.id!=="wyrm")return;
+  const t=wyrm.t, cx=viewW*0.46+Math.sin(t*0.32)*110, cy=viewH*0.40+Math.sin(t*0.9)*22;
+  // ground shadow first: sells altitude
+  ctx.fillStyle="rgba(10,16,30,.30)";ctx.beginPath();
+  ctx.ellipse(cx+70,viewH*0.82,200,26,0.15,0,TAU);ctx.fill();
+  const dir=Math.cos(t*0.32)>=0?1:-1;
+  for(let i=26;i>=0;i--){
+    const px=cx-dir*i*17, py=cy+Math.sin(t*3.2-i*0.55)*26+i*1.6;
+    const r=36-i*1.0;
+    const grad=ctx.createRadialGradient(px-r*0.3,py-r*0.4,2,px,py,r);
+    grad.addColorStop(0,"#dff4ff");grad.addColorStop(0.45,"#2f7fc4");grad.addColorStop(1,"#173f6e");
+    ctx.fillStyle=grad;ctx.beginPath();ctx.arc(px,py,r,0,TAU);ctx.fill();ctx.strokeStyle="rgba(10,30,60,.55)";ctx.lineWidth=2;ctx.stroke();
+    if(i%3===0){ctx.fillStyle="rgba(255,215,110,.9)";ctx.beginPath();
+      ctx.moveTo(px,py-r);ctx.lineTo(px-dir*9,py-r-17);ctx.lineTo(px+dir*7,py-r+2);ctx.closePath();ctx.fill();}
+  }
+  // head: jaw, horn, glowing eye
+  const hx=cx+dir*34,hy=cy+Math.sin(t*3.2)*26;
+  ctx.fillStyle="#3d86c4";ctx.beginPath();ctx.ellipse(hx,hy,40,27,dir*0.12,0,TAU);ctx.fill();
+  ctx.fillStyle="#2b6396";ctx.beginPath();ctx.ellipse(hx+dir*30,hy+13,24,11,dir*0.2,0,TAU);ctx.fill();
+  ctx.strokeStyle="#ffd76e";ctx.lineWidth=5;ctx.beginPath();
+  ctx.moveTo(hx-dir*16,hy-22);ctx.quadraticCurveTo(hx-dir*44,hy-52,hx-dir*30,hy-66);ctx.stroke();
+  ctx.fillStyle="#ffe98a";ctx.beginPath();ctx.arc(hx+dir*12,hy-8,6,0,TAU);ctx.fill();
+  ctx.fillStyle="#12233a";ctx.beginPath();ctx.arc(hx+dir*13,hy-8,2.6,0,TAU);ctx.fill();
+  ctx.fillStyle="rgba(190,235,255,.85)";ctx.font="900 15px system-ui";ctx.textAlign="center";
+  ctx.fillText("\u{1F409} THE AETHER WYRM \u00B7 SCALES FALLING",cx,cy-86);
+}
 function drawShards(now){
   for(const sh of director.shards){
     const x=sh.x-cam.x,y=sh.y-cam.y-16-Math.sin(sh.phase)*7;
@@ -1039,7 +1100,7 @@ function drawShards(now){
     g.addColorStop(0,"rgba(255,215,110,.75)");g.addColorStop(1,"rgba(255,215,110,0)");
     ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,44,0,TAU);ctx.fill();
     ctx.save();ctx.translate(x,y);ctx.rotate(Math.sin(sh.phase*0.7)*0.4);
-    ctx.fillStyle="#ffd76e";ctx.beginPath();
+    ctx.fillStyle=sh.scale?"#9be7ff":"#ffd76e";ctx.beginPath();
     ctx.moveTo(0,-17);ctx.lineTo(8,0);ctx.lineTo(0,17);ctx.lineTo(-8,0);ctx.closePath();ctx.fill();
     ctx.fillStyle="#fff6d8";ctx.beginPath();
     ctx.moveTo(0,-17);ctx.lineTo(8,0);ctx.lineTo(0,0);ctx.closePath();ctx.fill();
@@ -1242,7 +1303,7 @@ function openCraft(){
 function closeCraft(){$("craftScreen").classList.add("hidden");if(gameState==="craft")gameState="play";}
 function pauseGame(on){
   if(on){gameState="pause";$("pauseScreen").classList.remove("hidden");
-    $("pauseInfo").textContent=`DAY ${dayCount} \u00B7 ${Math.floor(elapsed/60)} min explored \u00B7 QUEST ${Math.min(questIdx,quests.length)}/10 \u00B7 VALE SCORE ${valeScore.toLocaleString()} \u00B7 FEATS ${featsUnlocked.size}/15`;
+    $("pauseInfo").textContent=`DAY ${dayCount} \u00B7 ${Math.floor(elapsed/60)} min explored \u00B7 QUEST ${Math.min(questIdx,quests.length)}/10 \u00B7 VALE SCORE ${valeScore.toLocaleString()} \u00B7 FEATS ${featsUnlocked.size}/21`;
   }else{gameState="play";$("pauseScreen").classList.add("hidden");}
 }
 
@@ -1712,7 +1773,7 @@ function updateHUD(night){
   const wi=WEATHER_INFO[weather.kind];
   $("weatherLine").textContent=wi.icon+" "+wi.label+" - "+wi.note;
   $("scoreVal").textContent=valeScore.toLocaleString();
-  $("featsVal").textContent="FEATS "+featsUnlocked.size+"/18";
+  $("featsVal").textContent="FEATS "+featsUnlocked.size+"/21";
   const se=SEASONS[seasonIdx];
   $("seasonLine").textContent=se.icon+" SEASON: "+se.name+" ("+(seasonIdx+1)+"/5) \u00B7 MEDALS "+medalsTotal()+"/48"
     +(hasAmulet?" \u00B7 \u{1F9B7} AMULET +10%":"");
@@ -2307,7 +2368,7 @@ function drawFire(f,now){
 function drawPerson(x,y,dir,phase,moving,coat,emoji,isPlayer,seated){
   const sx=x-cam.x,sy=y-cam.y;
   shadow(x,y+16,isPlayer?22:17);
-  const pScale=isPlayer?1.34:1.14;
+  const pScale=isPlayer?1.52:1.2;
   ctx.save();ctx.translate(sx,sy+18);ctx.scale(pScale,pScale);ctx.translate(-sx,-(sy+18));
   if(isPlayer){ // hero ground ring: the eye lands here first
     const pulse=1+Math.sin(performance.now()*0.005)*0.08;
@@ -2580,7 +2641,7 @@ function drawNameplates(){
       sub:meters(d)+"m \u00B7 "+(a.panic>0?"FLEEING":"GRAZING")+" \u00B7 HP "+Math.max(0,a.hp),color:"#c9e29a"});
   }
   plates.sort((a,b)=>dist2(a.x,a.y,player.x,player.y)-dist2(b.x,b.y,player.x,player.y));
-  if(plates.length>7)plates.length=7; // nearest seven: no label soup
+  if(plates.length>5)plates.length=5; // nearest five: no label soup
   ctx.textAlign="center";
   for(const pl of plates){
     const rawY=(pl.y-cam.y)*ZOOM;
@@ -2665,7 +2726,7 @@ function render(now){
   ctx.setTransform(1,0,0,1,0,0);
   ctx.fillStyle="#79b657";ctx.fillRect(0,0,canvas.width,canvas.height);
   ctx.setTransform(ZOOM,0,0,ZOOM,shake>0?(Math.random()-0.5)*shake*16:0,shake>0?(Math.random()-0.5)*shake*12:0);
-  drawWorld(now);
+  drawWorld(now);drawHorizon(now);
   const night=isNight();
   const drawables=[];
   const inView=(x,y,pad)=>x>cam.x-pad&&x<cam.x+viewW+pad&&y>cam.y-pad&&y<cam.y+viewH+pad;
@@ -2695,7 +2756,7 @@ function render(now){
   }
   drawables.push({y:fox.y+13,f:()=>drawFox(now)});
   drawables.sort((a,b)=>a.y-b.y).forEach(d=>d.f());
-  drawShards(now);
+  drawShards(now);drawWyrm(now);
   drawRaceTarget(now);drawGateLabel(now);
   for(const p of particles){
     ctx.globalAlpha=clamp(p.life*1.8,0,1);ctx.fillStyle=p.color;
