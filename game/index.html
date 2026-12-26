@@ -101,6 +101,10 @@
   /* ---------- Crystal Choice / boss / race / banner / quant strip ---------- */
   #seasonLine{font-size:11.5px;font-weight:800;color:#b9e7c9;margin-top:3px}
   #fateLine{font-size:11.5px;font-weight:800;color:#9be7ff;margin-top:2px;line-height:1.35}
+  #directorLine{font-size:11.5px;font-weight:900;color:#ffd76e;margin-top:3px;line-height:1.35}
+  .cine{position:absolute;left:0;right:0;height:0;background:#05080f;z-index:5;transition:height .6s;pointer-events:none}
+  #cineTop{top:0}#cineBot{bottom:0}
+  body.cineOn .cine{height:34px}
   #chainLine{font-size:12.5px;font-weight:900;letter-spacing:.08em;color:#ffb347;margin-top:2px}
   #bossBar{position:absolute;top:74px;left:50%;transform:translateX(-50%);width:min(560px,86vw);padding:8px 16px 10px;text-align:center;z-index:7}
   #bossName{font-size:15px;font-weight:900;letter-spacing:.3em;color:#ffb59d;text-shadow:0 2px 8px #000}
@@ -143,11 +147,12 @@
 </head>
 <body>
 <canvas id="game"></canvas>
+<div class="cine" id="cineTop"></div><div class="cine" id="cineBot"></div>
 
 <div id="hud" class="hidden">
   <div id="banner" class="panel">
     <div class="slogan">EVERY CRYSTAL FORCES A CHOICE</div>
-    <div class="quant">BANK IT &middot; RIDE ITS STORM &middot; PLANT IT &amp; GROW THE VALE &middot; 8,464 TILES</div>
+    <div class="quant">BANK IT &middot; RIDE ITS STORM &middot; PLANT IT &amp; GROW THE VALE &middot; 8,464 TILES &middot; 4 DIRECTOR EVENTS</div>
   </div>
   <div id="status" class="panel">
     <div class="name">&#127807; WANDERER &middot; AETHER VALE</div>
@@ -160,8 +165,9 @@
     <div id="weatherLine">&#9728;&#65039; CLEAR SKIES</div>
     <div id="seasonLine">&#127800; SEASON: SPRING BLOOM (1/5)</div>
     <div id="fateLine">&#128142; CRYSTAL FATE: unchosen &mdash; claim a landmark crystal</div>
+    <div id="directorLine">&#127775; VALE DIRECTOR: first event soon</div>
     <div id="chainLine">&#128293; CHAIN &times;1 &mdash; gather, fight, ride to build it</div>
-    <div id="scoreRow"><span class="lbl">VALE SCORE</span><span id="scoreVal">0</span><span id="featsVal">FEATS 0/15</span></div>
+    <div id="scoreRow"><span class="lbl">VALE SCORE</span><span id="scoreVal">0</span><span id="featsVal">FEATS 0/18</span></div>
   </div>
   <div id="topBtns">
     <button class="iconBtn" id="btnCraft" title="Crafting (C)">&#128296;</button>
@@ -188,7 +194,7 @@
   <div id="raceHud" class="panel hidden"><div class="rt" id="raceRoute">&#127937; RACE</div>
     <div class="rv" id="raceTime">00:00.0</div><div class="rs" id="raceSub"></div></div>
   <div id="bigBanner"><div class="bt" id="bigTitle"></div><div class="rule"></div><div class="bs" id="bigSub"></div></div>
-  <div id="quantStrip" class="panel"><b>8,464</b> <span>TILES</span><i>&middot;</i><b>5</b> <span>LANDMARKS</span><i>&middot;</i><b>16</b> <span>RACES</span><i>&middot;</i><b>48</b> <span>MEDALS</span><i>&middot;</i><b>15</b> <span>FEATS</span><i>&middot;</i><b>5</b> <span>SEASONS</span></div>
+  <div id="quantStrip" class="panel"><b>8,464</b> <span>TILES</span><i>&middot;</i><b>5</b> <span>LANDMARKS</span><i>&middot;</i><b>16</b> <span>RACES</span><i>&middot;</i><b>48</b> <span>MEDALS</span><i>&middot;</i><b>18</b> <span>FEATS</span><i>&middot;</i><b>5</b> <span>SEASONS</span></div>
   <div id="toast" class="panel"></div>
   <div id="interactTip" class="panel hidden"></div>
   <div id="dialog" class="panel hidden">
@@ -210,7 +216,7 @@
     <h1>AETHER VALE</h1>
     <h2>EVERY CRYSTAL FORCES A CHOICE</h2>
     <p><b>Bank it, ride its storm, or plant it and grow the vale.</b><br>
-    A procedurally generated open world: <b>8,464 tiles &middot; 5 landmarks &middot; 16 race routes &middot; 48 medals &middot; 15 feats &middot; 5 seasons &middot; 3 crystal fates</b>.<br>
+    A procedurally generated open world: <b>8,464 tiles &middot; 5 landmarks &middot; 16 race routes &middot; 48 medals &middot; 18 feats &middot; 5 seasons &middot; 3 crystal fates</b>.<br>
     Every landmark crystal forces a choice &mdash; safe +120, a 90-second storm ride at score &times;3 while the pack goes frenzied,<br>
     or a permanent beacon that grows the village. Race the roads, dash (Q) after the Golden Stag, chain your deeds, and when night falls, the Alpha comes.</p>
     <button class="btn" id="btnNew">&#127793; NEW JOURNEY</button>
@@ -236,7 +242,7 @@
     <p>Chop trees for wood &middot; mine rocks for stone &middot; berries and stew restore hunger &middot; herbs make bandages<br>
     Every crystal forces a choice: <b>bank +120</b>, <b>ride the storm</b> (90s, score &times;3, speed +40%, survive for +300, fall and lose half),<br>
     or <b>plant it</b> (+80, permanent wolf-repelling beacon, village grows). Each crystal also turns the season.<br>
-    16 race routes &middot; 48 medals &middot; chain multiplier to &times;5 &middot; 15 feats. Watch the DUSK countdown &mdash; the Alpha hunts at night.</p>
+    16 race routes &middot; 48 medals &middot; chain multiplier to &times;5 &middot; 18 feats. Watch the DUSK countdown &mdash; the Alpha hunts at night.</p>
     <button class="btn" id="btnHelpBack">BACK</button>
   </div>
 </div>
@@ -312,7 +318,7 @@
         movement, stamina, hunger and visibility effects),
         campfire healing + wolf fear radius, torch/lantern light
      6. Progression: 10-stage main quest, 8 recipes, VALE SCORE
-        ledger, 15 FEATS, and the signature CRYSTAL CHOICE:
+        ledger, 18 FEATS, and the signature CRYSTAL CHOICE:
         every crystal forces bank / storm-ride / plant, turning
         the season (5), feeding a CHAIN multiplier (x1-x5), with
         16 road-race routes (48 medals) and a night Alpha boss
@@ -320,8 +326,10 @@
         countdown, landmark tracker (distance + crystal state),
         wolf threat list, entity nameplates (name/dist/status),
         damage & gather floaters, minimap with roads/markers
-     8. Events: Golden Stag chase (+200, chain fuel), Q dash
-        with stamina cost and speed-trail particles
+     8. Events: Golden Stag chase (+200, chain fuel), Q dash,
+        VALE DIRECTOR rotating world-event chain (meteor shards /
+        tailwind / market day / aurora blessing), Ember the fox
+        companion, combat combo + perfect-dodge slow-motion
      9. Rendering (pseudo-3D depth): close camera, extruded
         south cliff faces on high ground, long sun-cast shadows,
         oversized hero/horse/boss sprites, foreground pine
@@ -333,7 +341,9 @@
    Module map (search the section banners): 1 PRNG/noise,
    2 worldgen, 3 entities/scatter, 4 player+combat, 5 survival,
    6 quests/score/feats, 7 crystal choice/seasons/chain/boss/
-   races, 8 HUD, 9 rendering, 10 loop/boot. One file by design:
+   races, 8 director/fox/combo, 9 HUD, 10 rendering (god rays,
+   shooting stars, cinematic bars, screen shake), 11 loop/boot.
+   One file by design:
    zero dependencies, zero network, runs offline from disk.
    ============================================================ */
 const $=id=>document.getElementById(id);
@@ -595,7 +605,7 @@ let quests=[
 let questIdx=0;
 let stats={woodGot:0,firesMade:0,foraged:0,talked:new Set(),wolvesDown:0,nightsSafe:0,deaths:0,
   rideDist:0,landmarksSeen:new Set(),crystalsGot:0,regionsSeen:new Set(),crafted:new Set(),
-  choices:{bank:0,storm:0,plant:0},stormSurvived:0,bossDown:0,racesDone:0,chainBest:1};
+  choices:{bank:0,storm:0,plant:0},stormSurvived:0,bossDown:0,racesDone:0,chainBest:1,shards:0,eventsDone:0,comboBest:0,dodges:0};
 let gameState="title"; // title | play | pause | craft | help | dead
 let dayTime=0.33, dayCount=1;           // (see outline at top of script)
 const DAY_LEN=300;                       // (see outline at top of script)
@@ -624,7 +634,10 @@ const FEATS=[
   {id:"survivor",name:"Night Survivor",test:()=>stats.nightsSafe>=2},
   {id:"stormrider",name:"Storm Rider",test:()=>stats.stormSurvived>=1},
   {id:"alphaslayer",name:"Alpha Slayer",test:()=>stats.bossDown>=1},
-  {id:"roadchampion",name:"Road Champion",test:()=>medalsTotal()>=6}
+  {id:"roadchampion",name:"Road Champion",test:()=>medalsTotal()>=6},
+  {id:"shardhunter",name:"Shard Hunter",test:()=>(stats.shards||0)>=8},
+  {id:"director",name:"Director\u2019s Favourite",test:()=>(stats.eventsDone||0)>=3},
+  {id:"combo",name:"Combo Master",test:()=>(stats.comboBest||0)>=10}
 ];
 function addScore(pts,label,opts){
   const raw=opts&&opts.raw;
@@ -755,7 +768,7 @@ function openCrystalChoice(lm){
   $("choiceSub").textContent="Every crystal forces a choice: bank it, ride its storm, or plant it and grow the vale. "
     +"Whichever you pick, the season turns to "+next.icon+" "+next.name+".";
   $("choiceFoot").textContent="VALE SCORE "+valeScore.toLocaleString()+" \u00B7 CHAIN x"+chain.mult
-    +" \u00B7 BEACONS PLANTED "+plantedCount()+"/5 \u00B7 MEDALS "+medalsTotal()+"/48 \u00B7 FEATS "+featsUnlocked.size+"/15";
+    +" \u00B7 BEACONS PLANTED "+plantedCount()+"/5 \u00B7 MEDALS "+medalsTotal()+"/48 \u00B7 FEATS "+featsUnlocked.size+"/18";
   $("choiceScreen").classList.remove("hidden");
   sfx.quest();
 }
@@ -908,6 +921,134 @@ function updateRace(dt){
   }
 }
 
+
+/* ============================================================
+   VALE DIRECTOR (original): a rotating world-event chain so the
+   vale always has a next thing happening - meteor shards to
+   hunt, a tailwind for the roads, market day, aurora blessing.
+   Plus EMBER THE FOX, a companion who trails you and sniffs
+   out sparkles, and a combat combo / perfect-dodge system.
+   ============================================================ */
+const DIRECTOR_EVENTS=[
+ {id:"meteor",icon:"\u2604\uFE0F",name:"METEOR FALL",dur:60,
+  sub:"12 AETHER SHARDS SCATTERED NEARBY \u00B7 EACH +40 \u00B7 FOLLOW THE GOLD MARKERS"},
+ {id:"wind",icon:"\u{1F32C}\uFE0F",name:"WIND OF THE VALE",dur:55,
+  sub:"TAILWIND +25% SPEED \u00B7 THE ROADS ARE CALLING \u00B7 RACE NOW"},
+ {id:"market",icon:"\u{1F9FA}",name:"MARKET DAY",dur:55,
+  sub:"GATHERING PAYS DOUBLE SCORE \u00B7 BERRIES REGROW FAST"},
+ {id:"aurora",icon:"\u{1F30C}",name:"AURORA BLESSING",dur:55,
+  sub:"HEALTH + HUNGER REGENERATE \u00B7 THE SKY IS KIND TONIGHT"}
+];
+let director={timer:38,active:null,t:0,idx:0,shards:[]};
+let fox={x:village.x-70,y:village.y+150,dir:1,phase:0,sniff:6};
+let combo={count:0,timer:0},timeScale=1,shake=0,slowmo=0;
+function startDirectorEvent(forceId){
+  const ev=DIRECTOR_EVENTS.find(e=>e.id===forceId)||DIRECTOR_EVENTS[director.idx%DIRECTOR_EVENTS.length];
+  director.idx++;director.active=ev;director.t=ev.dur;director.shards=[];
+  if(ev.id==="meteor"){
+    for(let i=0;i<12;i++){
+      const a=Math.random()*TAU,d=170+Math.random()*620;
+      const sx=clamp(player.x+Math.cos(a)*d,70,WORLD_W-70),sy=clamp(player.y+Math.sin(a)*d,70,WORLD_H-70);
+      if(walkable(sx,sy))director.shards.push({x:sx,y:sy,phase:Math.random()*TAU});
+    }
+  }
+  showBanner(ev.icon+" "+ev.name,ev.sub+"  \u00B7  VALE DIRECTOR","#ffd76e");
+  burst(player.x,player.y-60,"#ffd76e",26);sfx.quest();
+  return ev;
+}
+function updateDirector(dt){
+  if(!director.active){
+    director.timer-=dt;
+    if(director.timer<=0)startDirectorEvent();
+    return;
+  }
+  const ev=director.active;director.t-=dt;
+  if(ev.id==="aurora"&&player.hp>0){
+    player.hp=clamp(player.hp+dt*1.6,0,player.maxHp);
+    player.hunger=clamp(player.hunger+dt*1.1,0,100);
+    if(Math.random()<dt*9)particles.push({x:player.x+(Math.random()-0.5)*130,y:player.y-30-Math.random()*70,
+      vx:0,vy:-26,life:1.1,color:"#9be7ff",size:2.6});
+  }
+  if(ev.id==="market")for(const b of bushes)if(b.berries<=0)b.regrow=Math.min(b.regrow,2.5);
+  if(ev.id==="wind"&&player.moving&&Math.random()<dt*16)
+    particles.push({x:player.x-player.faceX*40+(Math.random()-0.5)*36,y:player.y-14+(Math.random()-0.5)*30,
+      vx:player.faceX*190,vy:player.faceY*190,life:0.4,color:"#eaffea",size:2.4});
+  for(const sh of director.shards)sh.phase+=dt*4;
+  director.shards=director.shards.filter(sh=>{
+    if(Math.hypot(player.x-sh.x,player.y-sh.y)<54){
+      stats.shards=(stats.shards||0)+1;bumpChain();
+      const got=addScore(40,"AETHER SHARD "+stats.shards);
+      floater(sh.x,sh.y-64,"+"+got+" SHARD","#ffd76e");
+      burst(sh.x,sh.y-18,"#ffd76e",18);sfx.pick();checkFeats();
+      return false;
+    }
+    return true;
+  });
+  if(director.t<=0||(ev.id==="meteor"&&director.shards.length===0)){
+    stats.eventsDone=(stats.eventsDone||0)+1;
+    addScore(60,"DIRECTOR EVENT: "+ev.name,{raw:true});
+    toast(ev.icon+" "+ev.name+" complete - the Director turns the page");
+    director.active=null;director.timer=42+Math.random()*26;director.shards=[];
+    checkFeats();
+  }
+}
+function updateFox(dt){
+  fox.phase+=dt*(Math.hypot(player.x-fox.x,player.y-fox.y)>120?13:6);
+  const tx=player.x-player.faceX*76-player.dir*26,ty=player.y-player.faceY*56+30;
+  const d=Math.hypot(tx-fox.x,ty-fox.y);
+  if(d>26){
+    const sp=Math.min(d*2.6,player.mounted?470:300)*dt;
+    fox.x+=(tx-fox.x)/d*sp;fox.y+=(ty-fox.y)/d*sp;
+    fox.dir=tx>fox.x?1:-1;
+  }
+  fox.sniff-=dt;
+  if(fox.sniff<=0){
+    fox.sniff=9+Math.random()*7;
+    const near=nearest(bushes.filter(b=>b.berries>0),340);
+    if(near){floater(fox.x,fox.y-58,"\u{1F98A} EMBER SMELLS BERRIES "+meters(Math.hypot(near.x-player.x,near.y-player.y))+"m","#ffb37a");
+      burst(near.x,near.y-24,"#ffb37a",8);}
+    else if(Math.random()<0.5)floater(fox.x,fox.y-58,"\u{1F98A} EMBER","#ffb37a");
+  }
+}
+function drawFox(now){
+  const x=fox.x-cam.x,y=fox.y-cam.y+Math.sin(fox.phase)*2.2;
+  ctx.save();ctx.translate(x,y);ctx.scale(fox.dir*1.25,1.25);
+  ctx.fillStyle="rgba(20,30,18,.30)";ctx.beginPath();ctx.ellipse(0,15,24,6,0,0,TAU);ctx.fill();
+  const wag=Math.sin(now*0.012)*0.35;
+  ctx.fillStyle="#e07b39";ctx.beginPath(); // big tail
+  ctx.moveTo(-16,-6);ctx.quadraticCurveTo(-40,-20+wag*16,-44,-2+wag*10);
+  ctx.quadraticCurveTo(-34,8,-15,4);ctx.closePath();ctx.fill();
+  ctx.fillStyle="#fff3e2";ctx.beginPath();ctx.arc(-40,-4+wag*10,7,0,TAU);ctx.fill();
+  ctx.fillStyle="#e07b39";ctx.beginPath();ctx.ellipse(0,-4,21,12,0,0,TAU);ctx.fill();
+  ctx.fillStyle="#fff3e2";ctx.beginPath();ctx.ellipse(6,1,13,7,0,0,TAU);ctx.fill();
+  ctx.strokeStyle="#b85a24";ctx.lineWidth=4.6;ctx.lineCap="round";
+  const lp=Math.sin(fox.phase)*7;
+  ctx.beginPath();ctx.moveTo(-11,5);ctx.lineTo(-11+lp,15);ctx.moveTo(11,5);ctx.lineTo(11-lp,15);ctx.stroke();
+  ctx.fillStyle="#e07b39";ctx.beginPath();ctx.arc(20,-13,10.5,0,TAU);ctx.fill();
+  ctx.beginPath();ctx.moveTo(13,-20);ctx.lineTo(15,-32);ctx.lineTo(21,-22);ctx.closePath();ctx.fill();
+  ctx.beginPath();ctx.moveTo(22,-21);ctx.lineTo(27,-31);ctx.lineTo(29,-19);ctx.closePath();ctx.fill();
+  ctx.fillStyle="#fff3e2";ctx.beginPath();ctx.ellipse(27,-9,7,5,0,0,TAU);ctx.fill();
+  ctx.fillStyle="#241a12";ctx.beginPath();ctx.arc(33,-11,2.4,0,TAU);ctx.fill();
+  ctx.beginPath();ctx.arc(21,-15,2.1,0,TAU);ctx.fill();
+  ctx.restore();
+}
+function drawShards(now){
+  for(const sh of director.shards){
+    const x=sh.x-cam.x,y=sh.y-cam.y-16-Math.sin(sh.phase)*7;
+    const g=ctx.createRadialGradient(x,y,2,x,y,44);
+    g.addColorStop(0,"rgba(255,215,110,.75)");g.addColorStop(1,"rgba(255,215,110,0)");
+    ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,44,0,TAU);ctx.fill();
+    ctx.save();ctx.translate(x,y);ctx.rotate(Math.sin(sh.phase*0.7)*0.4);
+    ctx.fillStyle="#ffd76e";ctx.beginPath();
+    ctx.moveTo(0,-17);ctx.lineTo(8,0);ctx.lineTo(0,17);ctx.lineTo(-8,0);ctx.closePath();ctx.fill();
+    ctx.fillStyle="#fff6d8";ctx.beginPath();
+    ctx.moveTo(0,-17);ctx.lineTo(8,0);ctx.lineTo(0,0);ctx.closePath();ctx.fill();
+    ctx.restore();
+    ctx.strokeStyle="rgba(255,215,110,.8)";ctx.lineWidth=2.4;
+    ctx.beginPath();ctx.ellipse(x,sh.y-cam.y+4,17+Math.sin(sh.phase)*4,6,0,0,TAU);ctx.stroke();
+  }
+}
+
 /* ---------- 9. Synthesized WebAudio SFX (no audio files) ---------- */
 let audioCtx=null,muted=false;
 function ensureAudio(){if(!audioCtx){try{audioCtx=new(window.AudioContext||window.webkitAudioContext)();}catch(e){}}
@@ -929,6 +1070,14 @@ function noiseBurst(dur,vol,filterFreq){
   const f=audioCtx.createBiquadFilter();f.type="lowpass";f.frequency.value=filterFreq||800;
   const g=audioCtx.createGain();g.gain.value=vol||0.15;
   src.connect(f).connect(g).connect(audioCtx.destination);src.start(t);
+}
+let musicTimer=2;
+function updateMusic(dt){
+  musicTimer-=dt;if(musicTimer>0||muted||!audioCtx)return;
+  musicTimer=3.6;
+  const base=storm.active?[110,130.8,164.8]:isNight()?[146.8,174.6,220]:[196,246.9,293.7];
+  base.forEach((f,i)=>tone(f,3.4,"triangle",0.016));
+  if(Math.random()<0.6)tone(base[2]*2,1.6,"sine",0.012);
 }
 const sfx={
   chop:()=>noiseBurst(0.12,0.2,500),
@@ -1109,7 +1258,8 @@ function saveGame(silent){
         rideDist:stats.rideDist,landmarksSeen:[...stats.landmarksSeen],crystalsGot:stats.crystalsGot,
         regionsSeen:[...stats.regionsSeen],crafted:[...stats.crafted],
         choices:stats.choices,stormSurvived:stats.stormSurvived,bossDown:stats.bossDown,
-        racesDone:stats.racesDone,chainBest:stats.chainBest},
+        racesDone:stats.racesDone,chainBest:stats.chainBest,shards:stats.shards||0,
+        eventsDone:stats.eventsDone||0,comboBest:stats.comboBest||0,dodges:stats.dodges||0},
       seasonIdx,hasAmulet,raceBest,
       planted:landmarks.filter(l=>l.planted).map(l=>l.id),
       crystalsTaken:landmarks.filter(l=>!l.crystal).map(l=>l.id),
@@ -1137,6 +1287,8 @@ function loadGame(){
     stats.choices=s.stats.choices||{bank:0,storm:0,plant:0};
     stats.stormSurvived=s.stats.stormSurvived||0;stats.bossDown=s.stats.bossDown||0;
     stats.racesDone=s.stats.racesDone||0;stats.chainBest=s.stats.chainBest||1;
+    stats.shards=s.stats.shards||0;stats.eventsDone=s.stats.eventsDone||0;
+    stats.comboBest=s.stats.comboBest||0;stats.dodges=s.stats.dodges||0;
     seasonIdx=(s.seasonIdx===undefined?0:s.seasonIdx)%SEASONS.length;minimapBase=null;
     hasAmulet=!!s.hasAmulet;raceBest=s.raceBest||{};
     storm={active:false,timer:0,earned:0,reinf:0,from:""};
@@ -1219,6 +1371,7 @@ $("dialog").addEventListener("click",()=>{if(dialogNpc)advanceDialog();});
 function attack(){
   if(player.swing>0.12)return;
   player.swing=0.3;sfx.swing();
+  tryMove(player,player.faceX*20,player.faceY*20); // attack lunge: combo stays in range
   const range=inv.sword>0?96:86,dmg=inv.sword>0?30:(inv.axe>0?20:10);
   const targets=[...wolves,...animals];
   let hit=false;
@@ -1227,6 +1380,10 @@ function attack(){
       const crit=t.boss&&t.mode==="recover";
       const dealt=crit?dmg*2:dmg;
       t.hp-=dealt;hit=true;bumpChain();
+      combo.count++;combo.timer=2.5;stats.comboBest=Math.max(stats.comboBest||0,combo.count);
+      if(combo.count>=3)floater(player.x,player.y-108,"COMBO x"+combo.count,"#ff9a3c");
+      if(combo.count%5===0){shake=Math.max(shake,0.35);burst(player.x,player.y-24,"#ffd76e",24);
+        addScore(25,"COMBO x"+combo.count+" SHOCKWAVE");checkFeats();}
       if(crit)floater(t.x,t.y-96,"CRIT -"+dealt+"!","#ffd76e");
       const a=Math.atan2(t.y-player.y,t.x-player.x);
       t.x+=Math.cos(a)*34;t.y+=Math.sin(a)*34;
@@ -1256,6 +1413,10 @@ function attack(){
 }
 function hurtPlayer(dmg,fromX,fromY){
   if(player.hurtCd>0||gameState!=="play")return;
+  if(dashT>0){stats.dodges=(stats.dodges||0)+1;slowmo=0.55;player.hurtCd=0.7;
+    floater(player.x,player.y-96,"PERFECT DODGE!","#9be7ff");
+    burst(player.x,player.y-26,"#9be7ff",20);addScore(40,"PERFECT DODGE");sfx.pick();return;}
+  shake=Math.max(shake,0.5);combo.count=0;
   player.hp-=dmg;player.hurtCd=0.9;sfx.hurt();
   burst(player.x,player.y-16,"#e5484d",12);
   floater(player.x,player.y-58,`-${dmg} HP`,"#ff6b5c");
@@ -1333,7 +1494,7 @@ function update(dt){
     mx/=Math.max(1,len);my/=Math.max(1,len);
     const rideMul=player.mounted?2.05:1;
     const sp=player.speed*(sprint?1.55:1)*rideMul*(weather.kind==="RAIN"?0.92:weather.kind==="FOG"?0.97:1)
-      *(storm.active?1.4:1)*(hasAmulet?1.1:1)*(dashT>0?1.85:1);
+      *(storm.active?1.4:1)*(hasAmulet?1.1:1)*(dashT>0?1.85:1)*((director.active&&director.active.id==="wind")?1.25:1);
     const ox=player.x,oy=player.y;
     tryMove(player,mx*sp*dt,my*sp*dt);
     if(player.mounted){const rd=Math.hypot(player.x-ox,player.y-oy);
@@ -1429,6 +1590,10 @@ function update(dt){
   }
   updateChain(dt);
   updateRace(dt);
+  updateDirector(dt);updateFox(dt);updateMusic(dt);
+  combo.timer-=dt;if(combo.timer<=0)combo.count=0;
+  slowmo=Math.max(0,slowmo-dt);shake=Math.max(0,shake-dt*2.4);
+  document.body.classList.toggle("cineOn",!!bossRef()||storm.active);
   /* Golden Stag: rare roaming prize - touch it before it bolts */
   stagTimer-=dt;dashCd=Math.max(0,dashCd-dt);dashT=Math.max(0,dashT-dt);
   if(!stag&&stagTimer<=0&&!night){
@@ -1547,7 +1712,7 @@ function updateHUD(night){
   const wi=WEATHER_INFO[weather.kind];
   $("weatherLine").textContent=wi.icon+" "+wi.label+" - "+wi.note;
   $("scoreVal").textContent=valeScore.toLocaleString();
-  $("featsVal").textContent="FEATS "+featsUnlocked.size+"/15";
+  $("featsVal").textContent="FEATS "+featsUnlocked.size+"/18";
   const se=SEASONS[seasonIdx];
   $("seasonLine").textContent=se.icon+" SEASON: "+se.name+" ("+(seasonIdx+1)+"/5) \u00B7 MEDALS "+medalsTotal()+"/48"
     +(hasAmulet?" \u00B7 \u{1F9B7} AMULET +10%":"");
@@ -1555,6 +1720,11 @@ function updateHUD(night){
     ?"\u26C8\uFE0F STORM "+fmtTime(storm.timer)+" \u00B7 SCORE x3 \u00B7 SPEED +40% \u00B7 BANKED +"+storm.earned.toLocaleString()+" \u00B7 SURVIVE +300"
     :("\u{1F48E} FATES BANK "+stats.choices.bank+" \u00B7 STORM "+stats.choices.storm+" \u00B7 PLANT "+stats.choices.plant
       +" \u00B7 BEACONS "+plantedCount()+"/5");
+  $("directorLine").textContent=director.active
+    ?director.active.icon+" DIRECTOR: "+director.active.name+" \u00B7 "+Math.ceil(director.t)+"s"
+      +(director.active.id==="meteor"?" \u00B7 SHARDS LEFT "+director.shards.length:"")
+      +" \u00B7 \u{1F98A} EMBER"
+    :"\u{1F31F} VALE DIRECTOR: next event in "+Math.ceil(director.timer)+"s \u00B7 \u{1F98A} EMBER THE FOX";
   $("chainLine").textContent=chain.count>0
     ?"\u{1F525} CHAIN x"+chain.mult+" \u00B7 "+chain.count+" LINKS \u00B7 "+Math.max(0,chain.timer).toFixed(0)+"s TO KEEP IT"
     :"\u{1F525} CHAIN x1 \u2014 gather, fight, ride to build it";
@@ -2369,6 +2539,9 @@ function drawMinimap(){
   if(race){const r=race.route,t=race.cp<r.cps.length?r.cps[race.cp]:r.to;
     m.strokeStyle="#ffd76e";m.lineWidth=2.4;m.beginPath();
     m.arc(t.x/WORLD_W*S,t.y/WORLD_H*S,6+Math.sin(performance.now()*0.008)*2,0,TAU);m.stroke();}
+  m.fillStyle="#ffd76e";
+  for(const sh of director.shards){m.beginPath();m.arc(sh.x/WORLD_W*S,sh.y/WORLD_H*S,3.2,0,TAU);m.fill();}
+  m.fillStyle="#e07b39";m.beginPath();m.arc(fox.x/WORLD_W*S,fox.y/WORLD_H*S,3,0,TAU);m.fill();
   const px=player.x/WORLD_W*S,py=player.y/WORLD_H*S;
   m.fillStyle="#fff";m.strokeStyle="#2f6b33";m.lineWidth=2;
   m.beginPath();m.arc(px,py,4.4,0,TAU);m.fill();m.stroke();
@@ -2491,7 +2664,7 @@ function drawGateLabel(now){
 function render(now){
   ctx.setTransform(1,0,0,1,0,0);
   ctx.fillStyle="#79b657";ctx.fillRect(0,0,canvas.width,canvas.height);
-  ctx.setTransform(ZOOM,0,0,ZOOM,0,0);
+  ctx.setTransform(ZOOM,0,0,ZOOM,shake>0?(Math.random()-0.5)*shake*16:0,shake>0?(Math.random()-0.5)*shake*12:0);
   drawWorld(now);
   const night=isNight();
   const drawables=[];
@@ -2520,7 +2693,9 @@ function render(now){
     drawables.push({y:player.y+16,f:()=>
       drawPerson(player.x,player.y,player.dir,player.walkPhase,player.moving,"#3f7d3a",null,true)});
   }
+  drawables.push({y:fox.y+13,f:()=>drawFox(now)});
   drawables.sort((a,b)=>a.y-b.y).forEach(d=>d.f());
+  drawShards(now);
   drawRaceTarget(now);drawGateLabel(now);
   for(const p of particles){
     ctx.globalAlpha=clamp(p.life*1.8,0,1);ctx.fillStyle=p.color;
@@ -2610,6 +2785,33 @@ function render(now){
         ctx.lineWidth=26-band*6;ctx.lineCap="round";ctx.stroke();
       }
     }
+    if(dawnDusk>0.25&&!night){ /* god rays through the treeline */
+      ctx.save();ctx.globalCompositeOperation="lighter";
+      const gx=dayTime<0.5?canvas.width*0.1:canvas.width*0.9;
+      for(let i=0;i<6;i++){
+        const a=(dayTime<0.5?0.5:2.64)+(i-2.5)*0.16+Math.sin(now*0.0003+i)*0.02;
+        const grd=ctx.createLinearGradient(gx,canvas.height*0.2,gx+Math.cos(a)*canvas.width,canvas.height*0.2+Math.sin(a)*canvas.width);
+        grd.addColorStop(0,`rgba(255,214,140,${0.13*dawnDusk})`);grd.addColorStop(1,"rgba(255,214,140,0)");
+        ctx.fillStyle=grd;ctx.beginPath();
+        ctx.moveTo(gx,canvas.height*0.2);
+        ctx.lineTo(gx+Math.cos(a-0.035)*canvas.width,canvas.height*0.2+Math.sin(a-0.035)*canvas.width);
+        ctx.lineTo(gx+Math.cos(a+0.035)*canvas.width,canvas.height*0.2+Math.sin(a+0.035)*canvas.width);
+        ctx.closePath();ctx.fill();
+      }
+      ctx.restore();
+    }
+    if(night){ /* shooting stars */
+      for(let i=0;i<3;i++){
+        const cyc=((now*0.00007+i*0.37)%1);
+        if(cyc<0.12){
+          const sx2=canvas.width*(0.15+hash2(i,91)*0.7)+cyc*900,sy2=40+hash2(9,i)*150+cyc*380;
+          const grd=ctx.createLinearGradient(sx2,sy2,sx2-110,sy2-46);
+          grd.addColorStop(0,"rgba(255,255,255,.9)");grd.addColorStop(1,"rgba(255,255,255,0)");
+          ctx.strokeStyle=grd;ctx.lineWidth=2.6;ctx.beginPath();
+          ctx.moveTo(sx2,sy2);ctx.lineTo(sx2-110,sy2-46);ctx.stroke();
+        }
+      }
+    }
     if(storm.active){ /* storm vignette pulse */
       const sv=ctx.createRadialGradient(canvas.width/2,canvas.height/2,canvas.height*0.3,
         canvas.width/2,canvas.height/2,canvas.height*0.92);
@@ -2658,7 +2860,8 @@ function render(now){
 let lastT=performance.now();
 function loop(now){
   requestAnimationFrame(loop);
-  const dt=clamp((now-lastT)/1000,0,0.05);lastT=now;
+  let dt=clamp((now-lastT)/1000,0,0.05);lastT=now;
+  if(slowmo>0)dt*=0.32;
   if(gameState==="play")update(dt);
   else{ // (see outline at top of script)
     cam.x=clamp(village.x-viewW/2+Math.sin(now*0.00006)*720,0,Math.max(0,WORLD_W-viewW));
@@ -2683,11 +2886,13 @@ function startGame(fresh,seedOverride){
     questIdx=0;dayTime=0.33;dayCount=1;elapsed=0;
     stats={woodGot:0,firesMade:0,foraged:0,talked:new Set(),wolvesDown:0,nightsSafe:0,deaths:0,
       rideDist:0,landmarksSeen:new Set(),crystalsGot:0,regionsSeen:new Set(),crafted:new Set(),
-      choices:{bank:0,storm:0,plant:0},stormSurvived:0,bossDown:0,racesDone:0,chainBest:1};
+      choices:{bank:0,storm:0,plant:0},stormSurvived:0,bossDown:0,racesDone:0,chainBest:1,shards:0,eventsDone:0,comboBest:0,dodges:0};
     seasonIdx=0;minimapBase=null;hasAmulet=false;raceBest={};race=null;raceCooldown=0;
     storm={active:false,timer:0,earned:0,reinf:0,from:""};
     chain={count:0,mult:1,timer:0,decay:0,rideAcc:0};
     pendingChoice=null;bossNight=-1;bossTimer=0;bannerQueue=[];bannerBusy=false;
+    director={timer:38,active:null,t:0,idx:0,shards:[]};combo={count:0,timer:0};
+    fox={x:village.x-70,y:village.y+150,dir:1,phase:0,sniff:6};
     try{localStorage.removeItem(SAVE_KEY);}catch(e){}
   }else if(!loadGame()){
     genWorld();scatter();
@@ -2726,7 +2931,8 @@ $("fatePlant").onclick=()=>chooseCrystal("plant");
 /* Small handle for automated smoke tests / screenshot staging */
 window.AETHER={player,inv,startGame,openCrystalChoice,chooseCrystal,spawnBoss,startRace,
   addScore,bumpChain,attack,hurtPlayer,update,saveGame,loadGame,showBanner,medalsTotal,
-  endStorm,checkFeats,refreshQuestUI,buildHotbar,FEATS,SEASONS,
+  endStorm,checkFeats,refreshQuestUI,buildHotbar,FEATS,SEASONS,startDirectorEvent,DIRECTOR_EVENTS,
+  get director(){return director;},get fox(){return fox;},get combo(){return combo;},
   get stats(){return stats;},get landmarks(){return landmarks;},
   get wolves(){return wolves;},get horses(){return horses;},get trees(){return trees;},
   get storm(){return storm;},get chain(){return chain;},
