@@ -1090,36 +1090,135 @@ function drawHorizon(now){
 }
 function drawWyrm(now){
   if(!director.active||director.active.id!=="wyrm")return;
-  const t=wyrm.t, cx=viewW*0.58+Math.sin(t*0.32)*80, cy=viewH*0.30+Math.sin(t*0.9)*18;
-  // ground shadow first: sells altitude
-  ctx.fillStyle="rgba(10,16,30,.30)";ctx.beginPath();
-  ctx.ellipse(cx+70,viewH*0.82,200,26,0.15,0,TAU);ctx.fill();
-  const dir=Math.cos(t*0.32)>=0?1:-1;
-  // elegant tapered ribbon silhouette with a gold rim (not segmented circles)
-  const spine=[];
-  for(let i=0;i<=30;i++){const u=i/30;
-    spine.push([cx-dir*u*520,cy+Math.sin(t*2.6-u*7.5)*34+u*u*46,30*(1-u*0.82)+3]);}
-  ctx.lineCap="round";ctx.lineJoin="round";
-  for(const[off,col,extra]of[[-3,"rgba(217,179,106,.9)",5],[0,"#1c2735",0],[4,"rgba(90,120,150,.35)",-14]]){
-    for(let i=spine.length-2;i>=0;i--){
-      ctx.strokeStyle=col;ctx.lineWidth=Math.max(2,spine[i][2]*2+extra);
-      ctx.beginPath();ctx.moveTo(spine[i][0],spine[i][1]+off);
-      ctx.lineTo(spine[i+1][0],spine[i+1][1]+off);ctx.stroke();}}
-  for(let i=3;i<spine.length;i+=4){ // dorsal fins, sparse and fine
-    const[px,py,r]=spine[i];
-    ctx.fillStyle="rgba(217,179,106,.75)";ctx.beginPath();
-    ctx.moveTo(px,py-r);ctx.lineTo(px-dir*10,py-r-20);ctx.lineTo(px+dir*8,py-r+2);
+  const t=wyrm.t, dir=Math.cos(t*0.32)>=0?1:-1;
+  const cx=viewW*0.52+Math.sin(t*0.32)*60, cy=viewH*0.355+Math.sin(t*0.9)*12;
+  const flap=Math.sin(t*3.4)*0.16, bob=Math.sin(t*1.7)*6;
+  // ground shadow sells altitude
+  ctx.fillStyle="rgba(10,20,16,.28)";ctx.beginPath();
+  ctx.ellipse(cx+60,viewH*0.84,230,24,0.12,0,TAU);ctx.fill();
+  ctx.save();ctx.translate(cx,cy+bob);ctx.scale(dir*0.9,0.9);ctx.lineJoin="round";ctx.lineCap="round";
+  const GOLD="#c9a45c",DEEP="#0d3b2a",BODY="#175c3d",LIT="#2b7d55",MEMB="rgba(16,74,52,.92)",BELLY="#d8c294";
+  // ---- far wing (darker, behind body) ----
+  ctx.save();ctx.translate(-34,-10);ctx.rotate(-0.34-flap*0.7);ctx.scale(0.8,0.8);
+  ctx.fillStyle="rgba(9,46,32,.85)";ctx.strokeStyle=GOLD;ctx.lineWidth=2;
+  ctx.beginPath();ctx.moveTo(0,0);
+  ctx.quadraticCurveTo(-70,-128,-196,-168);          // leading edge to wingtip
+  ctx.quadraticCurveTo(-150,-104,-168,-58);          // scalloped trailing edge
+  ctx.quadraticCurveTo(-116,-92,-104,-34);
+  ctx.quadraticCurveTo(-58,-66,-34,-6);
+  ctx.closePath();ctx.fill();ctx.stroke();ctx.restore();
+  // ---- tail: long tapering curve with spade tip ----
+  const sway=Math.sin(t*2.2)*10;
+  ctx.strokeStyle=BODY;
+  for(let i=0;i<16;i++){const u=i/15;
+    ctx.lineWidth=34*(1-u)+4;ctx.beginPath();
+    ctx.moveTo(-70-u*250,10+Math.sin(u*2.4+t*2.2)*16*u+u*u*38);
+    ctx.lineTo(-70-(u+1/15)*250,10+Math.sin((u+1/15)*2.4+t*2.2)*16*(u+1/15)+(u+1/15)*(u+1/15)*38);
+    ctx.stroke();}
+  ctx.strokeStyle="rgba(201,164,92,.55)";ctx.lineWidth=2;ctx.beginPath();
+  ctx.moveTo(-80,-6);ctx.quadraticCurveTo(-210,6+sway*0.4,-318,44+sway);ctx.stroke();
+  const tx=-330,ty=52+sway; // spade
+  ctx.fillStyle=DEEP;ctx.strokeStyle=GOLD;ctx.lineWidth=2;ctx.beginPath();
+  ctx.moveTo(tx+16,ty);ctx.lineTo(tx-14,ty-20);ctx.lineTo(tx-6,ty);ctx.lineTo(tx-14,ty+20);
+  ctx.closePath();ctx.fill();ctx.stroke();
+  // ---- hind leg tucked, with claws ----
+  ctx.fillStyle=DEEP;ctx.beginPath();
+  ctx.ellipse(-58,34,30,17,0.5,0,TAU);ctx.fill();
+  ctx.strokeStyle=DEEP;ctx.lineWidth=13;ctx.beginPath();
+  ctx.moveTo(-44,44);ctx.quadraticCurveTo(-16,62,6,58);ctx.stroke();
+  ctx.strokeStyle="#e8dcc0";ctx.lineWidth=3;
+  for(let i=0;i<3;i++){ctx.beginPath();ctx.moveTo(8,52+i*7);
+    ctx.quadraticCurveTo(24,54+i*7,30,62+i*6);ctx.stroke();}
+  // ---- body: chest, belly, neck ----
+  const bg=ctx.createLinearGradient(0,-46,0,52);
+  bg.addColorStop(0,LIT);bg.addColorStop(0.55,BODY);bg.addColorStop(1,DEEP);
+  ctx.fillStyle=bg;ctx.strokeStyle=GOLD;ctx.lineWidth=2.2;ctx.beginPath();
+  ctx.moveTo(-96,16);
+  ctx.quadraticCurveTo(-70,-34,-6,-42);              // back
+  ctx.quadraticCurveTo(66,-46,116,-34);              // shoulders into neck
+  ctx.quadraticCurveTo(168,-24,196,-30);             // neck top to skull
+  ctx.lineTo(196,2);
+  ctx.quadraticCurveTo(150,16,104,26);               // throat
+  ctx.quadraticCurveTo(40,52,-30,44);                // belly
+  ctx.quadraticCurveTo(-78,38,-96,16);
+  ctx.closePath();ctx.fill();ctx.stroke();
+  // belly plates
+  ctx.strokeStyle="rgba(216,194,148,.8)";ctx.lineWidth=3;
+  for(let i=0;i<7;i++){const bx=-52+i*24;
+    ctx.beginPath();ctx.moveTo(bx,20+i*1.5);
+    ctx.quadraticCurveTo(bx+10,34,bx+22,26+i*1.2);ctx.stroke();}
+  // scale arcs on flank
+  ctx.strokeStyle="rgba(140,220,180,.28)";ctx.lineWidth=1.6;
+  for(let r=0;r<3;r++)for(let i=0;i<8;i++){
+    const sx=-70+i*22+(r%2)*11, sy=-18+r*15;
+    ctx.beginPath();ctx.arc(sx,sy,10,0.15*Math.PI,0.85*Math.PI);ctx.stroke();}
+  // dorsal spines
+  ctx.fillStyle=GOLD;
+  for(let i=0;i<9;i++){const u=i/8,sx=-84+u*190,sy=-34-Math.sin(u*Math.PI)*10+u*8,h=20-u*8;
+    ctx.beginPath();ctx.moveTo(sx-7,sy+4);ctx.lineTo(sx-13,sy-h);ctx.lineTo(sx+7,sy+2);
     ctx.closePath();ctx.fill();}
-  // head: jaw, horn, glowing eye
-  const hx=cx+dir*34,hy=cy+Math.sin(t*3.2)*26;
-  ctx.fillStyle="#232f3e";ctx.beginPath();ctx.ellipse(hx,hy,40,27,dir*0.12,0,TAU);ctx.fill();
-  ctx.fillStyle="#18222f";ctx.beginPath();ctx.ellipse(hx+dir*30,hy+13,24,11,dir*0.2,0,TAU);ctx.fill();
-  ctx.strokeStyle="#ffd76e";ctx.lineWidth=5;ctx.beginPath();
-  ctx.moveTo(hx-dir*16,hy-22);ctx.quadraticCurveTo(hx-dir*44,hy-52,hx-dir*30,hy-66);ctx.stroke();
-  ctx.fillStyle="#ffe98a";ctx.beginPath();ctx.arc(hx+dir*12,hy-8,6,0,TAU);ctx.fill();
-  ctx.fillStyle="#12233a";ctx.beginPath();ctx.arc(hx+dir*13,hy-8,2.6,0,TAU);ctx.fill();
-  ctx.fillStyle="rgba(255,233,189,.95)";ctx.font="600 15px Georgia,serif";ctx.textAlign="center";
-  ctx.fillText("\u{1F409} THE AETHER WYRM \u00B7 SCALES FALLING",cx,cy-86);
+  // ---- foreleg reaching, claws ----
+  ctx.strokeStyle=BODY;ctx.lineWidth=15;ctx.beginPath();
+  ctx.moveTo(88,30);ctx.quadraticCurveTo(118,58,148,54);ctx.stroke();
+  ctx.strokeStyle="#e8dcc0";ctx.lineWidth=3.2;
+  for(let i=0;i<3;i++){ctx.beginPath();ctx.moveTo(150,46+i*8);
+    ctx.quadraticCurveTo(168,48+i*8,174,58+i*7);ctx.stroke();}
+  // ---- near wing: great bat wing, finger bones ----
+  ctx.save();ctx.translate(18,-30);ctx.rotate(flap);
+  ctx.fillStyle=MEMB;ctx.strokeStyle=GOLD;ctx.lineWidth=2.4;ctx.beginPath();
+  ctx.moveTo(0,0);
+  ctx.quadraticCurveTo(-46,-150,-178,-206);          // arm to wingtip
+  ctx.quadraticCurveTo(-132,-128,-156,-70);          // scallops
+  ctx.quadraticCurveTo(-104,-108,-92,-38);
+  ctx.quadraticCurveTo(-48,-72,-22,-4);
+  ctx.closePath();ctx.fill();ctx.stroke();
+  ctx.strokeStyle="rgba(201,164,92,.65)";ctx.lineWidth=3;
+  for(const[fx,fy]of[[-178,-206],[-156,-70],[-92,-38]]){
+    ctx.beginPath();ctx.moveTo(0,0);
+    ctx.quadraticCurveTo(fx*0.45,fy*0.72,fx,fy);ctx.stroke();}
+  ctx.strokeStyle=BODY;ctx.lineWidth=11;ctx.beginPath(); // wing arm
+  ctx.moveTo(0,0);ctx.quadraticCurveTo(-46,-150,-178,-206);ctx.stroke();
+  ctx.fillStyle="#e8dcc0";ctx.beginPath();            // wing claw
+  ctx.moveTo(-52,-140);ctx.lineTo(-38,-162);ctx.lineTo(-34,-134);ctx.closePath();ctx.fill();
+  ctx.restore();
+  // ---- head: angular skull, twin horns, jaw, teeth ----
+  ctx.save();ctx.translate(206,-16);ctx.rotate(Math.sin(t*1.7)*0.04);
+  ctx.strokeStyle="#e8dcc0";ctx.lineWidth=6;          // far horn
+  ctx.beginPath();ctx.moveTo(-16,-20);ctx.quadraticCurveTo(-52,-44,-74,-38);ctx.stroke();
+  ctx.fillStyle=DEEP;ctx.strokeStyle=GOLD;ctx.lineWidth=2; // ear fin
+  ctx.beginPath();ctx.moveTo(-14,-6);ctx.lineTo(-46,4);ctx.lineTo(-16,12);
+  ctx.closePath();ctx.fill();ctx.stroke();
+  const hg=ctx.createLinearGradient(0,-30,0,26);
+  hg.addColorStop(0,LIT);hg.addColorStop(1,DEEP);
+  ctx.fillStyle=hg;ctx.strokeStyle=GOLD;ctx.lineWidth=2.2;ctx.beginPath();
+  ctx.moveTo(-26,-18);                                // skull back
+  ctx.quadraticCurveTo(6,-32,34,-20);                 // brow ridge
+  ctx.quadraticCurveTo(72,-12,92,-2);                 // snout top
+  ctx.lineTo(88,8);ctx.quadraticCurveTo(52,14,22,12); // upper jaw
+  ctx.quadraticCurveTo(-8,20,-24,8);
+  ctx.closePath();ctx.fill();ctx.stroke();
+  ctx.fillStyle=DEEP;ctx.beginPath();                  // lower jaw, slightly open
+  ctx.moveTo(-16,12);ctx.quadraticCurveTo(30,26,78,16);
+  ctx.quadraticCurveTo(84,24,70,28);ctx.quadraticCurveTo(24,36,-12,24);
+  ctx.closePath();ctx.fill();
+  ctx.fillStyle="#f2ead2";                             // teeth
+  for(let i=0;i<5;i++){const px=30+i*13;
+    ctx.beginPath();ctx.moveTo(px,12);ctx.lineTo(px+4,21);ctx.lineTo(px+8,12);
+    ctx.closePath();ctx.fill();}
+  ctx.strokeStyle="#f2ead2";ctx.lineWidth=7;           // near horn, swept back
+  ctx.beginPath();ctx.moveTo(-8,-24);ctx.quadraticCurveTo(-44,-56,-72,-52);ctx.stroke();
+  ctx.strokeStyle=GOLD;ctx.lineWidth=2.4;              // brow plate
+  ctx.beginPath();ctx.moveTo(14,-20);ctx.quadraticCurveTo(36,-26,52,-16);ctx.stroke();
+  ctx.fillStyle="#ffd76e";ctx.beginPath();             // eye
+  ctx.ellipse(34,-8,7,5.4,-0.2,0,TAU);ctx.fill();
+  ctx.fillStyle="#10231a";ctx.beginPath();
+  ctx.ellipse(36,-8,2.2,4.6,-0.2,0,TAU);ctx.fill();
+  ctx.fillStyle="rgba(10,30,20,.8)";ctx.beginPath();   // nostril
+  ctx.arc(80,0,3,0,TAU);ctx.fill();
+  ctx.restore();
+  ctx.restore();
+  ctx.fillStyle="rgba(255,240,200,.95)";ctx.font="600 15px Georgia,serif";ctx.textAlign="center";
+  ctx.fillText("THE AETHER WYRM \u00B7 SCALES FALLING",cx-190,cy+128);
 }
 function drawShards(now){
   for(const sh of director.shards){
